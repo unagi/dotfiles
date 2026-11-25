@@ -70,21 +70,21 @@ jobs:
               'terra': 'gpt-6.1-terra',
           }
           expected = {
-              'parent-sol': ('sol', 'medium', 'parent', 'workspace-write'),
-              'parent-sol-high': ('sol', 'high', 'parent', 'workspace-write'),
-              'parent-sol-xhigh': ('sol', 'xhigh', 'parent', 'workspace-write'),
-              'parent-astra': ('astra', 'low', 'parent', 'workspace-write'),
-              'worker-luna-low': ('luna', 'low', 'worker', 'workspace-write'),
-              'worker-luna-high': ('luna', 'high', 'worker', 'workspace-write'),
-              'worker-sol-low': ('sol', 'low', 'worker', 'workspace-write'),
-              'worker-sol-high': ('sol', 'high', 'worker', 'workspace-write'),
-              'worker-terra': ('terra', 'medium', 'worker', 'workspace-write'),
-              'advisor-sol': ('sol', 'xhigh', 'advisor', 'read-only'),
-              'advisor-astra': ('astra', 'medium', 'advisor', 'read-only'),
-              'reviewer-sol': ('sol', 'xhigh', 'reviewer', 'read-only'),
-              'reviewer-astra': ('astra', 'medium', 'reviewer', 'read-only'),
-              'assistant-luna': ('luna', 'high', 'assistant', 'read-only'),
-              'assistant-terra': ('terra', 'medium', 'assistant', 'read-only'),
+              'parent-sol': ('sol', 'medium', 'parent'),
+              'parent-sol-high': ('sol', 'high', 'parent'),
+              'parent-sol-xhigh': ('sol', 'xhigh', 'parent'),
+              'parent-astra': ('astra', 'low', 'parent'),
+              'worker-luna-low': ('luna', 'low', 'worker'),
+              'worker-luna-high': ('luna', 'high', 'worker'),
+              'worker-sol-low': ('sol', 'low', 'worker'),
+              'worker-sol-high': ('sol', 'high', 'worker'),
+              'worker-terra': ('terra', 'medium', 'worker'),
+              'advisor-sol': ('sol', 'xhigh', 'advisor'),
+              'advisor-astra': ('astra', 'medium', 'advisor'),
+              'reviewer-sol': ('sol', 'xhigh', 'reviewer'),
+              'reviewer-astra': ('astra', 'medium', 'reviewer'),
+              'assistant-luna': ('luna', 'high', 'assistant'),
+              'assistant-terra': ('terra', 'medium', 'assistant'),
           }
           found = set()
           include = re.compile(r'{{\s*include "([^"]+)"\s*}}')
@@ -93,11 +93,10 @@ jobs:
               name = agent['name']
               assert name not in found, path
               found.add(name)
-              family, effort, kind, sandbox = expected[name]
+              family, effort, kind = expected[name]
               assert path.name == name + '.toml.tmpl', path
               assert agent['model'] == models[family], path
               assert agent['model_reasoning_effort'] == effort, path
-              assert agent['sandbox_mode'] == sandbox, path
               instructions = agent['developer_instructions']
               actual = set(include.findall(instructions))
               required = {
@@ -154,7 +153,7 @@ jobs:
           assert not (source / 'dot_codex/common/sub-agent.md.tmpl').exists()
           assert (source / 'dot_codex/common/team.md.tmpl').is_file()
           assert (source / 'private_dot_claude/common/team.md.tmpl').is_file()
-          print(f'Validated {len(found)} Codex roles, 4 Claude roles, model/effort, sandbox and includes')
+          print(f'Validated {len(found)} Codex roles, 4 Claude roles, model/effort and includes')
       - name: Install chezmoi
         env:
           CHEZMOI_VERSION: '2.70.3'

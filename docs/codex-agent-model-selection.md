@@ -6,23 +6,25 @@ Sol系7ロールとAstra系3ロールをGPT-6.2へ暫定更新した。統括判
 
 設定の正本は各TOML。担当とレビューの順序、編成・呼出権限、選定基準と更新手順はそれぞれの資料を参照する。[root運用](../.chezmoitemplates/agent/team/root.md)・[企画・統合](../.chezmoitemplates/agent/team/planning.md)・[チーム設定](../dot_codex/common/team.md.tmpl)・[モデル選定基準](codex-model-selection-guidelines.md)・[モデル更新手順](instruction-maintenance.md#codexのモデル更新手順)
 
-| ロール | モデル | effort | sandbox |
-| --- | --- | --- | --- |
-| [advisor-astra](../dot_codex/agents/advisor-astra.toml.tmpl) | gpt-6.2-astra | medium | read-only |
-| [advisor-sol](../dot_codex/agents/advisor-sol.toml.tmpl) | gpt-6.2-sol | xhigh | read-only |
-| [assistant-luna](../dot_codex/agents/assistant-luna.toml.tmpl) | gpt-6-luna | high | read-only |
-| [assistant-terra](../dot_codex/agents/assistant-terra.toml.tmpl) | gpt-6.1-terra | medium | read-only |
-| [parent-astra](../dot_codex/agents/parent-astra.toml.tmpl) | gpt-6.2-astra | low | workspace-write |
-| [parent-sol](../dot_codex/agents/parent-sol.toml.tmpl) | gpt-6.2-sol | medium | workspace-write |
-| [parent-sol-high](../dot_codex/agents/parent-sol-high.toml.tmpl) | gpt-6.2-sol | high | workspace-write |
-| [parent-sol-xhigh](../dot_codex/agents/parent-sol-xhigh.toml.tmpl) | gpt-6.2-sol | xhigh | workspace-write |
-| [reviewer-astra](../dot_codex/agents/reviewer-astra.toml.tmpl) | gpt-6.2-astra | medium | read-only |
-| [reviewer-sol](../dot_codex/agents/reviewer-sol.toml.tmpl) | gpt-6.2-sol | xhigh | read-only |
-| [worker-luna-high](../dot_codex/agents/worker-luna-high.toml.tmpl) | gpt-6-luna | high | workspace-write |
-| [worker-luna-low](../dot_codex/agents/worker-luna-low.toml.tmpl) | gpt-6-luna | low | workspace-write |
-| [worker-sol-high](../dot_codex/agents/worker-sol-high.toml.tmpl) | gpt-6.2-sol | high | workspace-write |
-| [worker-sol-low](../dot_codex/agents/worker-sol-low.toml.tmpl) | gpt-6.2-sol | low | workspace-write |
-| [worker-terra](../dot_codex/agents/worker-terra.toml.tmpl) | gpt-6.1-terra | medium | workspace-write |
+| ロール | モデル | effort |
+| --- | --- | --- |
+| [advisor-astra](../dot_codex/agents/advisor-astra.toml.tmpl) | gpt-6.2-astra | medium |
+| [advisor-sol](../dot_codex/agents/advisor-sol.toml.tmpl) | gpt-6.2-sol | xhigh |
+| [assistant-luna](../dot_codex/agents/assistant-luna.toml.tmpl) | gpt-6-luna | high |
+| [assistant-terra](../dot_codex/agents/assistant-terra.toml.tmpl) | gpt-6.1-terra | medium |
+| [parent-astra](../dot_codex/agents/parent-astra.toml.tmpl) | gpt-6.2-astra | low |
+| [parent-sol](../dot_codex/agents/parent-sol.toml.tmpl) | gpt-6.2-sol | medium |
+| [parent-sol-high](../dot_codex/agents/parent-sol-high.toml.tmpl) | gpt-6.2-sol | high |
+| [parent-sol-xhigh](../dot_codex/agents/parent-sol-xhigh.toml.tmpl) | gpt-6.2-sol | xhigh |
+| [reviewer-astra](../dot_codex/agents/reviewer-astra.toml.tmpl) | gpt-6.2-astra | medium |
+| [reviewer-sol](../dot_codex/agents/reviewer-sol.toml.tmpl) | gpt-6.2-sol | xhigh |
+| [worker-luna-high](../dot_codex/agents/worker-luna-high.toml.tmpl) | gpt-6-luna | high |
+| [worker-luna-low](../dot_codex/agents/worker-luna-low.toml.tmpl) | gpt-6-luna | low |
+| [worker-sol-high](../dot_codex/agents/worker-sol-high.toml.tmpl) | gpt-6.2-sol | high |
+| [worker-sol-low](../dot_codex/agents/worker-sol-low.toml.tmpl) | gpt-6.2-sol | low |
+| [worker-terra](../dot_codex/agents/worker-terra.toml.tmpl) | gpt-6.1-terra | medium |
+
+Codexのサブエージェントの実行権限は親セッションから継承する。ロールの作業範囲は[チーム設定](../dot_codex/common/team.md.tmpl)に従う。
 
 ## 現段階の解釈
 
@@ -47,11 +49,11 @@ Sol系7ロールとAstra系3ロールをGPT-6.2へ暫定更新した。統括判
 
 - **互換性**。2026-11-18に公式資料を確認した。両モデルは11月17日にCodexへ提供され、CLI 0.170.0の公開カタログではいずれも最低CLI版は0.166.0。既存のeffort、テキスト・画像入力、マルチエージェントの方式、旧モデルと同じ既定コンテキスト（Sol 500,000、Astra 272,000）を確認した。作業環境で確認したCLIは `0.169.0-alpha.11.1`。[Codexモデル資料](https://learn.chatgpt.com/docs/models)・[CLI 0.170.0のモデルカタログ](https://github.com/openai/codex/blob/rust-v0.170.0/codex-rs/models-manager/models.json)
 - **採用根拠**。Solの既存ロールに対応する日常のコーディング・複数段階の作業と、Astraの既存ロールに対応する難しいコード・統合作業が公式の推奨用途に合う。公式評価では旧世代から品質・効率の改善が報告されている。CodexのStandardクレジット単価は旧Solと同額、Astraは入出力が20%減、キャッシュ入力が60%減。Lunaは定型処理の低コスト枠、Terraは文章・視覚・画面操作の枠として維持する。[公式発表](https://openai.com/index/introducing-gpt-6-2-astra-sol/)・[Codexの利用枠とクレジット単価](https://learn.chatgpt.com/docs/pricing)
-- **確認範囲と復帰条件**。利用アカウントでの起動、代表案件での品質・待ち時間・手戻り・利用枠消費は未確認。Parentからの子ロール起動、Advisorの成立条件の指摘、独立Reviewerの要求照合を代表ケースとする。起動失敗や受入条件を満たさない結果が出た場合は、環境・権限・指示・モデルを切り分け、必要に応じて表の旧モデルへ復帰し、TOML・CI期待値・現行表をそろえる。effort、ロール識別子、sandbox、呼出経路は従来の設定を引き継ぐ。
+- **確認範囲と復帰条件**。利用アカウントでの起動、代表案件での品質・待ち時間・手戻り・利用枠消費は未確認。Parentからの子ロール起動、Advisorの成立条件の指摘、独立Reviewerの要求照合を代表ケースとする。起動失敗や受入条件を満たさない結果が出た場合は、環境・権限・指示・モデルを切り分け、必要に応じて表の旧モデルへ復帰し、TOML・CI期待値・現行表をそろえる。このモデル更新ではeffort、ロール識別子、呼出経路、当時のロールTOMLの `sandbox_mode` を引き継いだ。
 
 ## 2026-10-29の見直し根拠と限界
 
-以下の公式情報は2026-10-29に確認した。旧13ロールにassistant-terraとworker-terraを追加し、15ロールとした。既存のモデル・effort・sandbox、Advisor / Reviewerの分離、Sol medium配下のSol worker禁止、root兼務時のLuna high固定は維持する。
+以下の公式情報は2026-10-29に確認した。旧13ロールにassistant-terraとworker-terraを追加し、15ロールとした。この更新では、既存のモデル・effort、当時のロールTOMLの `sandbox_mode`、Advisor / Reviewerの分離、Sol medium配下のSol worker禁止、root兼務時のLuna high固定を維持した。
 
 - **公式の用途**：[モデル選択ガイド](https://developers.openai.com/api/docs/guides/model-selection)はTerraを、資料に基づく簡潔な文章、成果が明確なcomputer-use、限定的なコード修正の候補とする。これを画像・画面の読み取り専用assistantと、確定方針下のworkerへ対応付けた。Parentの統合・受入や独立レビューの優位を示すものではないため、Terra Parent / Advisor / Reviewerは追加しない。
 - **公式仕様と暫定effort**：[TerraのAPI仕様](https://developers.openai.com/api/docs/models/gpt-6.1-terra)ではmediumが既定で、複数effortを選べる。2ロールともmediumから始めるのは設定の種類を抑える運用判断であり、API既定値をCodexでの最適値と見なしたものではない。[公式モデル資料](https://learn.chatgpt.com/docs/models)によるCLIの必要バージョンは0.159.0以降。クライアント・ツール・権限の利用可能性は別に確認する。
@@ -125,6 +127,7 @@ high / xhigh ParentからSol low childへの実効節約幅、Sol high / xhigh P
 | 2026-10-29 合意・source更新 | assistant-terra / mediumとworker-terra / mediumを追加。Sol medium Parentを統括判断が限定された案件の基本とし、全Sol系・Astra系ParentからTerra workerを選択可能にする | high / xhighへ寄りやすい入口を改め、局所実行の得意分野で分担する。既存のレビュー・権限境界は維持。速度・総費用・品質の優位とTerra mediumの最適性は未実証 |
 | 2026-11-13 合意・source更新 | テスト、変更承認、仕様具体化、レビュー起動、調査・設計見直し、lint抑制を目的・影響による判断原則へ変更 | 毎回の定型手続を減らす。合意要求の無断緩和禁止、安全・権限・明示承認、必要なレビューの独立性は維持。動作・費用の改善は未検証 |
 | 同日 担当再利用の修正 | 新しい仕事では目的・範囲・判断難度から担当・モデルを選び直す。継続・訂正は適合する元担当で続ける | 原因分析のParentを単なるパス照合にも再利用した誤りを受けた運用判断。話題の関連や既存担当の存在だけを根拠にしない。モデル設定は変更せず、追従性・費用への効果は未検証 |
+| 2026-11-26 source更新 | 全15ロールの `sandbox_mode` と対応するCIの期待値を削除 | 実行権限は親セッションから継承する。変更を行わないロールの行動上の制約は維持する。[公式仕様](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)・[確認した版の実装](https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13.2/codex-rs/core/src/agent/role.rs#L59-L114) |
 
 職能と旧一律二段階レビューを撤去したが、秘密情報保護・権限・実環境への反映境界は維持する。情報共有方式の詳細再編は保留TODO。
 
