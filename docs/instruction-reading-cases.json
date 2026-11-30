@@ -292,6 +292,32 @@
       ]
     },
     {
+      "id": "codex-root-colab-design",
+      "conditions": "rootによるGoogle Colabノートブックの設計。委任・実装・API提案・画面操作なし。",
+      "reads": [
+        {
+          "path": "dot_codex/AGENTS.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "dot_codex/common/root.md.tmpl",
+          "reason": "案件開始時"
+        },
+        {
+          "path": "dot_codex/common/team.md.tmpl",
+          "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
+        },
+        {
+          "path": "dot_codex/common/planning.md.tmpl",
+          "reason": "実質的な企画・設計または委任の前"
+        },
+        {
+          "path": "dot_codex/common/platforms/colab.md.tmpl",
+          "reason": "Colabの設計前。planningからの条件付き参照"
+        }
+      ]
+    },
+    {
       "id": "codex-assistant-research",
       "conditions": "指定された資料の参照と本文回答のみ。外部取得・操作・保存・API提案なし。",
       "reads": [
@@ -359,6 +385,44 @@
         },
         {
           "path": "dot_codex/languages/node.md.tmpl",
+          "reason": "対象言語"
+        }
+      ]
+    },
+    {
+      "id": "codex-worker-colab-code",
+      "conditions": "Google Colab向けPythonノートブックのコード変更と静的照合。テスト・lint・Git変更操作・API調査・画面操作・中間保存なし。",
+      "reads": [
+        {
+          "path": "dot_codex/agents/worker-luna-low.toml.tmpl",
+          "reason": "専用本文"
+        },
+        {
+          "path": "dot_codex/common/implementation.md.tmpl",
+          "reason": "実作業前"
+        },
+        {
+          "path": "dot_codex/common/change-control.md.tmpl",
+          "reason": "変更前の承認条件"
+        },
+        {
+          "path": "dot_codex/common/platforms/colab.md.tmpl",
+          "reason": "Colabのコード変更前。implementationからの条件付き参照"
+        },
+        {
+          "path": "dot_codex/common/code-change.md.tmpl",
+          "reason": "コード変更"
+        },
+        {
+          "path": "dot_codex/common/development.md.tmpl",
+          "reason": "開発共通"
+        },
+        {
+          "path": "dot_codex/common/investigation.md.tmpl",
+          "reason": "関連コードの調査"
+        },
+        {
+          "path": "dot_codex/languages/python.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -564,6 +628,70 @@
         {
           "path": "private_dot_claude/common/team.md.tmpl",
           "reason": "責任・委任内容を定めた後のParent有無の確認"
+        }
+      ]
+    },
+    {
+      "id": "claude-root-colab-design",
+      "conditions": "Google Colabノートブックの設計。委任・実装・API提案・画面操作なし。",
+      "reads": [
+        {
+          "path": "private_dot_claude/CLAUDE.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "private_dot_claude/common/root.md.tmpl",
+          "reason": "案件開始時の共通本文"
+        },
+        {
+          "path": "private_dot_claude/common/root-parent.md.tmpl",
+          "reason": "開始時に固定したParent兼務モード"
+        },
+        {
+          "path": "private_dot_claude/common/planning.md.tmpl",
+          "reason": "Parent兼務で実質的な企画を始める前"
+        },
+        {
+          "path": "private_dot_claude/common/platforms/colab.md.tmpl",
+          "reason": "Colabの設計前。planningからの条件付き参照"
+        }
+      ]
+    },
+    {
+      "id": "claude-worker-colab-code",
+      "conditions": "Google Colab向けPythonノートブックのコード変更と静的照合。テスト・lint・Git変更操作・API調査・画面操作・中間保存なし。実行環境によるグローバル指示・会話履歴の継承は含めない。",
+      "reads": [
+        {
+          "path": "private_dot_claude/agents/worker.md.tmpl",
+          "reason": "専用本文"
+        },
+        {
+          "path": "private_dot_claude/common/implementation.md.tmpl",
+          "reason": "実作業前"
+        },
+        {
+          "path": "private_dot_claude/common/change-control.md.tmpl",
+          "reason": "変更前の承認条件"
+        },
+        {
+          "path": "private_dot_claude/common/platforms/colab.md.tmpl",
+          "reason": "Colabのコード変更前。implementationからの条件付き参照"
+        },
+        {
+          "path": "private_dot_claude/common/code-change.md.tmpl",
+          "reason": "コード変更"
+        },
+        {
+          "path": "private_dot_claude/common/development.md.tmpl",
+          "reason": "開発共通"
+        },
+        {
+          "path": "private_dot_claude/common/investigation.md.tmpl",
+          "reason": "関連コードの調査"
+        },
+        {
+          "path": "private_dot_claude/languages/python.md.tmpl",
+          "reason": "対象言語"
         }
       ]
     }

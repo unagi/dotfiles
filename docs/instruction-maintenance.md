@@ -20,6 +20,7 @@
 | `.chezmoitemplates/agent/team/root-parent.md` | Claude CodeのParent兼務モードの会話root。モード選択時 | planningへの導線、兼務で責任を持てる範囲、現在のモードで進めにくい場合の新チャットへの引継ぎ | planningの手順の再掲、製品別編成、復旧の詳細 |
 | `.chezmoitemplates/agent/team/recovery.md` | 回答・成果の不足、不満、再試行の依頼がユーザーの発言に現れたときの会話root。root本文から参照 | 指摘の範囲、元担当による修正、別個体による再作成 | 製品別の引継ぎ・担当選定、進捗確認、独立レビュー手順 |
 | `.chezmoitemplates/agent/engineering/design.md` と両製品の `common/design.md.tmpl` | Web・UI/UXの企画・制作・批評を行う担当。該当行為の前 | 利用の流れ、重要案の比較、視覚表現、実画面の評価。共有本文をcommonへ直接include | 一般の要求整理・実装・承認・チーム編成 |
+| `.chezmoitemplates/agent/engineering/platforms/colab.md` と両製品の `common/platforms/colab.md.tmpl` | Colabノートブックの設計・実装・変更を行う担当。planningまたはimplementationから該当行為の前に読む | GPUの割り当てと適合の確認、入力と結果保存、ランタイムの維持、実行環境の選択。共有本文をcommonへ直接include | 言語別の開発手順、一般の承認・操作手順 |
 | `docs/design-guidelines.md` | デザイン指示の利用者・メンテナ | 設計意図、教材との対応・限界、受入ケース、正本への入口 | 通常業務の独自規則 |
 | `.chezmoitemplates/agent/team/planning.md` | Codexのroot、Claude CodeのParent・兼務root | 確定条件を踏まえた調査・仮説検証・設計、分担・受入条件、検証計画、統合、独立レビュー、記録・再利用 | rootの意図整理、実装実行手順、製品別設定 |
 | `.chezmoitemplates/agent/team/child.md` | worker・Advisor・Reviewer・assistant | 指定範囲への集中、矛盾・実現困難等の返却、再委任禁止 | 案件全体の要求整理・統合、共通の報告書式 |

@@ -8,6 +8,7 @@
 | コード変更 | `code-change.md` |
 | 文書・設定変更 | `document-config.md` |
 | Web・UI/UXの企画・制作・批評 | `design.md` |
+| Google Colabノートブックの実装・変更 | `platforms/colab.md` |
 | テスト追加・変更・実行 | `tdd.md` |
 | lint | `lint.md` |
 | Git変更操作 | `git.md` |
