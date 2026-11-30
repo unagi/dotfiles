@@ -1,32 +1,33 @@
 # Codexチームの編成
 
-## 起動者とロール
+## ユーザーが選ぶrootと局所作業の候補
 
-| 起動者・用途 | ロール識別子 | モデル・effort |
+rootのモデルとeffortはユーザーが選ぶ。系統の確認は `common/root.md` に従う。どの系統でもrootの直接実行を基本とし、局所作業が切り出せて受入を判断できるときに、下表の候補から仕事内容に合うworkerを選ぶ。確認待ちの間は共通候補の `worker-luna-low` と `worker-terra` を使える範囲で検討する。
+
+| rootのモデル・effortの系統 | 局所作業の候補 |
+| --- | --- |
+| Luna high | `worker-luna-low`、`worker-terra` |
+| Sol low / medium | 上記に加え `worker-luna-high` |
+| Sol high / xhigh、Astra low | 上記に加え `worker-sol-low` |
+| Astra medium | 上記に加え `worker-sol-high` |
+
+## 起動できるロール
+
+| 用途 | ロール識別子 | モデル・effort |
 | --- | --- | --- |
-| rootの検索・抽出・要約補助 | `assistant-luna` | Luna high |
-| rootの画像・画面・文書レイアウトの参照補助 | `assistant-terra` | Terra medium |
-| rootの相談 | `advisor-sol` | Sol xhigh |
-| rootから統括判断が限定された案件（基本） | `parent-sol` | Sol medium |
-| rootから深い全体判断が必要な案件 | `parent-sol-high` / `parent-sol-xhigh` | Sol high / xhigh |
-| rootから全体判断に具体的な高難度が残る案件 | `parent-astra` | Astra low |
-| Sol系Parentの作業 | `worker-luna-low` / `worker-luna-high` | Luna low / high |
-| Sol系・Astra系Parentの文章・画像・画面を中心とする局所作業 | `worker-terra` | Terra medium |
-| Sol high / xhigh Parentの限定的な局所作業 | `worker-sol-low` | Sol low |
-| Sol系Parentの相談・独立レビュー | `advisor-sol` / `reviewer-sol` | Sol xhigh |
-| Astra系Parentの作業 | `worker-sol-low` / `worker-sol-high` | Sol low / high |
-| Astra系Parentの相談・独立レビュー | `advisor-astra` / `reviewer-astra` | Astra medium |
+| 指定範囲の検索・抽出・要約 | `assistant-luna` | Luna high |
+| 指定範囲の画像・画面・文書レイアウトの読解 | `assistant-terra` | Terra medium |
+| 指示と受入条件が明確で容易に検査できる実行 | `worker-luna-low` | Luna low |
+| 入力の曖昧さや照合の多さが残る局所実行 | `worker-luna-high` | Luna high |
+| 方針確定後の文章修正・画像照合・画面操作・限定的なUI修正 | `worker-terra` | Terra medium |
+| 方針確定後で境界と受入が明確な局所実行 | `worker-sol-low` | Sol low |
+| 難しい因果分析や矛盾解消が残る局所作業 | `worker-sol-high` | Sol high |
+| 難しい前提・方針の相談、または独立評価 | `advisor-sol` / `reviewer-sol` | Sol xhigh |
+| 重大な競合仮説・論理の検討、または独立評価 | `advisor-astra` / `reviewer-astra` | Astra medium |
 
-- Parentは他のParentを起動しない。Luna Parent、Sol medium Parent配下のSol worker、Sol系Parent配下のSol high worker、Astra系Parent配下のLuna workerは用意しない。
-- 範囲・方針・受入条件を明確にでき、Parentに残る統括判断が限定された案件はSol medium Parentを基本とする。文章力や画像理解が必要な実行をTerra workerへ切り出せるなら、その実行の難しさだけでParentをhigh以上にしない。要求間の競合、原因分析、複数成果の難しい統合など、深い全体判断が残る場合にSol high / xhighを選ぶ。案件の規模や作業量だけでhigh以上にせず、mediumの失敗から段階的に昇格することも必須にしない。
-- Astra Parentは分割後にも重大な競合仮説や矛盾の統合判断が残り、Sol high / xhigh ParentとAdvisor・独立Reviewerでは補いにくい具体的な高難度に限定する。作業量だけでAstraを選ばない。
-- rootがParentを兼務する場合は案件の系統に合うworker・Advisor・Reviewerを使う。rootの参照補助 `assistant-luna` はhigh固定で、`worker-luna-low` は独立して起動されたSol系Parent専用とする。
-- rootの参照補助は、検索・抽出・要約にはassistant-luna、画像・画面・文書レイアウトの読解が中心ならassistant-terraを選ぶ。assistant-terraは読み取り専用とし、入力や保存などの変更操作を渡さない。
-- Luna lowは指示と受入条件が明確で、結果を容易に検査できる仕事に使う。曖昧な入力、照合の多さ、手戻りの懸念があればLuna highを選ぶ。
-- 文章の読み手への適合、画像・画面の理解や操作を中心とする局所実行にはTerra workerを選ぶ。方針・範囲・受入条件を確定して渡し、保存結果などで確認できることを条件とする。限定的なUI修正も対象とするが、難しいコードの因果分析や複数箇所の整合判断はSol側で扱う。Luna失敗後の自動昇格先にはせず、最初から仕事内容で選ぶ。モデル選択と必要なツール・アクセス権の確保は区別する。
-- 方針確定後の境界が明確で受入が容易な局所実行にはSol low workerを選べる。難しい因果分析や矛盾解消などの局所推論が残る場合はSol high workerを使う。作業量の多さやノイジーな指示だけでhighにしない。
-- workerは起動・引継ぎ・検査・再依頼・再実行まで含む完了時間と実効費用で選ぶ。委任の利点が乏しい小さな案件はParentが直接完結する。effort差だけで節約を保証せず、手戻りを防ぐhigh使用を単価だけで避けない。
-- 起動APIが履歴継承を制御できる場合、新担当には必要な原文・根拠・権限を明示し、全履歴は渡さない。`fork_turns` を指定できる場合は `none` を使う。利用中APIにない引数や役割名を推測しない。
-- ロールの設定値は各TOMLを正本とし、起動時にモデルやeffortを上書きしない。ツール上で指定したロールが利用できない場合は、不足と影響を報告する。
+- 参照補助は全系統で使える。相談・独立レビューも系統で自動的に決めず、明示要件、論点の難度・影響、別の視点による効果に基づいて選ぶ。Sol xhighは難しい前提や論理の確認に、Astra mediumは重大な競合仮説や結論を左右する難しい統合判断に使う。通常の確認はrootが直接行う。
+- 画面操作は方針・対象・許可範囲と保存結果の確認方法を確定してworkerに渡す。文章・画像・画面中心の仕事はTerra、難しい因果分析や整合判断は局所推論に適した担当を選ぶ。失敗時の自動昇格は行わない。
+- 上記のロールはrootから直接起動する末端担当であり、再委任は行わない。各ロールの設定値はTOMLを正本とし、起動時にモデル・effortを上書きしない。起動前に利用中のツールで実在する識別子・設定・必要な権限を確認する。利用できない場合は不足と影響を報告し、可能な範囲はrootが進める。
+- 起動APIが履歴継承を制御できる場合、全履歴を渡さず、必要な原文・根拠・権限を明示する。`fork_turns` を指定できる場合は `none` を使う。利用中APIにない引数や役割名を推測しない。
 - Codexのサブエージェントは親セッションの実行権限を継承する。Assistant・Advisor・Reviewerには変更操作を渡さない。書き込みを実行環境で制限する必要がある場合は、親セッションの権限で制限する。
 - セキュリティ観点の確認を委任するときは、`~/.codex/common/security-review.md` を読むよう担当へ伝える。

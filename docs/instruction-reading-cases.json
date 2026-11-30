@@ -42,46 +42,6 @@
       ]
     },
     {
-      "id": "initial-dot_codex-parent-astra",
-      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
-      "reads": [
-        {
-          "path": "dot_codex/agents/parent-astra.toml.tmpl",
-          "reason": "独立起動時の専用本文"
-        }
-      ]
-    },
-    {
-      "id": "initial-dot_codex-parent-sol-high",
-      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
-      "reads": [
-        {
-          "path": "dot_codex/agents/parent-sol-high.toml.tmpl",
-          "reason": "独立起動時の専用本文"
-        }
-      ]
-    },
-    {
-      "id": "initial-dot_codex-parent-sol-xhigh",
-      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
-      "reads": [
-        {
-          "path": "dot_codex/agents/parent-sol-xhigh.toml.tmpl",
-          "reason": "独立起動時の専用本文"
-        }
-      ]
-    },
-    {
-      "id": "initial-dot_codex-parent-sol",
-      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
-      "reads": [
-        {
-          "path": "dot_codex/agents/parent-sol.toml.tmpl",
-          "reason": "独立起動時の専用本文"
-        }
-      ]
-    },
-    {
       "id": "initial-dot_codex-reviewer-astra",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
@@ -202,12 +162,16 @@
         {
           "path": "dot_codex/common/root.md.tmpl",
           "reason": "案件開始時の共通本文"
+        },
+        {
+          "path": "dot_codex/common/team.md.tmpl",
+          "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         }
       ]
     },
     {
       "id": "codex-root-direct",
-      "conditions": "固定条件による限定回答。委任・コード調査・操作・保存なし。",
+      "conditions": "確認済みの根拠に基づく直接回答。実質的な企画・実作業・委任・操作・保存なし。",
       "reads": [
         {
           "path": "dot_codex/AGENTS.md.tmpl",
@@ -215,17 +179,17 @@
         },
         {
           "path": "dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
+          "reason": "案件開始時"
         },
         {
-          "path": "dot_codex/common/root-delegate.md.tmpl",
-          "reason": "開始時に固定した委任モード"
+          "path": "dot_codex/common/team.md.tmpl",
+          "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         }
       ]
     },
     {
-      "id": "codex-root-delegate",
-      "conditions": "委任と受領。Parent兼務・操作・保存なし。",
+      "id": "codex-root-plan",
+      "conditions": "rootが企画・統合を担当する。委任・API提案・実装・操作・保存なし。",
       "reads": [
         {
           "path": "dot_codex/AGENTS.md.tmpl",
@@ -233,25 +197,21 @@
         },
         {
           "path": "dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "dot_codex/common/root-delegate.md.tmpl",
-          "reason": "開始時に固定した委任モード"
+          "reason": "案件開始時"
         },
         {
           "path": "dot_codex/common/team.md.tmpl",
-          "reason": "責任・委任内容を定めた後の担当と起動方法の確認"
+          "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
         {
-          "path": "dot_codex/common/interface.md.tmpl",
-          "reason": "初回委任前"
+          "path": "dot_codex/common/planning.md.tmpl",
+          "reason": "実質的な企画・設計または委任の前"
         }
       ]
     },
     {
-      "id": "codex-root-delegate-recovery",
-      "conditions": "委任成果への広域・抽象的な指摘を受け、別Parentに引き継ぐ。初回委任で読んだ本文は再読しない。操作・保存なし。",
+      "id": "codex-root-local-delegation",
+      "conditions": "rootが企画し、切り出せる局所作業を直接委任して成果を受領する。root自身の実作業・操作・保存なし。末端担当の専用本文は別ケース。",
       "reads": [
         {
           "path": "dot_codex/AGENTS.md.tmpl",
@@ -259,89 +219,75 @@
         },
         {
           "path": "dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "dot_codex/common/root-delegate.md.tmpl",
-          "reason": "開始時に固定した委任モード"
+          "reason": "案件開始時"
         },
         {
           "path": "dot_codex/common/team.md.tmpl",
-          "reason": "責任・委任内容を定めた後の担当と起動方法の確認"
+          "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
+        },
+        {
+          "path": "dot_codex/common/planning.md.tmpl",
+          "reason": "実質的な企画・設計または委任の前"
         },
         {
           "path": "dot_codex/common/interface.md.tmpl",
-          "reason": "初回委任前"
+          "reason": "初回の委任前"
+        }
+      ]
+    },
+    {
+      "id": "codex-root-worker-recovery",
+      "conditions": "局所成果に広域・抽象的な指摘があり、別workerへ再作成を初めて委任する。root自身の実作業・操作・保存なし。",
+      "reads": [
+        {
+          "path": "dot_codex/AGENTS.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "dot_codex/common/root.md.tmpl",
+          "reason": "案件開始時"
+        },
+        {
+          "path": "dot_codex/common/team.md.tmpl",
+          "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
         {
           "path": "dot_codex/common/recovery.md.tmpl",
-          "reason": "ユーザーが委任成果への不満を示した時点"
-        }
-      ]
-    },
-    {
-      "id": "codex-root-parent-plan",
-      "conditions": "Parent兼務で企画を開始するまで。child起動・実作業・操作・保存なし。",
-      "reads": [
-        {
-          "path": "dot_codex/AGENTS.md.tmpl",
-          "reason": "グローバル入口"
-        },
-        {
-          "path": "dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "dot_codex/common/root-parent.md.tmpl",
-          "reason": "開始時に固定したParent兼務モード"
+          "reason": "広域・抽象的な不足への再作成"
         },
         {
           "path": "dot_codex/common/planning.md.tmpl",
-          "reason": "Parent兼務で実質的な企画を始める前"
-        }
-      ]
-    },
-    {
-      "id": "codex-root-parent-child",
-      "conditions": "Parent兼務で企画し、childを起動して成果を受領する。実作業・操作・保存なし。child自身の専用本文は別ケース。",
-      "reads": [
-        {
-          "path": "dot_codex/AGENTS.md.tmpl",
-          "reason": "グローバル入口"
-        },
-        {
-          "path": "dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "dot_codex/common/root-parent.md.tmpl",
-          "reason": "開始時に固定したParent兼務モード"
-        },
-        {
-          "path": "dot_codex/common/planning.md.tmpl",
-          "reason": "Parent兼務で実質的な企画を始める前"
-        },
-        {
-          "path": "dot_codex/common/team.md.tmpl",
-          "reason": "責任・委任内容を定めた後の担当と起動方法の確認"
+          "reason": "実質的な企画・設計または委任の前"
         },
         {
           "path": "dot_codex/common/interface.md.tmpl",
-          "reason": "初回委任前"
+          "reason": "初回の委任前"
         }
       ]
     },
     {
-      "id": "codex-parent-plan",
-      "conditions": "企画・統合とchild選択。API提案・実装・操作・保存なし。",
+      "id": "codex-root-handoff-recovery",
+      "conditions": "root自身が作成した全体成果への広域・抽象的な指摘を受け、新しいチャットへの引継ぎを用意する。委任・操作・保存なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/parent-sol.toml.tmpl",
-          "reason": "専用本文"
+          "path": "dot_codex/AGENTS.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "dot_codex/common/root.md.tmpl",
+          "reason": "案件開始時"
         },
         {
           "path": "dot_codex/common/team.md.tmpl",
-          "reason": "委任先の選択"
+          "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
+        },
+        {
+          "path": "dot_codex/common/planning.md.tmpl",
+          "reason": "実質的な企画・設計または委任の前"
+        },
+        {
+          "path": "dot_codex/common/recovery.md.tmpl",
+          "reason": "広域・抽象的な不足への再作成"
         }
       ]
     },

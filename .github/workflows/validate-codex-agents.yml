@@ -70,10 +70,6 @@ jobs:
               'terra': 'gpt-6.1-terra',
           }
           expected = {
-              'parent-sol': ('sol', 'medium', 'parent'),
-              'parent-sol-high': ('sol', 'high', 'parent'),
-              'parent-sol-xhigh': ('sol', 'xhigh', 'parent'),
-              'parent-astra': ('astra', 'low', 'parent'),
               'worker-luna-low': ('luna', 'low', 'worker'),
               'worker-luna-high': ('luna', 'high', 'worker'),
               'worker-sol-low': ('sol', 'low', 'worker'),
@@ -102,15 +98,15 @@ jobs:
               required = {
                   '.chezmoitemplates/agent/rules/core.md',
                   '.chezmoitemplates/agent/team/interface.md',
+                  '.chezmoitemplates/agent/team/child.md',
               }
-              if kind == 'parent':
-                  required.add('.chezmoitemplates/agent/team/planning.md')
-              else:
-                  required.add('.chezmoitemplates/agent/team/child.md')
-                  if kind != 'assistant':
-                      required.add('.chezmoitemplates/agent/team/' + kind + '.md')
+              if kind != 'assistant':
+                  required.add('.chezmoitemplates/agent/team/' + kind + '.md')
               assert actual == required, (path, actual)
           assert found == set(expected), found
+          team = source / 'dot_codex/common/team.md.tmpl'
+          documented_roles = set(re.findall(r'`((?:assistant|worker|advisor|reviewer)-[a-z-]+)`', team.read_text()))
+          assert documented_roles == found, (team, documented_roles)
           claude_expected = {'assistant', 'worker', 'advisor', 'reviewer'}
           claude_paths = sorted((source / 'private_dot_claude/agents').glob('*.md.tmpl'))
           claude_found = {path.name.removesuffix('.md.tmpl') for path in claude_paths}
@@ -129,7 +125,13 @@ jobs:
           for product in ('dot_codex', 'private_dot_claude'):
               design = source / product / 'common/design.md.tmpl'
               assert include.findall(design.read_text()) == ['.chezmoitemplates/agent/engineering/design.md'], design
-              team_entries = ('root', 'root-delegate', 'root-parent', 'recovery', 'planning', 'interface')
+              team_entries = ('root', 'recovery', 'planning', 'interface')
+              mode_entries = ('root-delegate', 'root-parent')
+              if product == 'private_dot_claude':
+                  team_entries += mode_entries
+              else:
+                  for mode in mode_entries:
+                      assert not (source / product / 'common' / (mode + '.md.tmpl')).exists(), mode
               engineering_entries = ('change-control', 'code-change', 'document-config')
               entries = [(name, 'team') for name in team_entries]
               entries += [(name, 'engineering') for name in engineering_entries]

@@ -6,33 +6,33 @@
 
 以下は形式の説明であり、新たな権限や承認を与えない。
 
-#### rootからParentへの方針検討
+#### rootからAdvisorへの方針検討
 
 ```text
 Purpose and deliverable: Recommend a review format that helps users see what needs their decision.
 Original request and context: User quote:「レビューが長くて、結局どこを見るべきか分からない。改善案を考えて」. Confirmed: proposal only. Root's interpretation: make decisions easy to find while keeping material risks visible. Working hypothesis: evidence and decision requests are currently mixed.
 Scope and authorization: Read-only. Use review guidelines v1 and the two shared examples.
 Decision latitude: Test the working hypothesis and identify other causes if supported. Choose which alternatives merit comparison. Recommend one direction with its tradeoffs. Changes require a separate instruction.
-Acceptance and verification: A1: Identify the cause using the examples. A2: Recommend a format and show where a decision, a material risk, and detailed evidence would appear. The Parent verifies both against the guidelines and examples.
+Acceptance and verification: A1: Identify the cause using the examples. A2: Recommend a format and show where a decision, a material risk, and detailed evidence would appear. The root checks both against the guidelines and examples and makes the decision.
 Inputs and handoff: Review guidelines v1 and examples A and B. Reply in this thread.
 ```
 
-Parentは目的を引き継ぎ、決定事項が後ろに埋もれる仮説と、短い要約で重大リスクが落ちる仮説を比較する。照合を分担するときは次のように範囲を切り出す。
+Advisorは決定事項が後ろに埋もれる仮説と、短い要約で重大リスクが落ちる仮説を比較する。根拠の照合を分担する必要があれば、rootがAssistantへ次のように範囲を切り出す。
 
 ```text
 Purpose and deliverable: Return a two-row evidence table for examples A and B.
 Scope and authorization: Read-only. Inspect examples A and B and the material-risk rule in review guidelines v1.
-Decision latitude: Identify where each example states the release decision and any blocking risk. Flag ambiguous wording to the Parent.
+Decision latitude: Identify where each example states the release decision and any blocking risk. Flag ambiguous wording to the root.
 Acceptance and verification: For each row, give the decision location, the visible risk or a supported omission, and paragraph references. Recheck each reference.
 ```
 
-Parentが候補の列挙だけで返した場合、rootは元のA2に照らして不足を具体的に伝える。
+Advisorが候補の列挙だけで返した場合、rootは元のA2に照らして不足を具体的に伝える。
 
 ```text
 Follow-up on A2 of the review format request: The options are clear. Recommend one based on both examples, and show where it puts the decision, blocking risks, and detailed evidence. Keep the read-only scope and explain any tradeoff that would change the recommendation.
 ```
 
-Parentからrootへの結果例。
+Advisorからrootへの結果例。
 
 ```text
 Status: Complete.
@@ -42,13 +42,13 @@ Verification: Checked the order of both examples and the risk rule in review gui
 Open items and requests: No trial with live reviews. The proposal is ready for a direction decision.
 ```
 
-#### Parentからworkerへの局所変更と検証
+#### rootからWorkerへの局所変更と検証
 
 ```text
 Purpose and deliverable: Correct the documented timeout default.
 Original request and context: User quote:「説明を30秒に直して」. Confirmed: the implementation default is 30 seconds.
 Scope and authorization: Edit the timeout paragraph in docs/settings.md. Preserve other contributors' changes. Runtime changes are out of scope.
-Decision latitude: Adjust surrounding wording for clarity. Raise any behavior discrepancy with the Parent.
+Decision latitude: Adjust surrounding wording for clarity. Raise any behavior discrepancy with the root.
 Acceptance and verification: A1: The paragraph states 30 seconds. A2: Your diff is limited to that paragraph. Check both against reference v1 and the diff.
 Inputs and handoff: Current workspace and reference v1. Return the diff location and checks in this thread.
 
@@ -77,7 +77,7 @@ Open items and requests: Can you share the timeout paragraph from v2? A3 depends
 Correction to the timeout documentation request, targeting the worktree you returned: Use reference v2 for A3. User quote:「先ほどの資料は旧版です。最新版はv2です」. Reference v2 states: “The default timeout is 30 seconds.” Compare it with the existing edit and report the result. If it conflicts with the confirmed default, raise it with me. Keep the original edit scope and acceptance criteria A1 and A2.
 ```
 
-回答はA3の結果と前回からの差分を示す。独立レビューが必要なら、Parentは原依頼・確定条件・解釈・修正後の対象版・成果・検証を独立Reviewerへ渡す。評価完了・要修正は有効な回答だが、成果の通過を意味しない。対象版や必要証拠が不足すれば、委任された評価が未完了なら対応待ちとし、判定不能の理由と不足を返す。
+回答はA3の結果と前回からの差分を示す。独立レビューが必要なら、rootは原依頼・確定条件・解釈・修正後の対象版・成果・検証を独立Reviewerへ渡す。評価完了・要修正は有効な回答だが、成果の通過を意味しない。対象版や必要証拠が不足すれば、委任された評価が未完了なら対応待ちとし、判定不能の理由と不足を返す。
 
 ### 設計参考（2026-11-05）
 

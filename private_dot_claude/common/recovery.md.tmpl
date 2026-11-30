@@ -1,1 +1,7 @@
 {{ include ".chezmoitemplates/agent/team/recovery.md" }}
+
+## Claude Codeの再作成と引継ぎ
+
+- 委任モードではrootが別Parentを確保する。元Parentは別Parentを起動せず、引継ぎ後の並行作成を行わない。
+- Parent兼務モードでは範囲を切り出せて別workerが再作成を担える場合にそのworkerへ渡す。案件全体やroot自身の判断の作り直しが必要なら、`common/root-parent.md` に従って新しいチャットへの引継ぎを用意する。
+- 独立レビューはParentが手配する。
