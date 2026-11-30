@@ -20,6 +20,9 @@
   - 言語別設計方針（Python, Node.js, Java）
 - **source-onlyテンプレート**
   - `.chezmoitemplates/` に共通ガイド本文を配置し、Claude/Codex双方に展開
+- **Zsh設定**
+  - `dot_zshrc` で Starship と Atuin の初期化を管理
+  - `dot_atuin/config.toml` で履歴から選んだコマンドを編集できる状態で呼び出す
 
 ## スコープ
 
@@ -56,6 +59,20 @@ chezmoi apply
 ```
 
 ## 使い方
+
+### Starship と Atuin の導入・更新
+
+リポジトリのルートで、利用する環境のコマンドを実行します。マニフェストには管理対象のパッケージを記録し、バージョンは各パッケージマネージャーの配布元に従います。
+
+macOS と WSL2 の Ubuntu 24.04 では、[Homebrew](https://docs.brew.sh/Installation) を用意し、`brew` が `PATH` に入った状態で実行します。
+
+```sh
+brew bundle install --file=packages/Brewfile
+```
+
+Windows の PowerShell 設定と WinGet によるパッケージ管理は、後日扱います。
+
+Zsh で `Ctrl+R` を押すと Atuin の履歴検索が開きます。候補を `Enter` または `Tab` で入力欄に戻し、必要に応じて編集してから `Enter` で実行できます。
 
 ### 設定ファイルの変更を反映
 

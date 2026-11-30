@@ -42,5 +42,8 @@ GoogleIME
 docs
 scripts
 
+# パッケージのマニフェストはリポジトリ内で使用する
+packages
+
 # エージェントの中間作業領域（配布しない）
 .agent-tmp
