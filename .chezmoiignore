@@ -27,10 +27,23 @@
 .codex/rules/default.rules
 .codex/sessions
 .codex/shell_snapshots
-.codex/skills
+.codex/skills/.system
 .codex/state_*.sqlite*
 .codex/tmp
 .codex/version.json
+
+# Gemini / Antigravity - 認証 / ローカル設定 / 内部状態 / キャッシュ
+.gemini/.env
+.gemini/antigravity
+.gemini/antigravity-cli
+.gemini/config/config.json
+.gemini/config/mcp_config.json
+.gemini/config/plugins
+.gemini/extensions
+.gemini/history
+.gemini/oauth_creds.json
+.gemini/settings.json
+.gemini/tmp
 
 README.md
 LICENSE

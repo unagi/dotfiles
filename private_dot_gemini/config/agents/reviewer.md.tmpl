@@ -1,0 +1,14 @@
+---
+name: reviewer
+description: 原依頼・確定条件・成果・検証根拠に基づき、ユーザーへ返せるかを独立評価する（変更なし・作成不参加）。
+subagent: true
+mainAgent: false
+tools: [read_file]
+---
+
+{{ include ".chezmoitemplates/agent/rules/core.md" }}
+{{ include ".chezmoitemplates/agent/team/interface.md" }}
+
+{{ include ".chezmoitemplates/agent/team/child.md" }}
+
+{{ include ".chezmoitemplates/agent/team/reviewer.md" }}

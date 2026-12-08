@@ -8,25 +8,28 @@
 
 - **Claude Code設定** - AIコーディングアシスタントの個人設定
   - グローバル指示（CLAUDE.md）
-  - 開発共通ガイド（common/development.md）
-  - プロジェクト用指示ファイル整備ガイド（common/project-instructions-guideline.md）
-  - 言語別設計方針（Python, Node.js, Java）
-  - カスタムエージェント・コマンド
-  - パーミッション設定
+  - 必須ゲート・チーム運用（common/）
+  - 共通スキル（skills/：開発・UI/UX・Colab・セキュリティ・指示文書整備・技術参照＋補助スクリプト）
+  - カスタムエージェント（agents/）
 - **Codex設定**
   - グローバル指示（AGENTS.md）
-  - 開発共通ガイド（common/development.md）
-  - プロジェクト用指示ファイル整備ガイド（common/project-instructions-guideline.md）
-  - 言語別設計方針（Python, Node.js, Java）
+  - 必須ゲート・チーム運用（common/）
+  - 共通スキル（skills/）
+  - カスタムエージェント（agents/）
+- **Gemini / Antigravity設定**
+  - グローバル指示（GEMINI.md：Antigravity・Gemini CLI 共用）
+  - 必須ゲート・チーム運用（config/common/）
+  - 共通スキル（config/skills/）
+  - カスタムエージェント（config/agents/：責務別の4ロール）
 - **source-onlyテンプレート**
-  - `.chezmoitemplates/` に共通ガイド本文を配置し、Claude/Codex双方に展開
+  - `.chezmoitemplates/` に共通ガイド本文を配置し、Claude/Codex/Antigravity へ展開
 - **Zsh設定**
   - `dot_zshrc` で Starship と Atuin の初期化を管理
   - `dot_atuin/config.toml` で履歴から選んだコマンドを編集できる状態で呼び出す
 
 ## スコープ
 
-- このリポジトリの主目的は、`~/.codex/` と `~/.claude/` のユーザーグローバル設定を管理・配布することです。
+- このリポジトリの主目的は、`~/.codex/`、`~/.claude/`、`~/.gemini/` のユーザーグローバル設定を管理・配布することです。
 - プロジェクトローカルの指示ファイル（`AGENTS.md` など）は各プロジェクト側が正本であり、本リポジトリでは整備ガイドを提供します。
 
 ## セットアップ
@@ -129,28 +132,22 @@ chezmoi status
 ├── .gitattributes                  # Git属性
 ├── LICENSE                         # MITライセンス
 ├── README.md                       # このファイル
-├── dot_codex/                      # ~/.codex/ にデプロイされる
+├── private_dot_codex/              # ~/.codex/ にデプロイされる
 │   ├── AGENTS.md.tmpl              # グローバル指示テンプレート
 │   ├── agents/                     # Codex custom agents（GPT-6系、末端11ロール）
-│   ├── common/
-│   │   ├── development.md.tmpl
-│   │   ├── project-instructions-guideline.md.tmpl
-│   │   ├── security-review.md.tmpl   # セキュリティ委任時の確認観点
-│   │   └── team.md.tmpl            # 製品別編成表・ロール識別子・モデル対応
-│   └── languages/
-│       ├── java.md.tmpl
-│       ├── node.md.tmpl
-│       └── python.md.tmpl
-└── private_dot_claude/             # ~/.claude/ にデプロイされる
-    ├── CLAUDE.md                   # グローバル指示
-    ├── agents/                     # Claude custom agents（責務別の4ロール）
-    ├── common/
-    │   ├── development.md.tmpl
-    │   ├── project-instructions-guideline.md.tmpl
-    │   ├── security-review.md.tmpl
-    │   └── team.md.tmpl
-    ├── commands/                   # カスタムコマンド
-    └── languages/                  # 言語別設計方針（source-onlyテンプレートから展開）
+│   ├── common/                     # 必須ゲート・チーム運用
+│   └── skills/                     # 3製品共通スキル（dev-workflow, ui-ux-design, colab-ops 等）
+├── private_dot_claude/             # ~/.claude/ にデプロイされる
+│   ├── CLAUDE.md.tmpl              # グローバル指示テンプレート
+│   ├── agents/                     # Claude custom agents（責務別の4ロール）
+│   ├── common/                     # 必須ゲート・チーム運用
+│   └── skills/                     # 3製品共通スキル
+└── private_dot_gemini/             # ~/.gemini/ にデプロイされる
+    ├── GEMINI.md.tmpl              # グローバル指示テンプレート（Antigravity / Gemini CLI 共用）
+    └── config/
+        ├── agents/                 # Antigravity custom agents（責務別の4ロール）
+        ├── common/                 # 必須ゲート・チーム運用
+        └── skills/                 # 3製品共通スキル
 ```
 
 ## エージェント関連ドキュメント
@@ -208,7 +205,7 @@ MIT License - 詳細は [LICENSE](LICENSE) を参照
 
 ## Web・UI/UXデザイン
 
-[デザインガイドラインの位置づけ](docs/design-guidelines.md)と[共有正本](.chezmoitemplates/agent/engineering/design.md)を参照。両製品の `common/design.md` として、企画・制作・批評の前に必要な担当が読む。
+[デザインガイドラインの位置づけ](docs/design-guidelines.md)と[共有正本](.chezmoitemplates/agent/engineering/design.md)を参照。3製品の共通スキル `ui-ux-design` として配布され、企画・制作・批評の前に必要な担当が適用する。
 
 ## 指示の保守と読込量
 

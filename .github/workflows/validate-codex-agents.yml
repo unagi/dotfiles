@@ -3,8 +3,9 @@ name: Validate agent templates
 on:
   pull_request:
     paths:
-      - 'dot_codex/**'
+      - 'private_dot_codex/**'
       - 'private_dot_claude/**'
+      - 'private_dot_gemini/**'
       - '.chezmoitemplates/**'
       - '.chezmoidata*'
       - '.chezmoidata/**'
@@ -15,8 +16,9 @@ on:
       - '.chezmoiignore'
   push:
     paths:
-      - 'dot_codex/**'
+      - 'private_dot_codex/**'
       - 'private_dot_claude/**'
+      - 'private_dot_gemini/**'
       - '.chezmoitemplates/**'
       - '.chezmoidata*'
       - '.chezmoidata/**'
@@ -41,8 +43,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Test instruction measurement
+      - name: Test instruction measurement and rule validation
         run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - name: Validate agent rule limits and skill/agent schemas
+        run: python3 scripts/validate-agent-rules.py
       - name: Report instruction reading size
         run: |
           python3 scripts/measure-instructions.py > "$RUNNER_TEMP/instruction-reading.md"
@@ -84,7 +88,7 @@ jobs:
           }
           found = set()
           include = re.compile(r'{{\s*include "([^"]+)"\s*}}')
-          for path in sorted((source / 'dot_codex/agents').glob('*.toml.tmpl')):
+          for path in sorted((source / 'private_dot_codex/agents').glob('*.toml.tmpl')):
               agent = tomllib.loads(path.read_text())
               name = agent['name']
               assert name not in found, path
@@ -104,43 +108,86 @@ jobs:
                   required.add('.chezmoitemplates/agent/team/' + kind + '.md')
               assert actual == required, (path, actual)
           assert found == set(expected), found
-          team = source / 'dot_codex/common/team.md.tmpl'
+          team = source / 'private_dot_codex/common/team.md.tmpl'
           documented_roles = set(re.findall(r'`((?:assistant|worker|advisor|reviewer)-[a-z-]+)`', team.read_text()))
           assert documented_roles == found, (team, documented_roles)
           claude_expected = {'assistant', 'worker', 'advisor', 'reviewer'}
-          claude_paths = sorted((source / 'private_dot_claude/agents').glob('*.md.tmpl'))
-          claude_found = {path.name.removesuffix('.md.tmpl') for path in claude_paths}
-          assert claude_found == claude_expected, claude_found
-          for path in claude_paths:
-              kind = path.name.removesuffix('.md.tmpl')
-              actual = set(include.findall(path.read_text()))
-              required = {
-                  '.chezmoitemplates/agent/rules/core.md',
-                  '.chezmoitemplates/agent/team/interface.md',
-                  '.chezmoitemplates/agent/team/child.md',
-              }
-              if kind != 'assistant':
-                  required.add('.chezmoitemplates/agent/team/' + kind + '.md')
-              assert actual == required, (path, actual)
-          for product in ('dot_codex', 'private_dot_claude'):
-              design = source / product / 'common/design.md.tmpl'
-              assert include.findall(design.read_text()) == ['.chezmoitemplates/agent/engineering/design.md'], design
+          for product, agents_rel in (
+              ('private_dot_claude', 'agents'),
+              ('private_dot_gemini', 'config/agents'),
+          ):
+              agent_paths = sorted((source / product / agents_rel).glob('*.md.tmpl'))
+              agent_found = {path.name.removesuffix('.md.tmpl') for path in agent_paths}
+              assert agent_found == claude_expected, (product, agent_found)
+              for path in agent_paths:
+                  kind = path.name.removesuffix('.md.tmpl')
+                  actual = set(include.findall(path.read_text()))
+                  required = {
+                      '.chezmoitemplates/agent/rules/core.md',
+                      '.chezmoitemplates/agent/team/interface.md',
+                      '.chezmoitemplates/agent/team/child.md',
+                  }
+                  if kind != 'assistant':
+                      required.add('.chezmoitemplates/agent/team/' + kind + '.md')
+                  assert actual == required, (path, actual)
+          expected_skills = {
+              'dev-workflow': [
+                  '.chezmoitemplates/agent/engineering/code-change.md',
+                  '.chezmoitemplates/agent/engineering/development.md',
+              ],
+              'ui-ux-design': ['.chezmoitemplates/agent/engineering/design.md'],
+              'colab-ops': ['.chezmoitemplates/agent/engineering/platforms/colab.md'],
+              'security-review': ['.chezmoitemplates/agent/engineering/security-review.md'],
+              'project-instructions': [
+                  '.chezmoitemplates/agent/engineering/document-config.md',
+                  '.chezmoitemplates/agent/engineering/project-instructions-guideline.md',
+              ],
+              'tech-reference': ['.chezmoitemplates/agent/engineering/technical-reference.md'],
+          }
+          superseded_common = (
+              'code-change.md.tmpl',
+              'design.md.tmpl',
+              'development.md.tmpl',
+              'document-config.md.tmpl',
+              'git.md.tmpl',
+              'investigation.md.tmpl',
+              'lint.md.tmpl',
+              'project-instructions-guideline.md.tmpl',
+              'security-review.md.tmpl',
+              'tdd.md.tmpl',
+              'technical-reference.md.tmpl',
+              'platforms/colab.md.tmpl',
+          )
+          for product, common_dir, skills_dir in (
+              ('private_dot_codex', 'common', 'skills'),
+              ('private_dot_claude', 'common', 'skills'),
+              ('private_dot_gemini', 'config/common', 'config/skills'),
+          ):
               team_entries = ('root', 'recovery', 'planning', 'interface')
               mode_entries = ('root-delegate', 'root-parent')
               if product == 'private_dot_claude':
                   team_entries += mode_entries
               else:
                   for mode in mode_entries:
-                      assert not (source / product / 'common' / (mode + '.md.tmpl')).exists(), mode
-              engineering_entries = ('change-control', 'code-change', 'document-config')
+                      assert not (source / product / common_dir / (mode + '.md.tmpl')).exists(), mode
+              engineering_entries = ('change-control', 'implementation')
               entries = [(name, 'team') for name in team_entries]
               entries += [(name, 'engineering') for name in engineering_entries]
+              entries += [('operations', 'rules')]
               for name, area in entries:
-                  path = source / product / 'common' / (name + '.md.tmpl')
+                  path = source / product / common_dir / (name + '.md.tmpl')
                   assert include.findall(path.read_text()) == [f'.chezmoitemplates/agent/{area}/{name}.md'], path
+              for old_rel in superseded_common:
+                  assert not (source / product / common_dir / old_rel).exists(), (product, old_rel)
+              skill_root = source / product / skills_dir
+              actual_skills = {p.name for p in skill_root.iterdir() if p.is_dir()}
+              assert actual_skills == set(expected_skills), (product, actual_skills)
+              for skill_name, req_includes in expected_skills.items():
+                  skill_md = skill_root / skill_name / 'SKILL.md.tmpl'
+                  assert include.findall(skill_md.read_text()) == req_includes, (skill_md, req_includes)
           assert not (source / '.chezmoitemplates/agent/engineering/work-scope.md').exists()
-          assert not (source / 'dot_codex/common/market-data-sources.md.tmpl').exists()
-          for folder in ('dot_codex', 'private_dot_claude', '.chezmoitemplates/agent'):
+          assert not (source / 'private_dot_codex/common/market-data-sources.md.tmpl').exists()
+          for folder in ('private_dot_codex', 'private_dot_claude', 'private_dot_gemini', '.chezmoitemplates/agent'):
               for path in (source / folder).rglob('*'):
                   if not path.is_file():
                       continue
@@ -151,11 +198,13 @@ jobs:
                   assert 'parent-advanced.md' not in body, path
                   if path.suffix == '.md':
                       assert not include.search(body), path
-          assert not (source / 'dot_codex/common/root-agent.md.tmpl').exists()
-          assert not (source / 'dot_codex/common/sub-agent.md.tmpl').exists()
-          assert (source / 'dot_codex/common/team.md.tmpl').is_file()
+          assert not (source / 'private_dot_codex/common/root-agent.md.tmpl').exists()
+          assert not (source / 'private_dot_codex/common/sub-agent.md.tmpl').exists()
+          assert (source / 'private_dot_codex/common/team.md.tmpl').is_file()
           assert (source / 'private_dot_claude/common/team.md.tmpl').is_file()
-          print(f'Validated {len(found)} Codex roles, 4 Claude roles, model/effort and includes')
+          assert (source / 'private_dot_gemini/config/common/team.md.tmpl').is_file()
+          assert include.findall((source / 'private_dot_gemini/GEMINI.md.tmpl').read_text()) == ['.chezmoitemplates/agent/rules/core.md']
+          print(f'Validated {len(found)} Codex roles, 4 Claude roles, 4 Antigravity roles, 6 cross-product skills, and includes')
       - name: Install chezmoi
         env:
           CHEZMOI_VERSION: '2.70.3'
@@ -166,15 +215,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/chezmoi-bin"
           tar -xzf "$RUNNER_TEMP/chezmoi.tar.gz" -C "$RUNNER_TEMP/chezmoi-bin" chezmoi
           echo "$RUNNER_TEMP/chezmoi-bin" >> "$GITHUB_PATH"
-      - name: Render templates and validate TOML
+      - name: Render templates and validate TOML and Antigravity rule limits
         shell: python
         run: |
+          import importlib.util
           import pathlib
           import subprocess
           import tomllib
 
           source = pathlib.Path.cwd()
-          templates = sorted((source / 'dot_codex/agents').glob('*.toml.tmpl'))
+          templates = sorted((source / 'private_dot_codex/agents').glob('*.toml.tmpl'))
           if not templates:
               raise SystemExit('No Codex agent templates found')
 
@@ -186,4 +236,49 @@ jobs:
                   check=True, capture_output=True, text=True, encoding='utf-8',
               )
               tomllib.loads(rendered.stdout)
-          print(f'Validated {len(templates)} Codex agent definitions')
+
+          spec = importlib.util.spec_from_file_location('validate_agent_rules', source / 'scripts/validate-agent-rules.py')
+          validator = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(validator)
+
+          gemini_templates = sorted((source / 'private_dot_gemini').rglob('*.tmpl'))
+          if not gemini_templates:
+              raise SystemExit('No Gemini/Antigravity templates found')
+          rule_paths = {p.resolve() for p in validator.collect_antigravity_rule_files(source)}
+          always_on_bytes = 0
+          always_on_chars = 0
+          for template in gemini_templates:
+              print(f'Validating {template.relative_to(source)}', flush=True)
+              rendered = subprocess.run(
+                  ['chezmoi', 'execute-template', '--source', str(source),
+                   '--file', str(template)],
+                  check=True, capture_output=True, text=True, encoding='utf-8',
+              )
+              if template.resolve() in rule_paths:
+                  text = rendered.stdout
+                  byte_len = len(text.encode('utf-8'))
+                  assert byte_len <= validator.ANTIGRAVITY_RULE_MAX_BYTES, (template, byte_len)
+                  fm, _ = validator.parse_frontmatter(text, str(template.relative_to(source)))
+                  trigger = fm.get('trigger', 'always_on') if fm else 'always_on'
+                  if trigger == 'always_on':
+                      always_on_bytes += byte_len
+                      always_on_chars += len(text)
+          assert always_on_bytes <= validator.ANTIGRAVITY_AGGREGATE_MAX_BYTES, always_on_bytes
+          assert always_on_chars <= validator.ANTIGRAVITY_AGGREGATE_MAX_CHARS, always_on_chars
+          skill_templates = sorted([
+              *(source / 'private_dot_codex/skills').rglob('*.tmpl'),
+              *(source / 'private_dot_claude/skills').rglob('*.tmpl'),
+          ])
+          for template in skill_templates:
+              print(f'Validating {template.relative_to(source)}', flush=True)
+              subprocess.run(
+                  ['chezmoi', 'execute-template', '--source', str(source),
+                   '--file', str(template)],
+                  check=True, capture_output=True, text=True, encoding='utf-8',
+              )
+          print(
+              f'Validated {len(templates)} Codex agent definitions, '
+              f'{len(gemini_templates)} Gemini/Antigravity templates, and '
+              f'{len(skill_templates)} Codex/Claude skill templates '
+              f'(always-on rules: {always_on_bytes} bytes, {always_on_chars} chars)'
+          )

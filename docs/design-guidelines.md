@@ -1,6 +1,6 @@
 # デザインガイドラインの位置づけ
 
-正本は [Web・UI/UXデザイン](../.chezmoitemplates/agent/engineering/design.md)。Codex・Claudeの `common/design.md` へ直接includeして配布する。root・Parent・childの規約から該当行為前に読み、実装入口にも参照先を示す。デザインだけの相談・レビューに開発手順全体を読み込ませない。
+正本は [Web・UI/UXデザイン](../.chezmoitemplates/agent/engineering/design.md)。Codex・Claude・Antigravity の共通スキル `ui-ux-design` へ直接includeして配布する。実装入口にも該当スキルを示し、デザインだけの相談・レビューに開発手順全体を読み込ませない。
 
 一般の要求整理、承認、実装・テスト、担当編成、独立レビューの条件は既存規約が所有する。ここでは利用の流れ、重要案の比較、視覚表現、実画面の批評に限定する。モデル・effort・権限は変更しない。指示と回答は既存の共通インターフェースを使い、新しい報告様式を重ねない。
 

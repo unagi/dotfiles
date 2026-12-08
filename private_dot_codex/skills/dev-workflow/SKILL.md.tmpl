@@ -1,0 +1,19 @@
+---
+name: dev-workflow
+description: コード調査・コード変更・開発環境選択（devcontainer/Volta/uv/SDKMAN!）・テスト（TDD）・lint・Git変更操作、およびPython/Node.js/Javaの言語別ガイドが必要な開発作業で使用する。
+---
+
+{{ include ".chezmoitemplates/agent/engineering/code-change.md" }}
+
+{{ include ".chezmoitemplates/agent/engineering/development.md" }}
+
+## リファレンス（必要時のみ参照）
+- コード調査: [references/investigation.md](references/investigation.md)
+- テスト・TDD: [references/tdd.md](references/tdd.md)
+- lint・静的解析: [references/lint.md](references/lint.md)
+- Git変更操作: [references/git.md](references/git.md)
+- 言語ガイド: [references/python.md](references/python.md) / [references/node.md](references/node.md) / [references/java.md](references/java.md)
+
+## 補助スクリプト（Python標準ライブラリのみ）
+- 環境定義の検出: `python3 scripts/detect_env.py`（`--json`対応）
+- `.agent-tmp/` の安全初期化・検証: `python3 scripts/init_agent_tmp.py --task <slug>`（`--check-only`対応）

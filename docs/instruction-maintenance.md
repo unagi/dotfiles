@@ -11,16 +11,16 @@
 | 文書・配置 | 読者と読む場面 | 所有する内容 | 他へ置く内容 |
 | --- | --- | --- | --- |
 | リポジトリ直下の `AGENTS.md` | このリポジトリの作業担当 | source編集・検証・配布の境界、保守ルールへの入口 | 配布先での業務手順、保守ルール全文 |
-| `dot_codex/AGENTS.md.tmpl`、`private_dot_claude/CLAUDE.md.tmpl` | 各環境の通常エージェント | 常時必要な原則と制約、詳細指示を読む契機・参照先 | 階層別の詳細フロー、編成一覧、変更経緯 |
+| `private_dot_codex/AGENTS.md.tmpl`、`private_dot_claude/CLAUDE.md.tmpl`、`private_dot_gemini/GEMINI.md.tmpl` | 各環境の通常エージェント | 常時必要な原則と制約、詳細指示を読む契機・参照先 | 階層別の詳細フロー、編成一覧、変更経緯 |
 | `.chezmoitemplates/agent/rules/core.md` | 全担当 | 常設の原理原則、使用言語、人への説明、承認・範囲・安全・根拠、詳細を読む境界 | 案件運用の手順、実装詳細 |
 | `.chezmoitemplates/agent/rules/operations.md` | 操作・記録をする担当 | computer-use、中間領域、権限拒否の具体手順。該当行為前に読む | role選択・企画設計、実装手順 |
-| `.chezmoitemplates/agent/engineering/` | 実装worker・自ら実作業をするParent/root | 開発共通ガイド、コード調査（`investigation.md`）、作業スコープ、Git、TDD、lint、指示文書整備、言語別ガイド。`security-review.md` の確認観点は各環境の `common/security-review.md.tmpl` へ配布 | 一般の安全・承認境界、チーム編成 |
+| `.chezmoitemplates/agent/engineering/` | 実装worker・自ら実作業をするParent/root | 開発共通ガイド、コード調査（`investigation.md`）、Git、TDD、lint、指示文書整備、技術参照、デザイン、Colab、セキュリティレビュー、言語別ガイド。各製品の共通スキル（`skills/`）または必須ゲート（`common/change-control.md.tmpl`、`common/implementation.md.tmpl`）へ直接includeして配布 | 一般の安全・承認境界、チーム編成 |
 | `.chezmoitemplates/agent/team/root.md` | 会話root。案件開始時 | 意図、課題と仮説の根拠、確定条件・完了条件、承認、ユーザーへの報告、復旧本文への導線 | 製品固有の分担、復旧の詳細、編成識別子 |
 | `.chezmoitemplates/agent/team/root-delegate.md` | Claude Codeの委任モードの会話root。モード選択時 | 直接扱う範囲、Parentの選定・指示・進捗確認・受入、初回委任と編成への導線 | Parentの実質的な調査・設計・制作、モード選択、復旧の詳細 |
 | `.chezmoitemplates/agent/team/root-parent.md` | Claude CodeのParent兼務モードの会話root。モード選択時 | planningへの導線、兼務で責任を持てる範囲、現在のモードで進めにくい場合の新チャットへの引継ぎ | planningの手順の再掲、製品別編成、復旧の詳細 |
 | `.chezmoitemplates/agent/team/recovery.md` | 回答・成果の不足、不満、再試行の依頼がユーザーの発言に現れたときの会話root。root本文から参照 | 指摘の範囲、元担当による修正、別個体による再作成 | 製品別の引継ぎ・担当選定、進捗確認、独立レビュー手順 |
-| `.chezmoitemplates/agent/engineering/design.md` と両製品の `common/design.md.tmpl` | Web・UI/UXの企画・制作・批評を行う担当。該当行為の前 | 利用の流れ、重要案の比較、視覚表現、実画面の評価。共有本文をcommonへ直接include | 一般の要求整理・実装・承認・チーム編成 |
-| `.chezmoitemplates/agent/engineering/platforms/colab.md` と両製品の `common/platforms/colab.md.tmpl` | Colabノートブックの設計・実装・変更を行う担当。planningまたはimplementationから該当行為の前に読む | GPUの割り当てと適合の確認、入力と結果保存、ランタイムの維持、実行環境の選択。共有本文をcommonへ直接include | 言語別の開発手順、一般の承認・操作手順 |
+| `.chezmoitemplates/agent/engineering/design.md` と各製品の `ui-ux-design` スキル | Web・UI/UXの企画・制作・批評を行う担当。該当行為の前 | 利用の流れ、重要案の比較、視覚表現、実画面の評価。共有本文を3製品の `ui-ux-design/SKILL.md.tmpl` へ直接include | 一般の要求整理・実装・承認・チーム編成 |
+| `.chezmoitemplates/agent/engineering/platforms/colab.md` と各製品の `colab-ops` スキル | Colabノートブックの設計・実装・変更を行う担当。該当行為の前 | GPUの割り当てと適合の確認、入力と結果保存、ランタイムの維持、実行環境の選択。共有本文を3製品の `colab-ops/SKILL.md.tmpl` へ直接include | 言語別の開発手順、一般の承認・操作手順 |
 | `docs/design-guidelines.md` | デザイン指示の利用者・メンテナ | 設計意図、教材との対応・限界、受入ケース、正本への入口 | 通常業務の独自規則 |
 | `.chezmoitemplates/agent/team/planning.md` | Codexのroot、Claude CodeのParent・兼務root | 確定条件を踏まえた調査・仮説検証・設計、分担・受入条件、検証計画、統合、独立レビュー、記録・再利用 | rootの意図整理、実装実行手順、製品別設定 |
 | `.chezmoitemplates/agent/team/child.md` | worker・Advisor・Reviewer・assistant | 指定範囲への集中、矛盾・実現困難等の返却、再委任禁止 | 案件全体の要求整理・統合、共通の報告書式 |
@@ -28,21 +28,24 @@
 | 同ディレクトリの `worker.md` | worker | 指示範囲内の局所判断・実行・検証 | ユーザー意図の再定義、案件全体の受入 |
 | 同ディレクトリの `advisor.md` | Advisor | 方針相談・成立条件・改善案 | 独立レビュー、ユーザー承認 |
 | 同ディレクトリの `reviewer.md` | Reviewer | 原依頼・解釈・成果の整合、ユーザーへ返せるかの判定 | childの工程管理、成果の作成 |
-| 各環境の `common/team.md.tmpl` | root・起動担当 | 製品別編成表・識別子・モデル対応・起動制約 | 共通案件運用の全文、承認ゲート再定義 |
-| 各環境の `common/root.md.tmpl`・`recovery.md.tmpl`・`planning.md.tmpl` とClaude Codeの `root-delegate.md.tmpl`・`root-parent.md.tmpl` | root・企画担当。各本文の読込条件に従う | 共有運用正本の直接includeと製品別の責務・読込・引継ぎ。Codexのroot選択と直接実行は `dot_codex/common/root.md.tmpl` が定める | 編成表や復旧本文の一括include、実装詳細 |
+| 各環境の `common/team.md.tmpl`（Antigravityは `config/common/team.md.tmpl`） | root・起動担当 | 製品別編成表・識別子・モデル対応・起動制約 | 共通案件運用の全文、承認ゲート再定義 |
+| 各環境の `common/root.md.tmpl`・`recovery.md.tmpl`・`planning.md.tmpl` とClaude Codeの `root-delegate.md.tmpl`・`root-parent.md.tmpl` | root・企画担当。各本文の読込条件に従う | 共有運用正本の直接includeと製品別の責務・読込・引継ぎ。Codexのroot選択と直接実行は `private_dot_codex/common/root.md.tmpl`、Antigravityは `private_dot_gemini/config/common/root.md.tmpl` が定める | 編成表や復旧本文の一括include、実装詳細 |
 | 各環境の `common/implementation.md.tmpl` と実作業・操作用テンプレート | 該当行為の担当 | 実作業/操作の正本配布、行為前の参照先・製品固有手順 | 全担当への実装詳細の常設 |
-| `dot_codex/agents/*.toml.tmpl` | 起動側と該当ロール | モデル・effort等の設定、固有の目的・入出力・制約、共通本文の取り込み | 取り込む共通本文の言い換え、rootに対する長い行動指示 |
+| `private_dot_codex/agents/*.toml.tmpl` | 起動側と該当ロール | モデル・effort等の設定、固有の目的・入出力・制約、共通本文の取り込み | 取り込む共通本文の言い換え、rootに対する長い行動指示 |
 | `private_dot_claude/agents/*.md.tmpl` | 起動側と該当ロール | Claudeの責務別assistant・worker・advisor・reviewerの設定と共通本文の取り込み | 旧職能ロールの復活、共通ゲートの再定義 |
+| `private_dot_gemini/config/agents/*.md.tmpl` | 起動側と該当ロール | Antigravityの責務別assistant・worker・advisor・reviewerの設定（`subagent`/`mainAgent`/`tools`）と共通本文の取り込み | 組み込みエージェント名との衝突、共通ゲートの再定義 |
+| 各製品の `skills/*`（`private_dot_codex/skills/`、`private_dot_claude/skills/`、`private_dot_gemini/config/skills/`）と `.chezmoitemplates/agent/skills/` | 業務別スキルを適用する全担当 | Open Agent Skills 形式の共通スキル（`dev-workflow`, `ui-ux-design`, `colab-ops`, `security-review`, `project-instructions`, `tech-reference`）と補助スクリプト（`detect_env.py`, `init_agent_tmp.py`, `check_instructions.py`） | 常時ルール・安全必須ゲート（`core`, `change-control`, `operations`, `root`）の代替 |
 | `docs/codex-subagents.md` | 構造を知りたい利用者 | 全体像、情報の流れ、設計意図、正本へのリンク | 運用規則の独自追加、詳細手順の複製 |
 | `docs/codex-agent-model-selection.md` | 編成を確認・評価する利用者とメンテナ | 設定由来の比較表、評価・受入ケース、変更経緯 | 設定や権限の別の正本 |
 | `docs/codex-model-selection-guidelines.md` | モデルや担当を見直すメンテナ | 仕事の種類別の評価軸、委任を含む総負担、根拠の扱い | 現行設定、採用履歴、変更手順、通常業務の担当選択 |
-| `engineering/change-control.md` と両製品common | 変更担当・変更前 | 変更種別の承認条件、テスト・Gitへの導線 | 個別業務の実行手順 |
-| `engineering/code-change.md`・`document-config.md` と両製品common | 該当業務の担当・実作業前 | 業務別手順と必要ガイドへの導線。言語ガイドの具体的な配布先パスは製品別code-change入口が所有 | 共通承認・レビューの再定義 |
+| `engineering/change-control.md` と各製品common | 変更担当・変更前 | 変更種別の承認条件、テスト・Gitへの導線 | 個別業務の実行手順 |
+| `engineering/code-change.md`・`document-config.md` と各製品スキル | 該当業務の担当・実作業前 | `dev-workflow`・`project-instructions` スキルの入口本文と `references/` への導線 | 共通承認・レビューの再定義 |
 | `docs/agent-interface-examples.md` | 共通契約の利用者・保守担当 | エージェント間通信の記入例と設計参考 | 運用規則の追加 |
 | `docs/market-data-sources-history.md` | 過去記録を確認する保守担当 | 旧台帳の保存。配布しない | 現在の取得経路・利用許可の指定 |
 | `docs/instruction-reading-results.md` | 整理結果を確認する保守担当 | 固定基準との比較結果、経路変更の説明、検証限界 | 規則の正本 |
 | 本書 | 指示を追加・変更・整理するメンテナ | 配置、重複、参照、変更・検証の基準 | 通常業務で読むべき行動規則 |
 | `scripts/measure-instructions.py`、`scripts/test_measure_instructions.py` | 保守担当・CI | 読込量の計測と計測器の検証 | 指示の権限や本文の変更 |
+| `scripts/validate-agent-rules.py`、`scripts/test_validate_agent_rules.py` | 保守担当・CI | Antigravityのルール上限・二重読込防止・Skill/Agent互換性の検証とテスト | 指示の権限や本文の変更 |
 | `docs/instruction-reading-cases.json`、`docs/instruction-reading-baseline.json` | 保守担当・レビュー担当 | 担当×業務の読込条件・経路、比較用基準値 | 実行時のルーティング規則 |
 | `README.md` | リポジトリ利用者 | 目的、構造、各資料への入口 | 上記各文書の詳細な再掲 |
 
@@ -55,9 +58,10 @@
 | 担当 | 起動時の専用本文 | 追加で読む時点 |
 | --- | --- | --- |
 | Codexのroot | グローバル入口のcore | 案件開始時に `common/root.md`。実質的な企画・設計や委任前に `common/planning.md`。復旧は `root.md` の条件に該当したときに `common/recovery.md` |
+| Antigravity / Geminiのroot | グローバル入口（`GEMINI.md`）のcore | 案件開始時に `config/common/root.md`。実質的な企画・設計や委任前に `config/common/planning.md`。復旧は `root.md` の条件に該当したときに `config/common/recovery.md` |
 | Claude Codeのroot | グローバル入口のcore、既定モードと開始時の選択 | 案件開始時に `common/root.md` と選んだモードの本文1件。復旧は `root.md` の条件に該当したときに `common/recovery.md` |
 | Claude CodeのParent・兼務root | 兼務rootは上記のrootと同じ。プロジェクト定義で独立したParentを置く場合はその定義 | `common/planning.md` および担当を起動する前に `common/team.md`。自ら実作業をする前は `common/implementation.md` と必要資料 |
-| Worker | core、team/child.md、team/worker.md | 実作業前にcommon/implementation.md、対象の開発・言語・TDD/lint/Git等 |
+| Worker | core、team/child.md、team/worker.md | 実作業前に `common/implementation.md`・`common/change-control.md`、業務に応じて `dev-workflow` 等の共通スキルと必要リファレンス |
 | Reviewer・Advisor・assistant | core、team/child.md、担当別本文 | 委任された案件資料・必要な個別規約。実装詳細は一括配布しない |
 
 Codexはユーザーが選んだrootで直接進め、必要な局所作業のみ担当を起動する。Claude Codeは開始時の指定を優先し、既定はParent兼務モードとする。委任やレビューに先立つ読込は各製品のroot運用とplanningに従う。実作業・操作・記録などの行為前に読む資料はcoreから案内し、専用ロールに重ねて記載しない。既読不変なら再読不要。必読資料が取得できなければ該当行為を進めない。
@@ -122,13 +126,28 @@ python3 scripts/measure-instructions.py --write-baseline
 
 基準値には本文そのものや端末固有絶対パスを保存しない。基準値更新の理由と前後差を変更説明に残す。計測器・テストは `scripts/`、ケースと基準値は `docs/` に置き、いずれも配布対象外とする。
 
+### ルール上限とスキル・エージェント互換性を検証する
+
+Antigravity の常時ルール上限（1 ファイル 24,000 bytes、合算 20,000 tokens 予算に対する保守的上限）、二重読込防止、および 3 製品共通の `SKILL.md` / Antigravity カスタムエージェント frontmatter の整合は、次のコマンドと GitHub Actions で常時テストする。Python 3.9 以降の標準ライブラリのみを使用し、`chezmoi` を実行しない。
+
+```sh
+python3 scripts/validate-agent-rules.py
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+```
+
+- 1 ファイル上限: 展開後の Antigravity ルールファイルは UTF-8 で 24,000 bytes 以下とする（20,000 bytes 超は警告）。
+- 常時ルール合算予算: Antigravity の常時読込ルール合計は保守的上限（36,000 bytes かつ 15,000 文字）以下とする。
+- 二重読込防止: 複数の常時ルールファイル（`GEMINI.md.tmpl` と `config/rules/*` 等）に同一の共有テンプレート（例: `core.md`）を重複 `include` しない。
+- Skill 互換性: 3 製品共通の `SKILL.md` は YAML frontmatter に `name`（親ディレクトリ名と一致、kebab-case、64 文字以内）と `description`（非空、500 文字以内）を必須とする。
+- CI ではこれに加え、`chezmoi execute-template` による展開結果に対しても同じルール上限・構文検査を実行する。
+
 整理ごとに対象・保持条件・検証結果を確認する。共通の安全・承認境界はcore、課題設定と承認仲介はroot、指摘後の修正・交代はrecovery、企画・受入・独立レビューはplanning、末端責務はchildと担当別本文、実作業はengineeringが所有する。製品別の責務と引継ぎは対応する入口で定める。全ロールは共通原則を明示的に取り込む。保守用docsを運用時の必須参照にしない。
 
 ## Codexのモデル更新手順
 
 ### 候補と影響を確認する
 
-1. 新モデルの公開・旧モデルの廃止予定・利用条件の変更・実運用での問題を見直しの契機とする。対象ロールと担当業務、現行のモデル・effort、選び直す理由を [TOMLテンプレート](../dot_codex/agents/) と [チーム設定](../dot_codex/common/team.md.tmpl) から整理する。
+1. 新モデルの公開・旧モデルの廃止予定・利用条件の変更・実運用での問題を見直しの契機とする。対象ロールと担当業務、現行のモデル・effort、選び直す理由を [TOMLテンプレート](../private_dot_codex/agents/) と [チーム設定](../private_dot_codex/common/team.md.tmpl) から整理する。
 2. [Codexのモデル資料](https://learn.chatgpt.com/docs/models) と [変更履歴](https://learn.chatgpt.com/docs/changelog) で、対象クライアントでの提供、正式なモデルID、プラン・ワークスペース条件を確認する。対応effortや最低CLI版は、対象版の一次資料や [Codexの公開モデルカタログ](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json) の該当リリースタグで照合する。APIでの提供、クライアントの対応、利用環境のアカウントでの起動可否はそれぞれ記録する。
 3. 候補ごとにロールの用途と必要なツール、入力形式、コンテキスト、権限を照合する。同じ系統の後継は現行effortを起点とする。非対応の場合は候補値を根拠付きで比較し、選定根拠が足りなければそのロールを保留する。[モデル選定基準](codex-model-selection-guidelines.md)に沿って、代表案件で必要な品質と総負担を定め、候補を評価する。担当や権限の変更が承認範囲を超える場合は確認する。
 
