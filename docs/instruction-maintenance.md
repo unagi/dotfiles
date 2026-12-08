@@ -34,7 +34,7 @@
 | `private_dot_codex/agents/*.toml.tmpl` | 起動側と該当ロール | モデル・effort等の設定、固有の目的・入出力・制約、共通本文の取り込み | 取り込む共通本文の言い換え、rootに対する長い行動指示 |
 | `private_dot_claude/agents/*.md.tmpl` | 起動側と該当ロール | Claudeの責務別assistant・worker・advisor・reviewerの設定と共通本文の取り込み | 旧職能ロールの復活、共通ゲートの再定義 |
 | `private_dot_gemini/config/agents/*.md.tmpl` | 起動側と該当ロール | Antigravityの責務別assistant・worker・advisor・reviewerの設定（`subagent`/`mainAgent`/`tools`）と共通本文の取り込み | 組み込みエージェント名との衝突、共通ゲートの再定義 |
-| 各製品の `skills/*`（`private_dot_codex/skills/`、`private_dot_claude/skills/`、`private_dot_gemini/config/skills/`）と `.chezmoitemplates/agent/skills/` | 業務別スキルを適用する全担当 | Open Agent Skills 形式の共通スキル（`dev-workflow`, `ui-ux-design`, `colab-ops`, `security-review`, `project-instructions`, `tech-reference`）と補助スクリプト（`detect_env.py`, `init_agent_tmp.py`） | 常時ルール・安全必須ゲート（`core`, `change-control`, `operations`, `root`）の代替 |
+| 各製品の `skills/*`（`private_dot_codex/skills/`、`private_dot_claude/skills/`、`private_dot_gemini/config/skills/`）と `.chezmoitemplates/agent/skills/` | 業務別スキルを適用する全担当 | Open Agent Skills 形式の共通スキル（`dev-workflow`, `ui-ux-design`, `colab-ops`, `security-review`, `project-instructions`, `tech-reference`）と補助スクリプト（`detect_env.py`, `init_agent_tmp.py`, `check_instructions.py`） | 常時ルール・安全必須ゲート（`core`, `change-control`, `operations`, `root`）の代替 |
 | `docs/codex-subagents.md` | 構造を知りたい利用者 | 全体像、情報の流れ、設計意図、正本へのリンク | 運用規則の独自追加、詳細手順の複製 |
 | `docs/codex-agent-model-selection.md` | 編成を確認・評価する利用者とメンテナ | 設定由来の比較表、評価・受入ケース、変更経緯 | 設定や権限の別の正本 |
 | `docs/codex-model-selection-guidelines.md` | モデルや担当を見直すメンテナ | 仕事の種類別の評価軸、委任を含む総負担、根拠の扱い | 現行設定、採用履歴、変更手順、通常業務の担当選択 |

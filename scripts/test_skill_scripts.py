@@ -7,17 +7,19 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/dev-workflow/scripts'
+PROJ_SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/project-instructions/scripts'
 
 
-def load_module(name: str, filename: str):
-    spec = importlib.util.spec_from_file_location(name, SCRIPTS_DIR / filename)
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-detect_env = load_module('detect_env', 'detect_env.py')
-init_agent_tmp = load_module('init_agent_tmp', 'init_agent_tmp.py')
+detect_env = load_module('detect_env', SCRIPTS_DIR / 'detect_env.py')
+init_agent_tmp = load_module('init_agent_tmp', SCRIPTS_DIR / 'init_agent_tmp.py')
+check_instructions = load_module('check_instructions', PROJ_SCRIPTS_DIR / 'check_instructions.py')
 
 
 class SkillScriptsTests(unittest.TestCase):
@@ -86,6 +88,44 @@ class SkillScriptsTests(unittest.TestCase):
             ok4, rel4 = init_agent_tmp.init_agent_tmp(root, check_only=True)
             self.assertTrue(ok4, rel4)
             self.assertEqual(rel4, '.agent-tmp')
+
+    def test_check_instructions_detects_limits_broken_links_and_skill_errors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'docs').mkdir()
+            (root / 'docs/guide.md').write_text('# Guide\n', encoding='utf-8')
+            (root / 'AGENTS.md').write_text(
+                '# Rules\n[ok](docs/guide.md)\n```\n[ignored](missing.md)\n```\n',
+                encoding='utf-8',
+            )
+            skill_dir = root / '.agents/skills/demo-skill'
+            skill_dir.mkdir(parents=True)
+            (skill_dir / 'SKILL.md').write_text(
+                '---\nname: demo-skill\ndescription: Demo skill.\n---\n# Body\n',
+                encoding='utf-8',
+            )
+            ok_report = check_instructions.inspect_project(root)
+            self.assertTrue(ok_report['ok'], ok_report['errors'])
+
+            # Introduce oversized rule, broken link, and invalid skill name
+            (root / 'GEMINI.md').write_text('[bad](docs/nope.md)\n' + ('a' * 24001), encoding='utf-8')
+            bad_skill = root / '.agents/skills/bad-skill'
+            bad_skill.mkdir(parents=True)
+            (bad_skill / 'SKILL.md').write_text(
+                '---\nname: mismatch\ndescription: ""\n---\n# Body\n',
+                encoding='utf-8',
+            )
+            bad_report = check_instructions.inspect_project(root)
+            self.assertFalse(bad_report['ok'])
+            joined = '\n'.join(bad_report['errors'])
+            self.assertIn('exceeds 24000-byte limit', joined)
+            self.assertIn('broken relative link', joined)
+            self.assertIn('does not match directory', joined)
+            self.assertIn('missing non-empty description', joined)
+
+    def test_check_instructions_passes_on_this_repository(self):
+        report = check_instructions.inspect_project(ROOT)
+        self.assertTrue(report['ok'], report['errors'])
 
 
 if __name__ == '__main__':
