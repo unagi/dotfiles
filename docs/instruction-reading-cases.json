@@ -312,7 +312,7 @@
           "reason": "実質的な企画・設計または委任の前"
         },
         {
-          "path": "private_dot_codex/common/platforms/colab.md.tmpl",
+          "path": "private_dot_codex/skills/colab-ops/SKILL.md.tmpl",
           "reason": "Colabの設計前。planningからの条件付き参照"
         }
       ]
@@ -364,27 +364,23 @@
           "reason": "変更前の承認条件"
         },
         {
-          "path": "private_dot_codex/common/code-change.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/SKILL.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
         },
         {
-          "path": "private_dot_codex/common/development.md.tmpl",
-          "reason": "開発共通"
-        },
-        {
-          "path": "private_dot_codex/common/investigation.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "private_dot_codex/common/tdd.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/tdd.md.tmpl",
           "reason": "関連テスト実行"
         },
         {
-          "path": "private_dot_codex/common/lint.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/lint.md.tmpl",
           "reason": "lint実行"
         },
         {
-          "path": "private_dot_codex/languages/node.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/node.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -406,23 +402,19 @@
           "reason": "変更前の承認条件"
         },
         {
-          "path": "private_dot_codex/common/platforms/colab.md.tmpl",
+          "path": "private_dot_codex/skills/colab-ops/SKILL.md.tmpl",
           "reason": "Colabのコード変更前。implementationからの条件付き参照"
         },
         {
-          "path": "private_dot_codex/common/code-change.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/SKILL.md.tmpl",
           "reason": "コード変更"
         },
         {
-          "path": "private_dot_codex/common/development.md.tmpl",
-          "reason": "開発共通"
-        },
-        {
-          "path": "private_dot_codex/common/investigation.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "private_dot_codex/languages/python.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/python.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -444,12 +436,8 @@
           "reason": "変更前の承認条件"
         },
         {
-          "path": "private_dot_codex/common/document-config.md.tmpl",
+          "path": "private_dot_codex/skills/project-instructions/SKILL.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
-        },
-        {
-          "path": "private_dot_codex/common/project-instructions-guideline.md.tmpl",
-          "reason": "指示文書の整備"
         }
       ]
     },
@@ -470,31 +458,27 @@
           "reason": "変更前の承認条件"
         },
         {
-          "path": "private_dot_codex/common/code-change.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/SKILL.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
         },
         {
-          "path": "private_dot_codex/common/development.md.tmpl",
-          "reason": "開発共通"
-        },
-        {
-          "path": "private_dot_codex/common/investigation.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "private_dot_codex/common/tdd.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/tdd.md.tmpl",
           "reason": "関連テスト実行"
         },
         {
-          "path": "private_dot_codex/common/lint.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/lint.md.tmpl",
           "reason": "lint実行"
         },
         {
-          "path": "private_dot_codex/languages/node.md.tmpl",
+          "path": "private_dot_codex/skills/dev-workflow/references/node.md.tmpl",
           "reason": "対象言語"
         },
         {
-          "path": "private_dot_codex/common/design.md.tmpl",
+          "path": "private_dot_codex/skills/ui-ux-design/SKILL.md.tmpl",
           "reason": "UI制作"
         },
         {
@@ -512,7 +496,7 @@
           "reason": "専用本文"
         },
         {
-          "path": "private_dot_codex/common/design.md.tmpl",
+          "path": "private_dot_codex/skills/ui-ux-design/SKILL.md.tmpl",
           "reason": "デザイン批評前"
         }
       ]
@@ -652,7 +636,7 @@
           "reason": "Parent兼務で実質的な企画を始める前"
         },
         {
-          "path": "private_dot_claude/common/platforms/colab.md.tmpl",
+          "path": "private_dot_claude/skills/colab-ops/SKILL.md.tmpl",
           "reason": "Colabの設計前。planningからの条件付き参照"
         }
       ]
@@ -674,23 +658,19 @@
           "reason": "変更前の承認条件"
         },
         {
-          "path": "private_dot_claude/common/platforms/colab.md.tmpl",
+          "path": "private_dot_claude/skills/colab-ops/SKILL.md.tmpl",
           "reason": "Colabのコード変更前。implementationからの条件付き参照"
         },
         {
-          "path": "private_dot_claude/common/code-change.md.tmpl",
+          "path": "private_dot_claude/skills/dev-workflow/SKILL.md.tmpl",
           "reason": "コード変更"
         },
         {
-          "path": "private_dot_claude/common/development.md.tmpl",
-          "reason": "開発共通"
-        },
-        {
-          "path": "private_dot_claude/common/investigation.md.tmpl",
+          "path": "private_dot_claude/skills/dev-workflow/references/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "private_dot_claude/languages/python.md.tmpl",
+          "path": "private_dot_claude/skills/dev-workflow/references/python.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -744,19 +724,15 @@
           "reason": "変更前の承認条件"
         },
         {
-          "path": "private_dot_gemini/config/common/code-change.md.tmpl",
+          "path": "private_dot_gemini/config/skills/dev-workflow/SKILL.md.tmpl",
           "reason": "コード変更"
         },
         {
-          "path": "private_dot_gemini/config/common/development.md.tmpl",
-          "reason": "開発共通"
-        },
-        {
-          "path": "private_dot_gemini/config/common/investigation.md.tmpl",
+          "path": "private_dot_gemini/config/skills/dev-workflow/references/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "private_dot_gemini/config/languages/python.md.tmpl",
+          "path": "private_dot_gemini/config/skills/dev-workflow/references/python.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -778,7 +754,7 @@
           "reason": "実質的な企画・設計の前"
         },
         {
-          "path": "private_dot_gemini/config/common/design.md.tmpl",
+          "path": "private_dot_gemini/config/skills/ui-ux-design/SKILL.md.tmpl",
           "reason": "Web・UI/UXの企画・制作・批評の前"
         }
       ]
@@ -800,8 +776,48 @@
           "reason": "実質的な企画・設計の前"
         },
         {
-          "path": "private_dot_gemini/config/common/platforms/colab.md.tmpl",
+          "path": "private_dot_gemini/config/skills/colab-ops/SKILL.md.tmpl",
           "reason": "Colabの設計前。planningからの条件付き参照"
+        }
+      ]
+    },
+    {
+      "id": "initial-private_dot_gemini-advisor",
+      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/config/agents/advisor.md.tmpl",
+          "reason": "独立起動時の専用本文"
+        }
+      ]
+    },
+    {
+      "id": "initial-private_dot_gemini-assistant",
+      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/config/agents/assistant.md.tmpl",
+          "reason": "独立起動時の専用本文"
+        }
+      ]
+    },
+    {
+      "id": "initial-private_dot_gemini-reviewer",
+      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/config/agents/reviewer.md.tmpl",
+          "reason": "独立起動時の専用本文"
+        }
+      ]
+    },
+    {
+      "id": "initial-private_dot_gemini-worker",
+      "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/config/agents/worker.md.tmpl",
+          "reason": "独立起動時の専用本文"
         }
       ]
     }

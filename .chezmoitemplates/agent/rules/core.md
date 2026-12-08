@@ -10,7 +10,7 @@
 - 判断に影響する不足は推測で補わず、影響とともに確認する。根拠・検証・未実施・未解決を示し、有効な証拠は再利用する。
 
 ## 変更と実行の境界
-- 製品別の `common/` はCodexなら `~/.codex/common/`、Claude Codeなら `~/.claude/common/`、Antigravityなら `~/.gemini/config/common/` を指す。変更前に `common/change-control.md` を読む。コード調査・実装・検証やその他の実作業の前に `common/implementation.md` を読み、対象別資料を確認する。Web・UI/UXの企画・制作・批評の前には `common/design.md` を読み、委任先にもその参照を渡す。必要本文が取得できなければ該当行為を停止する。
+- 製品別の `common/` はCodexなら `~/.codex/common/`、Claude Codeなら `~/.claude/common/`、Antigravityなら `~/.gemini/config/common/` を指す。変更前に `common/change-control.md` を読む。コード調査・実装・検証やその他の実作業の前に `common/implementation.md` を読み、該当するスキルと必要資料を確認する。必要本文が取得できなければ該当行為を停止する。
 
 ## 安全・操作
 - トークン・秘密情報を出力せず、secrets/credentials等の機密ファイルを読まない。必要な担当・資料・権限を推測や架空ロールで代替しない。設定値を能力の証明や権限の拡張としない。

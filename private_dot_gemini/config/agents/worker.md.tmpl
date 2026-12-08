@@ -1,0 +1,14 @@
+---
+name: worker
+description: 方針と受入条件が確定した指定範囲の調査・実装・検証を担当し、差分と根拠を依頼元へ返す。
+subagent: true
+mainAgent: false
+tools: [read_file, edit_file, write_file, run_command, manage_task, search_web]
+---
+
+{{ include ".chezmoitemplates/agent/rules/core.md" }}
+{{ include ".chezmoitemplates/agent/team/interface.md" }}
+
+{{ include ".chezmoitemplates/agent/team/child.md" }}
+
+{{ include ".chezmoitemplates/agent/team/worker.md" }}

@@ -112,27 +112,57 @@ jobs:
           documented_roles = set(re.findall(r'`((?:assistant|worker|advisor|reviewer)-[a-z-]+)`', team.read_text()))
           assert documented_roles == found, (team, documented_roles)
           claude_expected = {'assistant', 'worker', 'advisor', 'reviewer'}
-          claude_paths = sorted((source / 'private_dot_claude/agents').glob('*.md.tmpl'))
-          claude_found = {path.name.removesuffix('.md.tmpl') for path in claude_paths}
-          assert claude_found == claude_expected, claude_found
-          for path in claude_paths:
-              kind = path.name.removesuffix('.md.tmpl')
-              actual = set(include.findall(path.read_text()))
-              required = {
-                  '.chezmoitemplates/agent/rules/core.md',
-                  '.chezmoitemplates/agent/team/interface.md',
-                  '.chezmoitemplates/agent/team/child.md',
-              }
-              if kind != 'assistant':
-                  required.add('.chezmoitemplates/agent/team/' + kind + '.md')
-              assert actual == required, (path, actual)
-          for product, common_dir in (
-              ('private_dot_codex', 'common'),
-              ('private_dot_claude', 'common'),
-              ('private_dot_gemini', 'config/common'),
+          for product, agents_rel in (
+              ('private_dot_claude', 'agents'),
+              ('private_dot_gemini', 'config/agents'),
           ):
-              design = source / product / common_dir / 'design.md.tmpl'
-              assert include.findall(design.read_text()) == ['.chezmoitemplates/agent/engineering/design.md'], design
+              agent_paths = sorted((source / product / agents_rel).glob('*.md.tmpl'))
+              agent_found = {path.name.removesuffix('.md.tmpl') for path in agent_paths}
+              assert agent_found == claude_expected, (product, agent_found)
+              for path in agent_paths:
+                  kind = path.name.removesuffix('.md.tmpl')
+                  actual = set(include.findall(path.read_text()))
+                  required = {
+                      '.chezmoitemplates/agent/rules/core.md',
+                      '.chezmoitemplates/agent/team/interface.md',
+                      '.chezmoitemplates/agent/team/child.md',
+                  }
+                  if kind != 'assistant':
+                      required.add('.chezmoitemplates/agent/team/' + kind + '.md')
+                  assert actual == required, (path, actual)
+          expected_skills = {
+              'dev-workflow': [
+                  '.chezmoitemplates/agent/engineering/code-change.md',
+                  '.chezmoitemplates/agent/engineering/development.md',
+              ],
+              'ui-ux-design': ['.chezmoitemplates/agent/engineering/design.md'],
+              'colab-ops': ['.chezmoitemplates/agent/engineering/platforms/colab.md'],
+              'security-review': ['.chezmoitemplates/agent/engineering/security-review.md'],
+              'project-instructions': [
+                  '.chezmoitemplates/agent/engineering/document-config.md',
+                  '.chezmoitemplates/agent/engineering/project-instructions-guideline.md',
+              ],
+              'tech-reference': ['.chezmoitemplates/agent/engineering/technical-reference.md'],
+          }
+          superseded_common = (
+              'code-change.md.tmpl',
+              'design.md.tmpl',
+              'development.md.tmpl',
+              'document-config.md.tmpl',
+              'git.md.tmpl',
+              'investigation.md.tmpl',
+              'lint.md.tmpl',
+              'project-instructions-guideline.md.tmpl',
+              'security-review.md.tmpl',
+              'tdd.md.tmpl',
+              'technical-reference.md.tmpl',
+              'platforms/colab.md.tmpl',
+          )
+          for product, common_dir, skills_dir in (
+              ('private_dot_codex', 'common', 'skills'),
+              ('private_dot_claude', 'common', 'skills'),
+              ('private_dot_gemini', 'config/common', 'config/skills'),
+          ):
               team_entries = ('root', 'recovery', 'planning', 'interface')
               mode_entries = ('root-delegate', 'root-parent')
               if product == 'private_dot_claude':
@@ -140,12 +170,21 @@ jobs:
               else:
                   for mode in mode_entries:
                       assert not (source / product / common_dir / (mode + '.md.tmpl')).exists(), mode
-              engineering_entries = ('change-control', 'code-change', 'document-config')
+              engineering_entries = ('change-control', 'implementation')
               entries = [(name, 'team') for name in team_entries]
               entries += [(name, 'engineering') for name in engineering_entries]
+              entries += [('operations', 'rules')]
               for name, area in entries:
                   path = source / product / common_dir / (name + '.md.tmpl')
                   assert include.findall(path.read_text()) == [f'.chezmoitemplates/agent/{area}/{name}.md'], path
+              for old_rel in superseded_common:
+                  assert not (source / product / common_dir / old_rel).exists(), (product, old_rel)
+              skill_root = source / product / skills_dir
+              actual_skills = {p.name for p in skill_root.iterdir() if p.is_dir()}
+              assert actual_skills == set(expected_skills), (product, actual_skills)
+              for skill_name, req_includes in expected_skills.items():
+                  skill_md = skill_root / skill_name / 'SKILL.md.tmpl'
+                  assert include.findall(skill_md.read_text()) == req_includes, (skill_md, req_includes)
           assert not (source / '.chezmoitemplates/agent/engineering/work-scope.md').exists()
           assert not (source / 'private_dot_codex/common/market-data-sources.md.tmpl').exists()
           for folder in ('private_dot_codex', 'private_dot_claude', 'private_dot_gemini', '.chezmoitemplates/agent'):
@@ -165,7 +204,7 @@ jobs:
           assert (source / 'private_dot_claude/common/team.md.tmpl').is_file()
           assert (source / 'private_dot_gemini/config/common/team.md.tmpl').is_file()
           assert include.findall((source / 'private_dot_gemini/GEMINI.md.tmpl').read_text()) == ['.chezmoitemplates/agent/rules/core.md']
-          print(f'Validated {len(found)} Codex roles, 4 Claude roles, Gemini/Antigravity config, model/effort and includes')
+          print(f'Validated {len(found)} Codex roles, 4 Claude roles, 4 Antigravity roles, 6 cross-product skills, and includes')
       - name: Install chezmoi
         env:
           CHEZMOI_VERSION: '2.70.3'
@@ -226,8 +265,20 @@ jobs:
                       always_on_chars += len(text)
           assert always_on_bytes <= validator.ANTIGRAVITY_AGGREGATE_MAX_BYTES, always_on_bytes
           assert always_on_chars <= validator.ANTIGRAVITY_AGGREGATE_MAX_CHARS, always_on_chars
+          skill_templates = sorted([
+              *(source / 'private_dot_codex/skills').rglob('*.tmpl'),
+              *(source / 'private_dot_claude/skills').rglob('*.tmpl'),
+          ])
+          for template in skill_templates:
+              print(f'Validating {template.relative_to(source)}', flush=True)
+              subprocess.run(
+                  ['chezmoi', 'execute-template', '--source', str(source),
+                   '--file', str(template)],
+                  check=True, capture_output=True, text=True, encoding='utf-8',
+              )
           print(
-              f'Validated {len(templates)} Codex agent definitions and '
-              f'{len(gemini_templates)} Gemini/Antigravity templates '
+              f'Validated {len(templates)} Codex agent definitions, '
+              f'{len(gemini_templates)} Gemini/Antigravity templates, and '
+              f'{len(skill_templates)} Codex/Claude skill templates '
               f'(always-on rules: {always_on_bytes} bytes, {always_on_chars} chars)'
           )
