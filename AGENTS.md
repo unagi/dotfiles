@@ -13,24 +13,39 @@
 - リポジトリ保守用ファイルは配布対象ではなく、`chezmoi` 管理外にする。
 
 ## 復元先
-- `dot_codex/` → `~/.codex/`
+- `private_dot_codex/` → `~/.codex/`
 - `private_dot_claude/` → `~/.claude/`
+- `private_dot_gemini/` → `~/.gemini/`
 
 ## Codex 管理方針
 - `~/.codex` は「明示的に管理する固定資産」と「Codex エコシステムが内部管理する状態ファイル」が混在する。
 - `chezmoi` で管理するのは、移植性があり、意図的に配布したいファイルだけに限定する。
-- `common/` と `languages/` のような共通ガイドは、`dot_codex/` 配下で明示管理する。
+- `common/` と `languages/` のような共通ガイドは、`private_dot_codex/` 配下で明示管理する。
 - built-in / stateful な領域は `chezmoi` に取り込まない。部分同期すると整合性が崩れやすいため。
 
 ## Codex で除外するもの
 - `config.toml`
 - 認証情報、履歴、ログ、キャッシュ、DB、テンポラリ、セッション
-- `skills/` 配下全体
+- `skills/` 配下全体（Phase 2 以降の共通スキル導入時は built-in のみ除外し、明示管理する自作スキルだけを source に置く方針へ改訂する）
 - Codex が内部的に生成・更新するファイル
+
+## Gemini / Antigravity 管理方針
+- `~/.gemini` は Antigravity（App / IDE / CLI）と Gemini CLI の共有ホームであり、「明示的に管理する固定資産」と「認証情報・端末固有設定・内部管理状態」が混在する。
+- `chezmoi` で管理するのは、常時ルール（`GEMINI.md`）と `config/` 配下で意図的に配布する静的資産（`config/common/`、`config/languages/`、および明示管理する `config/skills/`・`config/agents/`）だけに限定する。
+- 常時ルールは `private_dot_gemini/GEMINI.md.tmpl`（→ `~/.gemini/GEMINI.md`）を唯一の正本とし、Antigravity と Gemini CLI の双方で効かせつつ二重読込を避ける。
+- Antigravity のルールサイズ上限（1ファイル 24,000 bytes）と合算予算を CI テストで常時検証する。
+
+## Gemini / Antigravity で除外するもの
+- `config/config.json`（Antigravity がアトミック更新するユーザー設定・権限・プラグイン有効状態。手動編集・chezmoi 管理禁止）
+- `config/mcp_config.json`（端末固有パスや認証を含むため個別管理）
+- `config/plugins/`（Marketplace 等から導入するプラグイン群）
+- `antigravity/`、`antigravity-cli/`（アプリ本体データ、brain/artifacts、builtin、CLI ローカル設定）
+- `oauth_creds.json`、`.env`、`settings.json`、`extensions/`、`tmp/`、`history` 等の認証・キャッシュ・内部状態
+- 明示管理対象外のユーザー個別スキル（`config/skills/` や `skills/` 配下で source に含めないもの）
 
 ## 運用ルール
 - 指示・テンプレート・説明資料を追加・変更・整理する場合は、先に [指示文書の保守ルール](docs/instruction-maintenance.md) を読み、文書の責務・正本・参照関係に従う。
 - Codexのサブエージェントのモデル・effortを見直す場合は、[モデル更新手順](docs/instruction-maintenance.md#codexのモデル更新手順) に従う。
-- `~/.codex` 配下の新規ファイルを取り込む前に、「ユーザーが保守する静的資産」か「Codex が管理する状態」かを先に判定する。
+- `~/.codex` や `~/.gemini` 配下の新規ファイルを取り込む前に、「ユーザーが保守する静的資産」か「ツールが管理する状態」かを先に判定する。
 - 判定に迷うものは、先に `AGENTS.md` と `.chezmoiignore` の方針を更新してから取り込む。
 - ルート直下の `AGENTS.md`、`README.md`、`LICENSE` などのリポジトリ保守用ファイルは、`.chezmoiignore` に明示する。

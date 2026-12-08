@@ -16,3 +16,16 @@
 .claude/statsig/
 .claude/telemetry/
 .claude/todos/
+
+# Gemini / Antigravity - 機密情報・ローカル状態・一時ファイルの除外（二重安全策）
+.gemini/.env
+.gemini/antigravity/
+.gemini/antigravity-cli/
+.gemini/config/config.json
+.gemini/config/mcp_config.json
+.gemini/config/plugins/
+.gemini/extensions/
+.gemini/history
+.gemini/oauth_creds.json
+.gemini/settings.json
+.gemini/tmp/

@@ -18,15 +18,19 @@
   - 開発共通ガイド（common/development.md）
   - プロジェクト用指示ファイル整備ガイド（common/project-instructions-guideline.md）
   - 言語別設計方針（Python, Node.js, Java）
+- **Gemini / Antigravity設定**
+  - グローバル指示（GEMINI.md：Antigravity・Gemini CLI 共用）
+  - 共通ガイド・運用テンプレート（config/common/）
+  - 言語別設計方針（config/languages/：Python, Node.js, Java）
 - **source-onlyテンプレート**
-  - `.chezmoitemplates/` に共通ガイド本文を配置し、Claude/Codex双方に展開
+  - `.chezmoitemplates/` に共通ガイド本文を配置し、Claude/Codex/Antigravity へ展開
 - **Zsh設定**
   - `dot_zshrc` で Starship と Atuin の初期化を管理
   - `dot_atuin/config.toml` で履歴から選んだコマンドを編集できる状態で呼び出す
 
 ## スコープ
 
-- このリポジトリの主目的は、`~/.codex/` と `~/.claude/` のユーザーグローバル設定を管理・配布することです。
+- このリポジトリの主目的は、`~/.codex/`、`~/.claude/`、`~/.gemini/` のユーザーグローバル設定を管理・配布することです。
 - プロジェクトローカルの指示ファイル（`AGENTS.md` など）は各プロジェクト側が正本であり、本リポジトリでは整備ガイドを提供します。
 
 ## セットアップ
@@ -129,7 +133,7 @@ chezmoi status
 ├── .gitattributes                  # Git属性
 ├── LICENSE                         # MITライセンス
 ├── README.md                       # このファイル
-├── dot_codex/                      # ~/.codex/ にデプロイされる
+├── private_dot_codex/                      # ~/.codex/ にデプロイされる
 │   ├── AGENTS.md.tmpl              # グローバル指示テンプレート
 │   ├── agents/                     # Codex custom agents（GPT-6系、末端11ロール）
 │   ├── common/
@@ -141,16 +145,20 @@ chezmoi status
 │       ├── java.md.tmpl
 │       ├── node.md.tmpl
 │       └── python.md.tmpl
-└── private_dot_claude/             # ~/.claude/ にデプロイされる
-    ├── CLAUDE.md                   # グローバル指示
-    ├── agents/                     # Claude custom agents（責務別の4ロール）
-    ├── common/
-    │   ├── development.md.tmpl
-    │   ├── project-instructions-guideline.md.tmpl
-    │   ├── security-review.md.tmpl
-    │   └── team.md.tmpl
-    ├── commands/                   # カスタムコマンド
-    └── languages/                  # 言語別設計方針（source-onlyテンプレートから展開）
+├── private_dot_claude/             # ~/.claude/ にデプロイされる
+│   ├── CLAUDE.md.tmpl              # グローバル指示テンプレート
+│   ├── agents/                     # Claude custom agents（責務別の4ロール）
+│   ├── common/
+│   │   ├── development.md.tmpl
+│   │   ├── project-instructions-guideline.md.tmpl
+│   │   ├── security-review.md.tmpl
+│   │   └── team.md.tmpl
+│   └── languages/                  # 言語別設計方針（source-onlyテンプレートから展開）
+└── private_dot_gemini/             # ~/.gemini/ にデプロイされる
+    ├── GEMINI.md.tmpl              # グローバル指示テンプレート（Antigravity / Gemini CLI 共用）
+    └── config/
+        ├── common/                 # 共通運用・開発ガイドテンプレート
+        └── languages/              # 言語別設計方針（source-onlyテンプレートから展開）
 ```
 
 ## エージェント関連ドキュメント

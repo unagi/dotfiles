@@ -4,21 +4,21 @@
 
 ユーザーがrootのモデルとeffortを選ぶ。四つの系統は Luna high、Sol low / medium、Sol high / xhigh と Astra low、Astra medium。rootが実作業と統合を担い、局所委任や独立レビューは具体的な必要性に応じて選ぶ。
 
-今回の変更では、起動する末端11ロールのモデル・effortを維持し、案件統括専用のParent 4ロールをsourceから除いた。各ロールの用途と系統別の候補はチーム設定を参照する。[root運用](../dot_codex/common/root.md.tmpl)・[企画・統合](../dot_codex/common/planning.md.tmpl)・[チーム設定](../dot_codex/common/team.md.tmpl)・[モデル選定基準](codex-model-selection-guidelines.md)・[保守手順](instruction-maintenance.md#codexのモデル更新手順)
+今回の変更では、起動する末端11ロールのモデル・effortを維持し、案件統括専用のParent 4ロールをsourceから除いた。各ロールの用途と系統別の候補はチーム設定を参照する。[root運用](../private_dot_codex/common/root.md.tmpl)・[企画・統合](../private_dot_codex/common/planning.md.tmpl)・[チーム設定](../private_dot_codex/common/team.md.tmpl)・[モデル選定基準](codex-model-selection-guidelines.md)・[保守手順](instruction-maintenance.md#codexのモデル更新手順)
 
 | ロール | モデル | effort |
 | --- | --- | --- |
-| [advisor-astra](../dot_codex/agents/advisor-astra.toml.tmpl) | gpt-6.2-astra | medium |
-| [advisor-sol](../dot_codex/agents/advisor-sol.toml.tmpl) | gpt-6.2-sol | xhigh |
-| [assistant-luna](../dot_codex/agents/assistant-luna.toml.tmpl) | gpt-6-luna | high |
-| [assistant-terra](../dot_codex/agents/assistant-terra.toml.tmpl) | gpt-6.1-terra | medium |
-| [reviewer-astra](../dot_codex/agents/reviewer-astra.toml.tmpl) | gpt-6.2-astra | medium |
-| [reviewer-sol](../dot_codex/agents/reviewer-sol.toml.tmpl) | gpt-6.2-sol | xhigh |
-| [worker-luna-high](../dot_codex/agents/worker-luna-high.toml.tmpl) | gpt-6-luna | high |
-| [worker-luna-low](../dot_codex/agents/worker-luna-low.toml.tmpl) | gpt-6-luna | low |
-| [worker-sol-high](../dot_codex/agents/worker-sol-high.toml.tmpl) | gpt-6.2-sol | high |
-| [worker-sol-low](../dot_codex/agents/worker-sol-low.toml.tmpl) | gpt-6.2-sol | low |
-| [worker-terra](../dot_codex/agents/worker-terra.toml.tmpl) | gpt-6.1-terra | medium |
+| [advisor-astra](../private_dot_codex/agents/advisor-astra.toml.tmpl) | gpt-6.2-astra | medium |
+| [advisor-sol](../private_dot_codex/agents/advisor-sol.toml.tmpl) | gpt-6.2-sol | xhigh |
+| [assistant-luna](../private_dot_codex/agents/assistant-luna.toml.tmpl) | gpt-6-luna | high |
+| [assistant-terra](../private_dot_codex/agents/assistant-terra.toml.tmpl) | gpt-6.1-terra | medium |
+| [reviewer-astra](../private_dot_codex/agents/reviewer-astra.toml.tmpl) | gpt-6.2-astra | medium |
+| [reviewer-sol](../private_dot_codex/agents/reviewer-sol.toml.tmpl) | gpt-6.2-sol | xhigh |
+| [worker-luna-high](../private_dot_codex/agents/worker-luna-high.toml.tmpl) | gpt-6-luna | high |
+| [worker-luna-low](../private_dot_codex/agents/worker-luna-low.toml.tmpl) | gpt-6-luna | low |
+| [worker-sol-high](../private_dot_codex/agents/worker-sol-high.toml.tmpl) | gpt-6.2-sol | high |
+| [worker-sol-low](../private_dot_codex/agents/worker-sol-low.toml.tmpl) | gpt-6.2-sol | low |
+| [worker-terra](../private_dot_codex/agents/worker-terra.toml.tmpl) | gpt-6.1-terra | medium |
 
 ## 2026-11-18の更新判断と限界
 

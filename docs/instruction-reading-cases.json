@@ -2,111 +2,111 @@
   "schema_version": 1,
   "cases": [
     {
-      "id": "initial-dot_codex-advisor-astra",
+      "id": "initial-private_dot_codex-advisor-astra",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/advisor-astra.toml.tmpl",
+          "path": "private_dot_codex/agents/advisor-astra.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-advisor-sol",
+      "id": "initial-private_dot_codex-advisor-sol",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/advisor-sol.toml.tmpl",
+          "path": "private_dot_codex/agents/advisor-sol.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-assistant-luna",
+      "id": "initial-private_dot_codex-assistant-luna",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/assistant-luna.toml.tmpl",
+          "path": "private_dot_codex/agents/assistant-luna.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-assistant-terra",
+      "id": "initial-private_dot_codex-assistant-terra",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/assistant-terra.toml.tmpl",
+          "path": "private_dot_codex/agents/assistant-terra.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-reviewer-astra",
+      "id": "initial-private_dot_codex-reviewer-astra",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/reviewer-astra.toml.tmpl",
+          "path": "private_dot_codex/agents/reviewer-astra.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-reviewer-sol",
+      "id": "initial-private_dot_codex-reviewer-sol",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/reviewer-sol.toml.tmpl",
+          "path": "private_dot_codex/agents/reviewer-sol.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-worker-luna-high",
+      "id": "initial-private_dot_codex-worker-luna-high",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-luna-high.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-luna-high.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-worker-luna-low",
+      "id": "initial-private_dot_codex-worker-luna-low",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-luna-low.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-luna-low.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-worker-sol-high",
+      "id": "initial-private_dot_codex-worker-sol-high",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-sol-high.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-sol-high.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-worker-sol-low",
+      "id": "initial-private_dot_codex-worker-sol-low",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-sol-low.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-sol-low.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
     },
     {
-      "id": "initial-dot_codex-worker-terra",
+      "id": "initial-private_dot_codex-worker-terra",
       "conditions": "専用指示のみ。実行環境によるグローバル指示・会話履歴の継承は含めない。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-terra.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-terra.toml.tmpl",
           "reason": "独立起動時の専用本文"
         }
       ]
@@ -156,15 +156,15 @@
       "conditions": "グローバル入口と共通本文の読込まで。開始時の計測区間で、選んだモードの本文は後続ケースに含める。",
       "reads": [
         {
-          "path": "dot_codex/AGENTS.md.tmpl",
+          "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
         },
         {
-          "path": "dot_codex/common/root.md.tmpl",
+          "path": "private_dot_codex/common/root.md.tmpl",
           "reason": "案件開始時の共通本文"
         },
         {
-          "path": "dot_codex/common/team.md.tmpl",
+          "path": "private_dot_codex/common/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         }
       ]
@@ -174,15 +174,15 @@
       "conditions": "確認済みの根拠に基づく直接回答。実質的な企画・実作業・委任・操作・保存なし。",
       "reads": [
         {
-          "path": "dot_codex/AGENTS.md.tmpl",
+          "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
         },
         {
-          "path": "dot_codex/common/root.md.tmpl",
+          "path": "private_dot_codex/common/root.md.tmpl",
           "reason": "案件開始時"
         },
         {
-          "path": "dot_codex/common/team.md.tmpl",
+          "path": "private_dot_codex/common/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         }
       ]
@@ -192,19 +192,19 @@
       "conditions": "rootが企画・統合を担当する。委任・API提案・実装・操作・保存なし。",
       "reads": [
         {
-          "path": "dot_codex/AGENTS.md.tmpl",
+          "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
         },
         {
-          "path": "dot_codex/common/root.md.tmpl",
+          "path": "private_dot_codex/common/root.md.tmpl",
           "reason": "案件開始時"
         },
         {
-          "path": "dot_codex/common/team.md.tmpl",
+          "path": "private_dot_codex/common/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
         {
-          "path": "dot_codex/common/planning.md.tmpl",
+          "path": "private_dot_codex/common/planning.md.tmpl",
           "reason": "実質的な企画・設計または委任の前"
         }
       ]
@@ -214,23 +214,23 @@
       "conditions": "rootが企画し、切り出せる局所作業を直接委任して成果を受領する。root自身の実作業・操作・保存なし。末端担当の専用本文は別ケース。",
       "reads": [
         {
-          "path": "dot_codex/AGENTS.md.tmpl",
+          "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
         },
         {
-          "path": "dot_codex/common/root.md.tmpl",
+          "path": "private_dot_codex/common/root.md.tmpl",
           "reason": "案件開始時"
         },
         {
-          "path": "dot_codex/common/team.md.tmpl",
+          "path": "private_dot_codex/common/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
         {
-          "path": "dot_codex/common/planning.md.tmpl",
+          "path": "private_dot_codex/common/planning.md.tmpl",
           "reason": "実質的な企画・設計または委任の前"
         },
         {
-          "path": "dot_codex/common/interface.md.tmpl",
+          "path": "private_dot_codex/common/interface.md.tmpl",
           "reason": "初回の委任前"
         }
       ]
@@ -240,27 +240,27 @@
       "conditions": "局所成果に広域・抽象的な指摘があり、別workerへ再作成を初めて委任する。root自身の実作業・操作・保存なし。",
       "reads": [
         {
-          "path": "dot_codex/AGENTS.md.tmpl",
+          "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
         },
         {
-          "path": "dot_codex/common/root.md.tmpl",
+          "path": "private_dot_codex/common/root.md.tmpl",
           "reason": "案件開始時"
         },
         {
-          "path": "dot_codex/common/team.md.tmpl",
+          "path": "private_dot_codex/common/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
         {
-          "path": "dot_codex/common/recovery.md.tmpl",
+          "path": "private_dot_codex/common/recovery.md.tmpl",
           "reason": "広域・抽象的な不足への再作成"
         },
         {
-          "path": "dot_codex/common/planning.md.tmpl",
+          "path": "private_dot_codex/common/planning.md.tmpl",
           "reason": "実質的な企画・設計または委任の前"
         },
         {
-          "path": "dot_codex/common/interface.md.tmpl",
+          "path": "private_dot_codex/common/interface.md.tmpl",
           "reason": "初回の委任前"
         }
       ]
@@ -270,23 +270,23 @@
       "conditions": "root自身が作成した全体成果への広域・抽象的な指摘を受け、新しいチャットへの引継ぎを用意する。委任・操作・保存なし。",
       "reads": [
         {
-          "path": "dot_codex/AGENTS.md.tmpl",
+          "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
         },
         {
-          "path": "dot_codex/common/root.md.tmpl",
+          "path": "private_dot_codex/common/root.md.tmpl",
           "reason": "案件開始時"
         },
         {
-          "path": "dot_codex/common/team.md.tmpl",
+          "path": "private_dot_codex/common/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
         {
-          "path": "dot_codex/common/planning.md.tmpl",
+          "path": "private_dot_codex/common/planning.md.tmpl",
           "reason": "実質的な企画・設計または委任の前"
         },
         {
-          "path": "dot_codex/common/recovery.md.tmpl",
+          "path": "private_dot_codex/common/recovery.md.tmpl",
           "reason": "広域・抽象的な不足への再作成"
         }
       ]
@@ -296,23 +296,23 @@
       "conditions": "rootによるGoogle Colabノートブックの設計。委任・実装・API提案・画面操作なし。",
       "reads": [
         {
-          "path": "dot_codex/AGENTS.md.tmpl",
+          "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
         },
         {
-          "path": "dot_codex/common/root.md.tmpl",
+          "path": "private_dot_codex/common/root.md.tmpl",
           "reason": "案件開始時"
         },
         {
-          "path": "dot_codex/common/team.md.tmpl",
+          "path": "private_dot_codex/common/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
         {
-          "path": "dot_codex/common/planning.md.tmpl",
+          "path": "private_dot_codex/common/planning.md.tmpl",
           "reason": "実質的な企画・設計または委任の前"
         },
         {
-          "path": "dot_codex/common/platforms/colab.md.tmpl",
+          "path": "private_dot_codex/common/platforms/colab.md.tmpl",
           "reason": "Colabの設計前。planningからの条件付き参照"
         }
       ]
@@ -322,7 +322,7 @@
       "conditions": "指定された資料の参照と本文回答のみ。外部取得・操作・保存・API提案なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/assistant-luna.toml.tmpl",
+          "path": "private_dot_codex/agents/assistant-luna.toml.tmpl",
           "reason": "専用本文"
         }
       ]
@@ -332,7 +332,7 @@
       "conditions": "指定された資料の参照と本文回答のみ。外部取得・操作・保存・API提案なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/advisor-sol.toml.tmpl",
+          "path": "private_dot_codex/agents/advisor-sol.toml.tmpl",
           "reason": "専用本文"
         }
       ]
@@ -342,7 +342,7 @@
       "conditions": "指定された資料の参照と本文回答のみ。外部取得・操作・保存・API提案なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/reviewer-sol.toml.tmpl",
+          "path": "private_dot_codex/agents/reviewer-sol.toml.tmpl",
           "reason": "専用本文"
         }
       ]
@@ -352,39 +352,39 @@
       "conditions": "Node.jsの既定仕様内のコード変更と関連テスト・lint。テスト変更、Git変更操作、API調査、中間保存なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-luna-low.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-luna-low.toml.tmpl",
           "reason": "専用本文"
         },
         {
-          "path": "dot_codex/common/implementation.md.tmpl",
+          "path": "private_dot_codex/common/implementation.md.tmpl",
           "reason": "変更前"
         },
         {
-          "path": "dot_codex/common/change-control.md.tmpl",
+          "path": "private_dot_codex/common/change-control.md.tmpl",
           "reason": "変更前の承認条件"
         },
         {
-          "path": "dot_codex/common/code-change.md.tmpl",
+          "path": "private_dot_codex/common/code-change.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
         },
         {
-          "path": "dot_codex/common/development.md.tmpl",
+          "path": "private_dot_codex/common/development.md.tmpl",
           "reason": "開発共通"
         },
         {
-          "path": "dot_codex/common/investigation.md.tmpl",
+          "path": "private_dot_codex/common/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "dot_codex/common/tdd.md.tmpl",
+          "path": "private_dot_codex/common/tdd.md.tmpl",
           "reason": "関連テスト実行"
         },
         {
-          "path": "dot_codex/common/lint.md.tmpl",
+          "path": "private_dot_codex/common/lint.md.tmpl",
           "reason": "lint実行"
         },
         {
-          "path": "dot_codex/languages/node.md.tmpl",
+          "path": "private_dot_codex/languages/node.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -394,35 +394,35 @@
       "conditions": "Google Colab向けPythonノートブックのコード変更と静的照合。テスト・lint・Git変更操作・API調査・画面操作・中間保存なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-luna-low.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-luna-low.toml.tmpl",
           "reason": "専用本文"
         },
         {
-          "path": "dot_codex/common/implementation.md.tmpl",
+          "path": "private_dot_codex/common/implementation.md.tmpl",
           "reason": "実作業前"
         },
         {
-          "path": "dot_codex/common/change-control.md.tmpl",
+          "path": "private_dot_codex/common/change-control.md.tmpl",
           "reason": "変更前の承認条件"
         },
         {
-          "path": "dot_codex/common/platforms/colab.md.tmpl",
+          "path": "private_dot_codex/common/platforms/colab.md.tmpl",
           "reason": "Colabのコード変更前。implementationからの条件付き参照"
         },
         {
-          "path": "dot_codex/common/code-change.md.tmpl",
+          "path": "private_dot_codex/common/code-change.md.tmpl",
           "reason": "コード変更"
         },
         {
-          "path": "dot_codex/common/development.md.tmpl",
+          "path": "private_dot_codex/common/development.md.tmpl",
           "reason": "開発共通"
         },
         {
-          "path": "dot_codex/common/investigation.md.tmpl",
+          "path": "private_dot_codex/common/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "dot_codex/languages/python.md.tmpl",
+          "path": "private_dot_codex/languages/python.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -432,23 +432,23 @@
       "conditions": "指示文書の変更と内容照合。コード変更・テスト・lint・Git変更操作・中間保存なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-luna-low.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-luna-low.toml.tmpl",
           "reason": "専用本文"
         },
         {
-          "path": "dot_codex/common/implementation.md.tmpl",
+          "path": "private_dot_codex/common/implementation.md.tmpl",
           "reason": "変更前"
         },
         {
-          "path": "dot_codex/common/change-control.md.tmpl",
+          "path": "private_dot_codex/common/change-control.md.tmpl",
           "reason": "変更前の承認条件"
         },
         {
-          "path": "dot_codex/common/document-config.md.tmpl",
+          "path": "private_dot_codex/common/document-config.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
         },
         {
-          "path": "dot_codex/common/project-instructions-guideline.md.tmpl",
+          "path": "private_dot_codex/common/project-instructions-guideline.md.tmpl",
           "reason": "指示文書の整備"
         }
       ]
@@ -458,47 +458,47 @@
       "conditions": "Node.jsのUI変更と関連検証、画面操作による表示・操作確認。API調査・Git変更操作・中間保存なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/worker-terra.toml.tmpl",
+          "path": "private_dot_codex/agents/worker-terra.toml.tmpl",
           "reason": "専用本文"
         },
         {
-          "path": "dot_codex/common/implementation.md.tmpl",
+          "path": "private_dot_codex/common/implementation.md.tmpl",
           "reason": "変更前"
         },
         {
-          "path": "dot_codex/common/change-control.md.tmpl",
+          "path": "private_dot_codex/common/change-control.md.tmpl",
           "reason": "変更前の承認条件"
         },
         {
-          "path": "dot_codex/common/code-change.md.tmpl",
+          "path": "private_dot_codex/common/code-change.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
         },
         {
-          "path": "dot_codex/common/development.md.tmpl",
+          "path": "private_dot_codex/common/development.md.tmpl",
           "reason": "開発共通"
         },
         {
-          "path": "dot_codex/common/investigation.md.tmpl",
+          "path": "private_dot_codex/common/investigation.md.tmpl",
           "reason": "関連コードの調査"
         },
         {
-          "path": "dot_codex/common/tdd.md.tmpl",
+          "path": "private_dot_codex/common/tdd.md.tmpl",
           "reason": "関連テスト実行"
         },
         {
-          "path": "dot_codex/common/lint.md.tmpl",
+          "path": "private_dot_codex/common/lint.md.tmpl",
           "reason": "lint実行"
         },
         {
-          "path": "dot_codex/languages/node.md.tmpl",
+          "path": "private_dot_codex/languages/node.md.tmpl",
           "reason": "対象言語"
         },
         {
-          "path": "dot_codex/common/design.md.tmpl",
+          "path": "private_dot_codex/common/design.md.tmpl",
           "reason": "UI制作"
         },
         {
-          "path": "dot_codex/common/operations.md.tmpl",
+          "path": "private_dot_codex/common/operations.md.tmpl",
           "reason": "画面操作前"
         }
       ]
@@ -508,11 +508,11 @@
       "conditions": "提供された画面資料の批評。操作性は資料で確認できる範囲のみ。画面操作・保存なし。",
       "reads": [
         {
-          "path": "dot_codex/agents/reviewer-sol.toml.tmpl",
+          "path": "private_dot_codex/agents/reviewer-sol.toml.tmpl",
           "reason": "専用本文"
         },
         {
-          "path": "dot_codex/common/design.md.tmpl",
+          "path": "private_dot_codex/common/design.md.tmpl",
           "reason": "デザイン批評前"
         }
       ]
@@ -692,6 +692,116 @@
         {
           "path": "private_dot_claude/languages/python.md.tmpl",
           "reason": "対象言語"
+        }
+      ]
+    },
+    {
+      "id": "initial-private_dot_gemini-root",
+      "conditions": "Antigravity / Gemini CLI 共用のグローバル入口のみ。案件開始時の追加読込は含めない。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/GEMINI.md.tmpl",
+          "reason": "グローバル入口（常時ルール）"
+        }
+      ]
+    },
+    {
+      "id": "gemini-root-planning",
+      "conditions": "Antigravityのrootが案件開始し、実質的な企画・設計に入る。委任・実装・API提案・画面操作なし。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/GEMINI.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "private_dot_gemini/config/common/root.md.tmpl",
+          "reason": "案件開始時"
+        },
+        {
+          "path": "private_dot_gemini/config/common/planning.md.tmpl",
+          "reason": "実質的な企画・設計の前"
+        }
+      ]
+    },
+    {
+      "id": "gemini-root-code-change-python",
+      "conditions": "AntigravityのrootがPythonのコード変更と静的照合を行う。テスト・lint・Git変更操作・API調査・画面操作・中間保存なし。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/GEMINI.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "private_dot_gemini/config/common/root.md.tmpl",
+          "reason": "案件開始時"
+        },
+        {
+          "path": "private_dot_gemini/config/common/implementation.md.tmpl",
+          "reason": "実作業前"
+        },
+        {
+          "path": "private_dot_gemini/config/common/change-control.md.tmpl",
+          "reason": "変更前の承認条件"
+        },
+        {
+          "path": "private_dot_gemini/config/common/code-change.md.tmpl",
+          "reason": "コード変更"
+        },
+        {
+          "path": "private_dot_gemini/config/common/development.md.tmpl",
+          "reason": "開発共通"
+        },
+        {
+          "path": "private_dot_gemini/config/common/investigation.md.tmpl",
+          "reason": "関連コードの調査"
+        },
+        {
+          "path": "private_dot_gemini/config/languages/python.md.tmpl",
+          "reason": "対象言語"
+        }
+      ]
+    },
+    {
+      "id": "gemini-root-design",
+      "conditions": "AntigravityのrootがWeb・UI/UXの企画・制作方針を検討する。実装・画面操作なし。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/GEMINI.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "private_dot_gemini/config/common/root.md.tmpl",
+          "reason": "案件開始時"
+        },
+        {
+          "path": "private_dot_gemini/config/common/planning.md.tmpl",
+          "reason": "実質的な企画・設計の前"
+        },
+        {
+          "path": "private_dot_gemini/config/common/design.md.tmpl",
+          "reason": "Web・UI/UXの企画・制作・批評の前"
+        }
+      ]
+    },
+    {
+      "id": "gemini-root-colab-design",
+      "conditions": "AntigravityのrootがGoogle Colabノートブックの設計を行う。委任・実装・API提案・画面操作なし。",
+      "reads": [
+        {
+          "path": "private_dot_gemini/GEMINI.md.tmpl",
+          "reason": "グローバル入口"
+        },
+        {
+          "path": "private_dot_gemini/config/common/root.md.tmpl",
+          "reason": "案件開始時"
+        },
+        {
+          "path": "private_dot_gemini/config/common/planning.md.tmpl",
+          "reason": "実質的な企画・設計の前"
+        },
+        {
+          "path": "private_dot_gemini/config/common/platforms/colab.md.tmpl",
+          "reason": "Colabの設計前。planningからの条件付き参照"
         }
       ]
     }

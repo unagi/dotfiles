@@ -11,7 +11,7 @@
 | Sol high / xhigh、Astra low | 上記に加え Sol low |
 | Astra medium | 上記に加え Sol high |
 
-候補は作業の内容とrootが受入を確認できるかで選ぶ。系統は実行環境が明示する現在のモデル・effortまたはユーザー指定から確認する。不明なら最初の依頼から適切な系統を提案してユーザーに確認し、同じチャットで引き継ぐ。確認待ちの間は直接作業と共通候補のLuna low・Terra mediumで進められる範囲を扱う。詳細は[root運用](../dot_codex/common/root.md.tmpl)を参照する。rootはモデル・effortの変更や案件全体の委任を自動で行わない。前提・判断・成果を共有する続きは同じチャットで扱い、独立した仕事を分ける場合はユーザーが別チャットのrootを選べる。ロール名、用途、起動条件は[チーム設定](../dot_codex/common/team.md.tmpl)を参照する。
+候補は作業の内容とrootが受入を確認できるかで選ぶ。系統は実行環境が明示する現在のモデル・effortまたはユーザー指定から確認する。不明なら最初の依頼から適切な系統を提案してユーザーに確認し、同じチャットで引き継ぐ。確認待ちの間は直接作業と共通候補のLuna low・Terra mediumで進められる範囲を扱う。詳細は[root運用](../private_dot_codex/common/root.md.tmpl)を参照する。rootはモデル・effortの変更や案件全体の委任を自動で行わない。前提・判断・成果を共有する続きは同じチャットで扱い、独立した仕事を分ける場合はユーザーが別チャットのrootを選べる。ロール名、用途、起動条件は[チーム設定](../private_dot_codex/common/team.md.tmpl)を参照する。
 
 ## 局所作業と独立レビュー
 
@@ -28,11 +28,11 @@ Assistantは全系統で利用できる。Advisor・Reviewerは、rootの系統�
 
 ## 指摘後の修正
 
-具体的な不足は元の作成担当が修正する。改善点を絞れない広域・抽象的な指摘では、切り出せる範囲を別Workerが原依頼から再作成する。案件全体やroot自身の判断を見直す必要がある場合は、原依頼と確認済みの根拠を引き継げるようにし、ユーザーが別のrootを選ぶ。独立レビューの要否は通常の条件に従う。[Codexの復旧手順](../dot_codex/common/recovery.md.tmpl)
+具体的な不足は元の作成担当が修正する。改善点を絞れない広域・抽象的な指摘では、切り出せる範囲を別Workerが原依頼から再作成する。案件全体やroot自身の判断を見直す必要がある場合は、原依頼と確認済みの根拠を引き継げるようにし、ユーザーが別のrootを選ぶ。独立レビューの要否は通常の条件に従う。[Codexの復旧手順](../private_dot_codex/common/recovery.md.tmpl)
 
 ## 正本
 
-- [root運用](../dot_codex/common/root.md.tmpl)と[企画・統合](../dot_codex/common/planning.md.tmpl)は、意図・承認・直接実行、局所委任・受入・独立レビューを定める。
-- [チーム設定](../dot_codex/common/team.md.tmpl)と[各ロールのTOML](../dot_codex/agents/)は、担当の選択条件とモデル・effortを定める。
+- [root運用](../private_dot_codex/common/root.md.tmpl)と[企画・統合](../private_dot_codex/common/planning.md.tmpl)は、意図・承認・直接実行、局所委任・受入・独立レビューを定める。
+- [チーム設定](../private_dot_codex/common/team.md.tmpl)と[各ロールのTOML](../private_dot_codex/agents/)は、担当の選択条件とモデル・effortを定める。
 - [共通の原理原則](../.chezmoitemplates/agent/rules/core.md)と[実作業の入口](../.chezmoitemplates/agent/engineering/implementation.md)は、全担当の権限境界と行為前の読込条件を定める。
 - [モデル選択資料](codex-agent-model-selection.md)は、設定の経緯と受入ケースを示す。
