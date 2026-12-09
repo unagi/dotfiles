@@ -315,8 +315,10 @@ jobs:
           ext_tmpl = source / '.chezmoiexternal.toml.tmpl'
           ext_rendered = subprocess.run(
               ['chezmoi', 'execute-template', '--source', str(source), '--file', str(ext_tmpl)],
-              check=True, capture_output=True, text=True, encoding='utf-8',
+              capture_output=True, text=True, encoding='utf-8',
           )
+          if ext_rendered.returncode != 0:
+              raise SystemExit(f'Failed rendering {ext_tmpl}: {ext_rendered.stderr}')
           ext_data = tomllib.loads(ext_rendered.stdout)
           assert ext_data, 'Rendered .chezmoiexternal.toml must not be empty'
           for target_path, spec_obj in ext_data.items():

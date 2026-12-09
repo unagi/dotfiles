@@ -9,9 +9,9 @@
 type = "archive-file"
 url = "{{ $url }}"
 path = "{{ $skill.archive_prefix }}/{{ $skill.source_path }}/{{ .path }}"
-{{- if .executable }}
+{{- if hasKey . "executable" }}{{- if .executable }}
 executable = true
-{{- end }}
+{{- end }}{{- end }}
 checksum.sha256 = "{{ $skill.sha256 }}"
 {{ end -}}
 {{- end -}}
