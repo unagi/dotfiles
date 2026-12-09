@@ -28,13 +28,19 @@ def detect(root: Path) -> dict[str, object]:
             result['devcontainer'].append(rel)
 
     pkg = root / 'package.json'
+    version_files = [
+        rel for rel in ('mise.toml', '.mise.toml', '.tool-versions', '.node-version')
+        if (root / rel).is_file()
+    ]
     if pkg.is_file():
         node_info: dict[str, object] = {'manifest': 'package.json'}
+        if version_files:
+            node_info['version_files'] = version_files
         try:
             data = json.loads(pkg.read_text(encoding='utf-8'))
             if isinstance(data, dict):
-                if 'volta' in data:
-                    node_info['volta'] = data['volta']
+                if 'engines' in data:
+                    node_info['engines'] = data['engines']
                 if 'packageManager' in data:
                     node_info['packageManager'] = data['packageManager']
                 scripts = data.get('scripts')
@@ -68,7 +74,7 @@ def detect(root: Path) -> dict[str, object]:
     if result['devcontainer']:
         priority.append('devcontainer')
     if result['node']:
-        priority.append('volta (volta run ...)')
+        priority.append('mise (mise exec -- ...)')
     if result['python']:
         priority.append('uv (uv run ...)')
     if result['java']:

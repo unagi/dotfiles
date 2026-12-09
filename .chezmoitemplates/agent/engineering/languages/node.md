@@ -1,7 +1,7 @@
 # Node.js/TypeScript設計方針
 
-- 最終確認日: 2026-03-02
-- 前提バージョン: プロジェクト定義値（`package.json` / `volta` 設定）を優先
+- 最終確認日: 2026-12-10
+- 前提バージョン: プロジェクト定義値（`mise.toml` / `.tool-versions` / `.node-version` / `package.json`）を優先
 
 ## 設計
 - 型安全を優先し、`any` は原則禁止（必要時は `unknown` で境界を明示）。
@@ -11,4 +11,4 @@
 
 ## 品質
 - Prettier/ESLint 準拠のフォーマットを維持する。
-- テスト・lint は Volta 経由で実行する（例: `volta run npm test`）。
+- テスト・lint は mise 経由で既存環境のまま実行する（例: `mise exec -- npm test`、ローカル導入済みCLIは `mise exec -- npx --no-install <cmd>`）。`node_modules` やロックファイルを更新する `install` / `update` 等を無断実行しない。

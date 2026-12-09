@@ -11,4 +11,4 @@
 
 ## 品質
 - Ruff/Black 準拠のフォーマットを維持する。
-- テスト・lint は `uv run` で実行する（例: `uv run pytest`）。
+- テスト・lint は `uv run` で実行し、`uv.lock` があるプロジェクトでは暗黙の依存解決・ロック更新を防ぐため `--locked` を付ける（例: `uv run --locked pytest`）。

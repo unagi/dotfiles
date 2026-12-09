@@ -1,5 +1,6 @@
 # 変更前の承認条件
 
 - 依頼の範囲内の実装・保守と必要な検証は、追加承認なしで進める。依頼に含まれない要求・受入条件の変更、範囲拡大、互換性やデータへの重大な影響は、判断材料と影響を示して先に確認する。破壊的・不可逆な操作や外部公開は、具体的な対象と操作を示して明示的な承認を得る（依頼時点で明示済みの操作を除く）。個別の承認条件と実行権限を守る。
+- 依存パッケージやツール・ロック状態の追加・更新・削除・入替（`uv` / `npm` / `pnpm` / `yarn` / `mise` 等のパッケージ・ランタイム変更、`pyproject.toml`・`package.json`・`mise.toml` 等の定義やロックファイルの編集、`uv run --with` / `uvx` / `pnpm dlx` や未導入パッケージを取得する `npx` 等の一時実行）は、明示依頼がない限り無断で行わず、対象・理由・影響を示して事前承認を得る。
 - テスト変更は合意要求と必要な検証を保つかで判断し、`dev-workflow` スキルの `references/tdd.md` の原則に従う。実装を通すために要求や検証を黙って弱めない。
-- commit・push・PR・コメントは `dev-workflow` スキルの `references/git.md` の承認条件に従う。
+- 読み取り以外のGit操作（stage・commit・branch/checkout・reset・stash・clean・rebase・push等）およびPR・コメントは、無断で行わず `dev-workflow` スキルの `references/git.md` の承認条件に従う。

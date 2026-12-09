@@ -30,8 +30,9 @@ class SkillScriptsTests(unittest.TestCase):
             (root / 'AGENTS.md').write_text('# rules\n', encoding='utf-8')
             (root / '.devcontainer').mkdir()
             (root / '.devcontainer/devcontainer.json').write_text('{}', encoding='utf-8')
+            (root / 'mise.toml').write_text('[tools]\nnode = "22"\n', encoding='utf-8')
             (root / 'package.json').write_text(
-                json.dumps({'volta': {'node': '22.0.0'}, 'scripts': {'test': 'vitest', 'lint': 'eslint'}}),
+                json.dumps({'engines': {'node': '>=22'}, 'scripts': {'test': 'vitest', 'lint': 'eslint'}}),
                 encoding='utf-8',
             )
             (root / 'pyproject.toml').write_text('[project]\nname = "demo"\n', encoding='utf-8')
@@ -43,12 +44,13 @@ class SkillScriptsTests(unittest.TestCase):
             self.assertIn('AGENTS.md', info['instructions'])
             self.assertEqual(info['devcontainer'], ['.devcontainer/devcontainer.json'])
             self.assertEqual(info['node']['scripts'], ['lint', 'test'])
+            self.assertEqual(info['node']['version_files'], ['mise.toml'])
             self.assertIn('pyproject.toml', info['python'])
             self.assertIn('.sdkmanrc', info['java'])
             self.assertEqual(info['ci_workflows'], ['.github/workflows/ci.yml'])
             self.assertEqual(
                 info['recommended_priority'],
-                ['devcontainer', 'volta (volta run ...)', 'uv (uv run ...)', 'SDKMAN! (sdk env / sdk use java ...)'],
+                ['devcontainer', 'mise (mise exec -- ...)', 'uv (uv run ...)', 'SDKMAN! (sdk env / sdk use java ...)'],
             )
             serialized = json.dumps(info, ensure_ascii=False)
             self.assertNotIn(str(root.resolve()), serialized)
