@@ -13,6 +13,7 @@
 - リポジトリ保守用ファイルは配布対象ではなく、`chezmoi` 管理外にする。
 
 ## 復元先
+- `private_dot_agents/` → `~/.agents/`（Codex 向けの標準グローバルスキル `skills/`）
 - `private_dot_codex/` → `~/.codex/`
 - `private_dot_claude/` → `~/.claude/`
 - `private_dot_gemini/` → `~/.gemini/`
@@ -20,19 +21,20 @@
 ## Codex 管理方針
 - `~/.codex` は「明示的に管理する固定資産」と「Codex エコシステムが内部管理する状態ファイル」が混在する。
 - `chezmoi` で管理するのは、移植性があり、意図的に配布したいファイルだけに限定する。
-- `common/`（必須ゲート・チーム運用）と明示管理する自作 `skills/` は、`private_dot_codex/` 配下で明示管理する。
+- 必須ゲート（`common/`）とカスタムエージェント（`agents/`）は `private_dot_codex/` 配下で管理し、スキルは Open Agent Skills / Codex の標準グローバルパスである `private_dot_agents/skills/`（→ `~/.agents/skills/`）配下で明示管理する。
+- 外部の定評スキルは `.chezmoidata/external_skills.json` と `.chezmoiexternal.toml.tmpl` で 40 桁コミット SHA・SHA256 チェックサム・監査済みファイル一覧を固定して 3 製品へ配布する（更新時は [外部スキルの導入・監査・更新手順](docs/instruction-maintenance.md#外部スキルの導入監査更新手順) に従う）。
 - built-in / stateful な領域は `chezmoi` に取り込まない。部分同期すると整合性が崩れやすいため。
 
 ## Codex で除外するもの
 - `config.toml`
 - 認証情報、履歴、ログ、キャッシュ、DB、テンポラリ、セッション
-- `skills/.system`（built-in スキル）および明示管理対象外の外部・ローカルスキル
+- `~/.codex/skills` 配下全体（built-in `.system` やレガシー領域。自作スキルは `~/.agents/skills/` で管理する）
 - Codex が内部的に生成・更新するファイル
 
 ## Gemini / Antigravity 管理方針
 - `~/.gemini` は Antigravity（App / IDE / CLI）と Gemini CLI の共有ホームであり、「明示的に管理する固定資産」と「認証情報・端末固有設定・内部管理状態」が混在する。
-- `chezmoi` で管理するのは、常時ルール（`GEMINI.md`）と `config/` 配下で意図的に配布する静的資産（`config/common/`、明示管理する `config/skills/`、`config/agents/`）だけに限定する。
-- 常時ルールは `private_dot_gemini/GEMINI.md.tmpl`（→ `~/.gemini/GEMINI.md`）を唯一の正本とし、Antigravity と Gemini CLI の双方で効かせつつ二重読込を避ける。
+- `chezmoi` で管理するのは、Antigravity が公式に認識する静的資産（常時ルール `GEMINI.md`、明示管理する `config/skills/`、`config/agents/`）だけに限定する。Antigravity の保護境界で読込拒否される独自フォルダ（`config/common/` 等）は作らない。
+- 常時ルールは `private_dot_gemini/GEMINI.md.tmpl`（→ `~/.gemini/GEMINI.md`）を唯一の正本とし、必須ゲート（`core`・`root`・`change-control`・`implementation`）を直接同梱して Antigravity と Gemini CLI の双方で効かせつつ二重読込を避ける。
 - Antigravity のルールサイズ上限（1ファイル 24,000 bytes）と合算予算を CI テストで常時検証する。
 
 ## Gemini / Antigravity で除外するもの

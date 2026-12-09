@@ -4,7 +4,7 @@
 
 ユーザーがrootのモデルとeffortを選ぶ。四つの系統は Luna high、Sol low / medium、Sol high / xhigh と Astra low、Astra medium。rootが実作業と統合を担い、局所委任や独立レビューは具体的な必要性に応じて選ぶ。
 
-今回の変更では、起動する末端11ロールのモデル・effortを維持し、案件統括専用のParent 4ロールをsourceから除いた。各ロールの用途と系統別の候補はチーム設定を参照する。[root運用](../private_dot_codex/common/root.md.tmpl)・[企画・統合](../private_dot_codex/common/planning.md.tmpl)・[チーム設定](../private_dot_codex/common/team.md.tmpl)・[モデル選定基準](codex-model-selection-guidelines.md)・[保守手順](instruction-maintenance.md#codexのモデル更新手順)
+今回の変更では、起動する末端11ロールのモデル・effortを維持し、案件統括専用のParent 4ロールをsourceから除いた。各ロールの用途と系統別の候補はチーム設定を参照する。[root運用](../private_dot_codex/common/root.md.tmpl)・[企画・統合](../private_dot_agents/skills/agent-planning/SKILL.md.tmpl)・[チーム設定](../private_dot_agents/skills/agent-planning/references/team.md.tmpl)・[モデル選定基準](codex-model-selection-guidelines.md)・[保守手順](instruction-maintenance.md#codexのモデル更新手順)
 
 | ロール | モデル | effort |
 | --- | --- | --- |

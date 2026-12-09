@@ -2,9 +2,9 @@
 
 まず必須安全ゲートを確認し、業務に応じたスキルを適用する。複合作業では組み合わせ、既読不変なら再読しない。
 
-## 必須ゲート（利用中製品の `common/` 配下）
-- 変更前: `change-control.md`
-- 画面操作・ネットワークコマンド・作業領域外への書込み・中間保存・権限拒否: `operations.md`
+## 必須ゲート
+- 変更前: 変更前承認条件（Codex/Claudeは `common/change-control.md`、Antigravityは `GEMINI.md` / `worker` 専用本文に同梱済み）
+- 画面操作・ネットワークコマンド・作業領域外への書込み・中間保存・権限拒否: `agent-operations` スキル
 
 ## 業務別スキル
 - コード調査・変更・テスト・lint・Git・言語ガイド: `dev-workflow`

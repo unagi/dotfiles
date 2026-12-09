@@ -8,19 +8,20 @@
 
 - **Claude Code設定** - AIコーディングアシスタントの個人設定
   - グローバル指示（CLAUDE.md）
-  - 必須ゲート・チーム運用（common/）
-  - 共通スキル（skills/：開発・UI/UX・Colab・セキュリティ・指示文書整備・技術参照＋補助スクリプト）
+  - 必須ゲート・モード入口（common/）
+  - スキル（skills/：3製品共通9スキル＋外部定評スキル）
   - カスタムエージェント（agents/）
 - **Codex設定**
   - グローバル指示（AGENTS.md）
-  - 必須ゲート・チーム運用（common/）
-  - 共通スキル（skills/）
+  - 必須ゲート（common/）
   - カスタムエージェント（agents/）
+  - スキル（`~/.agents/skills/`：3製品共通9スキル＋外部定評スキル）
 - **Gemini / Antigravity設定**
-  - グローバル指示（GEMINI.md：Antigravity・Gemini CLI 共用）
-  - 必須ゲート・チーム運用（config/common/）
-  - 共通スキル（config/skills/）
+  - グローバル指示（GEMINI.md：Antigravity・Gemini CLI 共用、必須ゲート同梱）
+  - スキル（config/skills/：3製品共通9スキル＋外部定評スキル）
   - カスタムエージェント（config/agents/：責務別の4ロール）
+- **外部定評スキルのピン留め管理**
+  - `.chezmoidata/external_skills.json` + `.chezmoiexternal.toml.tmpl` でコミット SHA・SHA256・監査済みファイルを固定し 3 製品へ配布
 - **source-onlyテンプレート**
   - `.chezmoitemplates/` に共通ガイド本文を配置し、Claude/Codex/Antigravity へ展開
 - **Zsh設定**
@@ -29,7 +30,7 @@
 
 ## スコープ
 
-- このリポジトリの主目的は、`~/.codex/`、`~/.claude/`、`~/.gemini/` のユーザーグローバル設定を管理・配布することです。
+- このリポジトリの主目的は、`~/.agents/`、`~/.codex/`、`~/.claude/`、`~/.gemini/` のユーザーグローバル設定を管理・配布することです。
 - プロジェクトローカルの指示ファイル（`AGENTS.md` など）は各プロジェクト側が正本であり、本リポジトリでは整備ガイドを提供します。
 
 ## セットアップ
@@ -132,22 +133,25 @@ chezmoi status
 ├── .gitattributes                  # Git属性
 ├── LICENSE                         # MITライセンス
 ├── README.md                       # このファイル
+├── .chezmoidata/
+│   └── external_skills.json        # 外部定評スキルのピン留め台帳（SHA・SHA256・監査済みファイル）
+├── .chezmoiexternal.toml.tmpl      # 外部定評スキルを3製品のスキル領域へ展開
+├── private_dot_agents/             # ~/.agents/ にデプロイされる（Codex 標準グローバルスキル）
+│   └── skills/                     # 3製品共通9スキル（業務6＋agent-operations/planning/recovery）
 ├── private_dot_codex/              # ~/.codex/ にデプロイされる
 │   ├── AGENTS.md.tmpl              # グローバル指示テンプレート
 │   ├── agents/                     # Codex custom agents（GPT-6系、末端11ロール）
-│   ├── common/                     # 必須ゲート・チーム運用
-│   └── skills/                     # 3製品共通スキル（dev-workflow, ui-ux-design, colab-ops 等）
+│   └── common/                     # 必須ゲート（root, change-control, implementation）
 ├── private_dot_claude/             # ~/.claude/ にデプロイされる
 │   ├── CLAUDE.md.tmpl              # グローバル指示テンプレート
 │   ├── agents/                     # Claude custom agents（責務別の4ロール）
-│   ├── common/                     # 必須ゲート・チーム運用
-│   └── skills/                     # 3製品共通スキル
+│   ├── common/                     # 必須ゲート・モード入口
+│   └── skills/                     # 3製品共通9スキル
 └── private_dot_gemini/             # ~/.gemini/ にデプロイされる
-    ├── GEMINI.md.tmpl              # グローバル指示テンプレート（Antigravity / Gemini CLI 共用）
+    ├── GEMINI.md.tmpl              # グローバル指示テンプレート（Antigravity / Gemini CLI 共用、必須ゲート同梱）
     └── config/
         ├── agents/                 # Antigravity custom agents（責務別の4ロール）
-        ├── common/                 # 必須ゲート・チーム運用
-        └── skills/                 # 3製品共通スキル
+        └── skills/                 # 3製品共通9スキル
 ```
 
 ## エージェント関連ドキュメント

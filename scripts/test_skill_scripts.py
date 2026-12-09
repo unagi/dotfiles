@@ -7,6 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/dev-workflow/scripts'
+OPS_SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/agent-operations/scripts'
 PROJ_SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/project-instructions/scripts'
 
 
@@ -18,7 +19,7 @@ def load_module(name: str, path: Path):
 
 
 detect_env = load_module('detect_env', SCRIPTS_DIR / 'detect_env.py')
-init_agent_tmp = load_module('init_agent_tmp', SCRIPTS_DIR / 'init_agent_tmp.py')
+init_agent_tmp = load_module('init_agent_tmp', OPS_SCRIPTS_DIR / 'init_agent_tmp.py')
 check_instructions = load_module('check_instructions', PROJ_SCRIPTS_DIR / 'check_instructions.py')
 
 

@@ -1,0 +1,18 @@
+{{- $targetDirs := dict "codex" ".agents/skills" "claude" ".claude/skills" "antigravity" ".gemini/config/skills" -}}
+{{- range .external_skills -}}
+{{- $skill := . -}}
+{{- $url := printf "https://github.com/%s/archive/%s.tar.gz" $skill.repo $skill.commit -}}
+{{- range $skill.targets -}}
+{{- $base := index $targetDirs . -}}
+{{- range $skill.files }}
+["{{ $base }}/{{ $skill.name }}/{{ .path }}"]
+type = "archive-file"
+url = "{{ $url }}"
+path = "{{ $skill.archive_prefix }}/{{ $skill.source_path }}/{{ .path }}"
+{{- if hasKey . "executable" }}{{- if .executable }}
+executable = true
+{{- end }}{{- end }}
+checksum.sha256 = "{{ $skill.sha256 }}"
+{{ end -}}
+{{- end -}}
+{{- end -}}

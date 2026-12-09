@@ -1,3 +1,8 @@
+---
+name: agent-planning
+description: 実質的な企画・設計・統合、サブエージェントへの局所委任、並列実行、独立レビューの手配を行う前に使用する。Antigravityの編成表と共通英語インターフェースを同梱する。
+---
+
 # 企画・設計
 
 {{ include ".chezmoitemplates/agent/team/planning.md" }}
@@ -7,4 +12,8 @@
 - rootが全体方針・判断・統合・品質に責任を持つ。サブエージェントへ任せるのは、独立した調査や境界・受入条件が明確な局所作業など、完了時間や品質・コンテキスト効率が改善する場合に限る。
 - 複数の独立した編集作業を並行させる場合は、`invoke_subagent` の `Workspace`（`share` / `branch`）で衝突を避ける。多数の独立ファイル・モジュールに対する定型ファンアウトでは `run_workflow` を検討する。
 - 多段階タスクの進捗共有や長文レポートは、冗長な本文反復を避けて Antigravity 標準のステップ表示や Artifacts を活用する。
-- 通常の検証はrootが担う。独立レビューを行う場合は、作成・設計・統合・助言に不参加の別個体を使い、`common/team.md` で利用可能なサブエージェントと起動制約を確認する。
+- 通常の検証はrootが担う。独立レビューを行う場合は、作成・設計・統合・助言に不参加の別個体を使い、[references/team.md](references/team.md) で利用可能なサブエージェントと起動制約を確認する。
+
+## リファレンス
+- Antigravity の編成・モデル方針: [references/team.md](references/team.md)
+- エージェント間の英語共通契約: [references/interface.md](references/interface.md)

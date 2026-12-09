@@ -1,0 +1,17 @@
+---
+name: agent-planning
+description: 実質的な企画・設計・統合、サブエージェントへの局所委任、独立レビューの手配を行う前に使用する。Codex向けの4系統×11ロール編成表と共通英語インターフェースを同梱する。
+---
+
+# 企画・設計
+
+{{ include ".chezmoitemplates/agent/team/planning.md" }}
+
+## Codexの局所委任
+
+- rootが全体方針・判断・統合・品質に責任を持つ。局所作業を任せるのは、成果と境界を切り出せてrootが受入を判断できる場合に限る。参照補助は必要な根拠の収集・整理、Advisorは判断を左右する前提や方針の検討に使う。
+- 通常の検証はrootが担う。独立レビューを行う場合は、判断の難度・影響・レビューで減らせる不確実性に合わせて [references/team.md](references/team.md) で担当を選ぶ。作成者と同じモデル・effortでも、評価対象の作成・設計・統合・助言に関与していない別個体なら独立Reviewerになれる。
+
+## リファレンス（Codex 向け）
+- Codex チームの編成・ロール一覧: [references/team.md](references/team.md)
+- エージェント間の英語共通契約: [references/interface.md](references/interface.md)

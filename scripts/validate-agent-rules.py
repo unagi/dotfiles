@@ -26,6 +26,10 @@ VALID_RULE_TRIGGERS = frozenset({'always_on', 'model_decision', 'glob', 'manual'
 SKILL_NAME_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 SKILL_NAME_MAX_LEN = 64
 SKILL_DESC_MAX_LEN = 500
+GITHUB_REPO_RE = re.compile(r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')
+COMMIT_SHA_RE = re.compile(r'^[0-9a-f]{40}$')
+SHA256_RE = re.compile(r'^[0-9a-f]{64}$')
+EXTERNAL_SKILL_TARGETS = frozenset({'codex', 'claude', 'antigravity'})
 
 ANTIGRAVITY_BUILTIN_AGENTS = frozenset({
     'self',
@@ -271,6 +275,10 @@ def validate_antigravity_rules(root: Path) -> tuple[list[str], list[str], list[d
 
 def collect_skill_files(root: Path) -> list[Path]:
     patterns = (
+        'private_dot_agents/skills/*/SKILL.md',
+        'private_dot_agents/skills/*/SKILL.md.tmpl',
+        'dot_agents/skills/*/SKILL.md',
+        'dot_agents/skills/*/SKILL.md.tmpl',
         'private_dot_codex/skills/*/SKILL.md',
         'private_dot_codex/skills/*/SKILL.md.tmpl',
         'dot_codex/skills/*/SKILL.md',
@@ -428,12 +436,114 @@ def validate_plugin_manifests(root: Path) -> list[str]:
     return errors
 
 
+def validate_external_skills(root: Path) -> list[str]:
+    manifest = root / '.chezmoidata/external_skills.json'
+    if not manifest.is_file():
+        return []
+    rel = manifest.relative_to(root).as_posix()
+    try:
+        data = json.loads(manifest.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f'{rel}: invalid JSON: {exc}']
+
+    if not isinstance(data, dict) or not isinstance(data.get('external_skills'), list):
+        return [f'{rel}: expected JSON object with "external_skills" list']
+
+    own_skill_names = {p.parent.name for p in collect_skill_files(root)}
+    seen_names: set[str] = set()
+    errors: list[str] = []
+
+    for idx, item in enumerate(data['external_skills']):
+        label = f'{rel}[{idx}]'
+        if not isinstance(item, dict):
+            errors.append(f'{label}: entry must be an object')
+            continue
+
+        name = item.get('name')
+        if not isinstance(name, str) or not name:
+            errors.append(f'{label}: missing string "name"')
+        else:
+            if not SKILL_NAME_RE.match(name) or len(name) > SKILL_NAME_MAX_LEN:
+                errors.append(f'{label}: invalid external skill name {name!r}')
+            if name in seen_names:
+                errors.append(f'{label}: duplicate external skill name {name!r}')
+            seen_names.add(name)
+            if name in own_skill_names:
+                errors.append(f'{label}: external skill {name!r} collides with repository-owned skill')
+
+        repo = item.get('repo')
+        if not isinstance(repo, str) or not GITHUB_REPO_RE.match(repo):
+            errors.append(f'{label}: invalid GitHub repo {repo!r}')
+
+        commit = item.get('commit')
+        if not isinstance(commit, str) or not COMMIT_SHA_RE.match(commit):
+            errors.append(f'{label}: "commit" must be a 40-char lowercase hex SHA (branches/tags prohibited)')
+
+        sha256 = item.get('sha256')
+        if not isinstance(sha256, str) or not SHA256_RE.match(sha256):
+            errors.append(f'{label}: "sha256" must be a 64-char lowercase hex checksum')
+
+        prefix = item.get('archive_prefix')
+        if not isinstance(prefix, str) or not prefix or '/' in prefix or '..' in prefix:
+            errors.append(f'{label}: invalid "archive_prefix" {prefix!r}')
+        elif isinstance(commit, str) and COMMIT_SHA_RE.match(commit) and commit not in prefix:
+            errors.append(f'{label}: "archive_prefix" must include pinned commit SHA')
+
+        source_path = item.get('source_path')
+        if (
+            not isinstance(source_path, str)
+            or not source_path
+            or source_path.startswith('/')
+            or '..' in Path(source_path).parts
+        ):
+            errors.append(f'{label}: invalid relative "source_path" {source_path!r}')
+
+        targets = item.get('targets')
+        if not isinstance(targets, list) or not targets or not all(isinstance(t, str) for t in targets):
+            errors.append(f'{label}: "targets" must be a non-empty list of agent names')
+        else:
+            unknown = sorted(set(targets) - EXTERNAL_SKILL_TARGETS)
+            if unknown:
+                errors.append(f'{label}: unsupported target(s): {", ".join(unknown)}')
+            if len(targets) != len(set(targets)):
+                errors.append(f'{label}: duplicate entries in "targets"')
+
+        files = item.get('files')
+        if not isinstance(files, list) or not files:
+            errors.append(f'{label}: "files" must be a non-empty list of audited files')
+        else:
+            file_paths: list[str] = []
+            for fidx, fitem in enumerate(files):
+                if not isinstance(fitem, dict):
+                    errors.append(f'{label}.files[{fidx}]: must be an object')
+                    continue
+                fpath = fitem.get('path')
+                if (
+                    not isinstance(fpath, str)
+                    or not fpath
+                    or fpath.startswith('/')
+                    or '..' in Path(fpath).parts
+                ):
+                    errors.append(f'{label}.files[{fidx}]: invalid relative path {fpath!r}')
+                    continue
+                file_paths.append(fpath)
+                if 'executable' in fitem and not isinstance(fitem['executable'], bool):
+                    errors.append(f'{label}.files[{fidx}]: "executable" must be boolean')
+            if 'SKILL.md' not in file_paths:
+                errors.append(f'{label}: "files" must include "SKILL.md"')
+            if len(file_paths) != len(set(file_paths)):
+                errors.append(f'{label}: duplicate file paths in "files"')
+
+    return errors
+
+
 def validate_all(root: Path) -> tuple[list[str], list[str], list[dict[str, object]]]:
     rule_errors, warnings, rule_stats = validate_antigravity_rules(root)
     errors = list(rule_errors)
     errors.extend(validate_skills(root))
     errors.extend(validate_antigravity_agents(root))
     errors.extend(validate_plugin_manifests(root))
+    errors.extend(validate_external_skills(root))
     return errors, warnings, rule_stats
 
 
