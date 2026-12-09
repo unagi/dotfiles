@@ -10,10 +10,10 @@
 - 判断に影響する不足は推測で補わず、影響とともに確認する。根拠・検証・未実施・未解決を示し、有効な証拠は再利用する。
 
 ## 変更と実行の境界
-- 製品別の `common/` はCodexなら `~/.codex/common/`、Claude Codeなら `~/.claude/common/`、Antigravityなら `~/.gemini/config/common/` を指す。変更前に `common/change-control.md` を読む。コード調査・実装・検証やその他の実作業の前に `common/implementation.md` を読み、該当するスキルと必要資料を確認する。必要本文が取得できなければ該当行為を停止する。
+- 製品別の参照先は、Codexは `~/.codex/common/`、Claude Codeは `~/.claude/common/` とし、Antigravityは必須ゲートを `GEMINI.md`（または `worker` 専用本文）に同梱し詳細手順を対応スキル（`agent-operations` / `agent-planning` / `agent-recovery` 等）で読む。変更前に変更前承認条件（`change-control`）を確認し、コード調査・実装・検証やその他の実作業の前に実作業の入口（`implementation`）と該当スキルを確認する。必要本文が取得できなければ該当行為を停止する。
 
 ## 安全・操作
 - トークン・秘密情報を出力せず、secrets/credentials等の機密ファイルを読まない。必要な担当・資料・権限を推測や架空ロールで代替しない。設定値を能力の証明や権限の拡張としない。
-- 操作・記録、computer-useの計画、ネットワークコマンド・作業領域外への書込み・中間保存の前に `common/operations.md` を読む。閲覧を含む実ブラウザ操作（computer-use、組み込みブラウザ、ブラウザ連携MCP等）は、その手段をユーザーが明示して依頼した場合に限る。
+- 操作・記録、computer-useの計画、ネットワークコマンド・作業領域外への書込み・中間保存の前に `agent-operations` スキルを読む。閲覧を含む実ブラウザ操作（computer-use、組み込みブラウザ、ブラウザ連携MCP等）は、その手段をユーザーが明示して依頼した場合に限る。
 - 中間データはワークスペース内の規約に沿う領域で扱い、個人情報・端末固有パスを成果へ混入させない。
 - サンドボックスやツール権限は安全上の境界として扱う。制限された操作を迂回せず、許可された範囲で進められる作業を続ける。

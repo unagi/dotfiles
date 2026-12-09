@@ -1,0 +1,102 @@
+{
+  "external_skills": [
+    {
+      "name": "systematic-debugging",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "archive_prefix": "superpowers-22f0b463e7a5e579904dd6211a520321035526f7",
+      "sha256": "5f15e6bfa1b628ebabc84f88508b9652f5c7b8cb4529731e266006ba8f798976",
+      "source_path": "skills/systematic-debugging",
+      "audited_at": "2026-12-10",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        },
+        {
+          "path": "condition-based-waiting-example.ts"
+        },
+        {
+          "path": "condition-based-waiting.md"
+        },
+        {
+          "path": "defense-in-depth.md"
+        },
+        {
+          "path": "find-polluter.sh",
+          "executable": true
+        },
+        {
+          "path": "root-cause-tracing.md"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "repo": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "archive_prefix": "superpowers-22f0b463e7a5e579904dd6211a520321035526f7",
+      "sha256": "5f15e6bfa1b628ebabc84f88508b9652f5c7b8cb4529731e266006ba8f798976",
+      "source_path": "skills/verification-before-completion",
+      "audited_at": "2026-12-10",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "archive_prefix": "skills-c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "sha256": "062674b4487dead9dd9b4a3689129bed7fe967d5e63a688672cbb34f2d8758d8",
+      "source_path": "skills/frontend-design",
+      "audited_at": "2026-12-10",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "LICENSE.txt"
+        },
+        {
+          "path": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "archive_prefix": "agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "sha256": "3fa11f3c03f7506ac164a4f9f41c296e1a62ca6fe6c035347861489a8ccf6f5a",
+      "source_path": "skills/web-design-guidelines",
+      "audited_at": "2026-12-10",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        },
+        {
+          "path": "references/command.md"
+        }
+      ]
+    }
+  ]
+}

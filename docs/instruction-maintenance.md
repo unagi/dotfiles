@@ -28,13 +28,14 @@
 | 同ディレクトリの `worker.md` | worker | 指示範囲内の局所判断・実行・検証 | ユーザー意図の再定義、案件全体の受入 |
 | 同ディレクトリの `advisor.md` | Advisor | 方針相談・成立条件・改善案 | 独立レビュー、ユーザー承認 |
 | 同ディレクトリの `reviewer.md` | Reviewer | 原依頼・解釈・成果の整合、ユーザーへ返せるかの判定 | childの工程管理、成果の作成 |
-| 各環境の `common/team.md.tmpl`（Antigravityは `config/common/team.md.tmpl`） | root・起動担当 | 製品別編成表・識別子・モデル対応・起動制約 | 共通案件運用の全文、承認ゲート再定義 |
-| 各環境の `common/root.md.tmpl`・`recovery.md.tmpl`・`planning.md.tmpl` とClaude Codeの `root-delegate.md.tmpl`・`root-parent.md.tmpl` | root・企画担当。各本文の読込条件に従う | 共有運用正本の直接includeと製品別の責務・読込・引継ぎ。Codexのroot選択と直接実行は `private_dot_codex/common/root.md.tmpl`、Antigravityは `private_dot_gemini/config/common/root.md.tmpl` が定める | 編成表や復旧本文の一括include、実装詳細 |
+| 各環境の編成定義（3製品とも `agent-planning` スキルの `references/team.md.tmpl`） | root・起動担当 | 製品別編成表・識別子・モデル対応・起動制約 | 共通案件運用の全文、承認ゲート再定義 |
+| 各環境の root 入口（Codexは `common/root.md.tmpl`、Claudeは `common/root.md.tmpl`・`root-delegate.md.tmpl`・`root-parent.md.tmpl`、Antigravityは `GEMINI.md.tmpl`）と3製品共通の `agent-planning` / `agent-recovery` スキル | root・企画担当。各本文の読込条件に従う | 共有運用正本の直接includeと製品別の責務・読込・引継ぎ | 編成表や復旧本文の一括include、実装詳細 |
 | 各環境の `common/implementation.md.tmpl` と実作業・操作用テンプレート | 該当行為の担当 | 実作業/操作の正本配布、行為前の参照先・製品固有手順 | 全担当への実装詳細の常設 |
 | `private_dot_codex/agents/*.toml.tmpl` | 起動側と該当ロール | モデル・effort等の設定、固有の目的・入出力・制約、共通本文の取り込み | 取り込む共通本文の言い換え、rootに対する長い行動指示 |
 | `private_dot_claude/agents/*.md.tmpl` | 起動側と該当ロール | Claudeの責務別assistant・worker・advisor・reviewerの設定と共通本文の取り込み | 旧職能ロールの復活、共通ゲートの再定義 |
 | `private_dot_gemini/config/agents/*.md.tmpl` | 起動側と該当ロール | Antigravityの責務別assistant・worker・advisor・reviewerの設定（`subagent`/`mainAgent`/`tools`）と共通本文の取り込み | 組み込みエージェント名との衝突、共通ゲートの再定義 |
-| 各製品の `skills/*`（`private_dot_codex/skills/`、`private_dot_claude/skills/`、`private_dot_gemini/config/skills/`）と `.chezmoitemplates/agent/skills/` | 業務別スキルを適用する全担当 | Open Agent Skills 形式の共通スキル（`dev-workflow`, `ui-ux-design`, `colab-ops`, `security-review`, `project-instructions`, `tech-reference`）と補助スクリプト（`detect_env.py`, `init_agent_tmp.py`, `check_instructions.py`） | 常時ルール・安全必須ゲート（`core`, `change-control`, `operations`, `root`）の代替 |
+| 各製品の `skills/*`（Codexは `private_dot_agents/skills/`、Claudeは `private_dot_claude/skills/`、Antigravityは `private_dot_gemini/config/skills/`）と `.chezmoitemplates/agent/skills/` | 業務別・運用スキルを適用する全担当 | Open Agent Skills 形式の3製品共通9スキル（`dev-workflow`, `ui-ux-design`, `colab-ops`, `security-review`, `project-instructions`, `tech-reference`, `agent-operations`, `agent-planning`, `agent-recovery`）＋補助スクリプト（`detect_env.py`, `init_agent_tmp.py`, `check_instructions.py`） | 常時ルール・安全必須ゲート（`core`, `root`, `change-control`）の代替 |
+| `.chezmoidata/external_skills.json` と `.chezmoiexternal.toml.tmpl` | 保守担当・chezmoi・CI | 外部定評スキル（`systematic-debugging`, `verification-before-completion`, `frontend-design`, `web-design-guidelines` 等）のコミット SHA・SHA256・監査済みファイル一覧のピン留め定義 | 未監査ブランチ参照、MCP・認証を伴うプラグイン管理 |
 | `docs/codex-subagents.md` | 構造を知りたい利用者 | 全体像、情報の流れ、設計意図、正本へのリンク | 運用規則の独自追加、詳細手順の複製 |
 | `docs/codex-agent-model-selection.md` | 編成を確認・評価する利用者とメンテナ | 設定由来の比較表、評価・受入ケース、変更経緯 | 設定や権限の別の正本 |
 | `docs/codex-model-selection-guidelines.md` | モデルや担当を見直すメンテナ | 仕事の種類別の評価軸、委任を含む総負担、根拠の扱い | 現行設定、採用履歴、変更手順、通常業務の担当選択 |
@@ -53,14 +54,14 @@
 
 ## 担当ごとの受領時点
 
-全担当は `rules/core.md` を直接受領する。エージェント間の共通契約 `team/interface.md` は全専用設定と両製品の `common/interface.md.tmpl` から直接includeする。専用ロールは起動時、rootは初回委任前に受領し、既読不変なら再読しない。root/planning入口へ共通契約を重複includeしない。末端担当への必要安全の配布は、グローバル指示を継承するかどうかに依存しない。汎用入口に実作業の詳細を常設しない。
+全担当は `rules/core.md` を直接受領する。エージェント間の共通契約 `team/interface.md` は全専用設定と3製品の `agent-planning` スキル（`references/interface.md.tmpl`）から直接includeする。専用ロールは起動時、rootは初回委任前に受領し、既読不変なら再読しない。root/planning入口へ共通契約を重複includeしない。末端担当への必要安全の配布は、グローバル指示を継承するかどうかに依存しない。汎用入口に実作業の詳細を常設しない。
 
 | 担当 | 起動時の専用本文 | 追加で読む時点 |
 | --- | --- | --- |
-| Codexのroot | グローバル入口のcore | 案件開始時に `common/root.md`。実質的な企画・設計や委任前に `common/planning.md`。復旧は `root.md` の条件に該当したときに `common/recovery.md` |
-| Antigravity / Geminiのroot | グローバル入口（`GEMINI.md`）のcore | 案件開始時に `config/common/root.md`。実質的な企画・設計や委任前に `config/common/planning.md`。復旧は `root.md` の条件に該当したときに `config/common/recovery.md` |
-| Claude Codeのroot | グローバル入口のcore、既定モードと開始時の選択 | 案件開始時に `common/root.md` と選んだモードの本文1件。復旧は `root.md` の条件に該当したときに `common/recovery.md` |
-| Claude CodeのParent・兼務root | 兼務rootは上記のrootと同じ。プロジェクト定義で独立したParentを置く場合はその定義 | `common/planning.md` および担当を起動する前に `common/team.md`。自ら実作業をする前は `common/implementation.md` と必要資料 |
+| Codexのroot | グローバル入口のcore | 案件開始時に `common/root.md`。実質的な企画・設計や委任前に `agent-planning` スキル（編成・interface含む）。復旧は `agent-recovery` スキル |
+| Antigravity / Geminiのroot | グローバル入口（`GEMINI.md`：core・root・change-control・implementationを直接同梱） | 実質的な企画・設計や委任前に `agent-planning` スキル（編成・interface含む）。操作・中間保存前に `agent-operations` スキル。復旧は `agent-recovery` スキル |
+| Claude Codeのroot | グローバル入口のcore、既定モードと開始時の選択 | 案件開始時に `common/root.md` と選んだモードの本文1件。復旧は `agent-recovery` スキル |
+| Claude CodeのParent・兼務root | 兼務rootは上記のrootと同じ。プロジェクト定義で独立したParentを置く場合はその定義 | `agent-planning` スキル（編成・interface含む）。自ら実作業をする前は `common/implementation.md` と必要スキル |
 | Worker | core、team/child.md、team/worker.md | 実作業前に `common/implementation.md`・`common/change-control.md`、業務に応じて `dev-workflow` 等の共通スキルと必要リファレンス |
 | Reviewer・Advisor・assistant | core、team/child.md、担当別本文 | 委任された案件資料・必要な個別規約。実装詳細は一括配布しない |
 
@@ -147,7 +148,7 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 ### 候補と影響を確認する
 
-1. 新モデルの公開・旧モデルの廃止予定・利用条件の変更・実運用での問題を見直しの契機とする。対象ロールと担当業務、現行のモデル・effort、選び直す理由を [TOMLテンプレート](../private_dot_codex/agents/) と [チーム設定](../private_dot_codex/common/team.md.tmpl) から整理する。
+1. 新モデルの公開・旧モデルの廃止予定・利用条件の変更・実運用での問題を見直しの契機とする。対象ロールと担当業務、現行のモデル・effort、選び直す理由を [TOMLテンプレート](../private_dot_codex/agents/) と [チーム設定](../private_dot_agents/skills/agent-planning/references/team.md.tmpl) から整理する。
 2. [Codexのモデル資料](https://learn.chatgpt.com/docs/models) と [変更履歴](https://learn.chatgpt.com/docs/changelog) で、対象クライアントでの提供、正式なモデルID、プラン・ワークスペース条件を確認する。対応effortや最低CLI版は、対象版の一次資料や [Codexの公開モデルカタログ](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json) の該当リリースタグで照合する。APIでの提供、クライアントの対応、利用環境のアカウントでの起動可否はそれぞれ記録する。
 3. 候補ごとにロールの用途と必要なツール、入力形式、コンテキスト、権限を照合する。同じ系統の後継は現行effortを起点とする。非対応の場合は候補値を根拠付きで比較し、選定根拠が足りなければそのロールを保留する。[モデル選定基準](codex-model-selection-guidelines.md)に沿って、代表案件で必要な品質と総負担を定め、候補を評価する。担当や権限の変更が承認範囲を超える場合は確認する。
 
@@ -171,3 +172,12 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 - 現行設定と判断の変遷は[選択記録](codex-agent-model-selection.md)に集約する。
 - 見直しごとに日付、旧設定、新設定、対象の呼出元・仕事、採用または維持の理由、反証・限界、未確認事項を記録する。過去の結論と理由は履歴に残す。
 - [モデル選定基準](codex-model-selection-guidelines.md)の根拠区分に沿って、出典URL、確認日、比較条件、次の見直しの契機を記録する。
+
+## 外部スキルの導入・監査・更新手順
+
+外部の定評スキルは、本リポジトリの `.chezmoidata/external_skills.json` と `.chezmoiexternal.toml.tmpl` で 40 桁コミット SHA・アーカイブ SHA256・監査済みファイル一覧を固定し、3 製品の公式スキル領域（`~/.agents/skills/`, `~/.claude/skills/`, `~/.gemini/config/skills/`）へ配布する。追加・更新・廃止は個別の案件（PR）として実施する。
+
+1. **FIT & GAP 評価**：既存の自前スキル・安全規約（特に `core.md`、`agent-operations`、TDD の使い捨てツール例外、`.agent-tmp/` 規約）と衝突しないか、自前保守を置き換え・補完する価値があるかを確認する。
+2. **セキュリティ監査（必須）**：対象リポジトリの特定 40 桁コミット SHA のアーカイブから抽出対象となる全ファイル（`SKILL.md`・`references/`・スクリプト）を読み取り、外部通信・隠しコマンド実行・機密ファイル探索・プロンプトインジェクション・不要な権限要求がないことを確認する。
+3. **ピン留め更新**：`.chezmoidata/external_skills.json` に `repo`・40 桁 `commit`・64 桁 `sha256`・`archive_prefix`・`source_path`・`audited_at`・`targets`・監査済み `files` 一覧を記録する（ブランチ名・タグ名参照は禁止）。
+4. **検証**：ローカルで `python3 scripts/validate-agent-rules.py` とユニットテストを実行し、PR 上の GitHub Actions で `.chezmoiexternal.toml.tmpl` の実展開・SHA256 検証・一時ディレクトリへの `chezmoi apply` テストが通ることを確認する。

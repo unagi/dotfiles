@@ -1,0 +1,9 @@
+---
+name: agent-operations
+description: 操作・記録、computer-useや実ブラウザ操作の計画、ネットワークコマンド、作業領域外への書込み、.agent-tmp/への中間保存、サンドボックス・権限エラー対応を行う前に必ず使用する。
+---
+
+{{ include ".chezmoitemplates/agent/rules/operations.md" }}
+
+## 補助スクリプト（Python標準ライブラリのみ）
+- `.agent-tmp/` の安全初期化・検証: `python3 scripts/init_agent_tmp.py --task <slug>`（`--check-only`対応）

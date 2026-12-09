@@ -74,7 +74,7 @@ class ValidateAgentRulesTests(unittest.TestCase):
 
             # Name mismatch & description over 500 chars
             write(
-                root / 'private_dot_codex/skills/bad-skill/SKILL.md.tmpl',
+                root / 'private_dot_agents/skills/bad-skill/SKILL.md.tmpl',
                 '---\nname: wrong-name\ndescription: ' + ('x' * 501) + '\n---\n# Body\n',
             )
             errors = v.validate_skills(root)
@@ -98,6 +98,53 @@ class ValidateAgentRulesTests(unittest.TestCase):
             errors = v.validate_antigravity_agents(root)
             self.assertTrue(any('collides with Antigravity built-in' in e for e in errors))
             self.assertTrue(any('unsupported Antigravity tool' in e for e in errors))
+
+    def test_external_skills_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write(
+                root / 'private_dot_agents/skills/dev-workflow/SKILL.md.tmpl',
+                '---\nname: dev-workflow\ndescription: Own skill.\n---\n# Body\n',
+            )
+            valid = {
+                'external_skills': [
+                    {
+                        'name': 'frontend-design',
+                        'repo': 'anthropics/skills',
+                        'commit': 'a' * 40,
+                        'archive_prefix': 'skills-' + ('a' * 40),
+                        'sha256': 'b' * 64,
+                        'source_path': 'skills/frontend-design',
+                        'targets': ['codex', 'claude', 'antigravity'],
+                        'files': [{'path': 'SKILL.md'}],
+                    }
+                ]
+            }
+            import json
+            write(root / '.chezmoidata/external_skills.json', json.dumps(valid))
+            self.assertEqual(v.validate_external_skills(root), [])
+
+            invalid = {
+                'external_skills': [
+                    {
+                        'name': 'dev-workflow',
+                        'repo': 'badrepo',
+                        'commit': 'main',
+                        'archive_prefix': 'skills-main',
+                        'sha256': 'short',
+                        'source_path': '../escape',
+                        'targets': ['unknown-agent'],
+                        'files': [{'path': 'README.md'}],
+                    }
+                ]
+            }
+            write(root / '.chezmoidata/external_skills.json', json.dumps(invalid))
+            errors = v.validate_external_skills(root)
+            joined = '\n'.join(errors)
+            self.assertIn('collides with repository-owned skill', joined)
+            self.assertIn('40-char lowercase hex SHA', joined)
+            self.assertIn('64-char lowercase hex checksum', joined)
+            self.assertIn('must include "SKILL.md"', joined)
 
     def test_repository_current_state_is_valid(self):
         errors, _, stats = v.validate_all(v.ROOT)
