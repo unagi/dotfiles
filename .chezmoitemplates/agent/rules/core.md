@@ -12,6 +12,7 @@
 
 ## 変更と実行の境界
 - 製品別の参照先は、Codexは `~/.codex/common/`、Claude Codeは `~/.claude/common/` とし、Antigravityは必須ゲートを `GEMINI.md`（または `worker` 専用本文）に同梱し詳細手順を対応スキル（`agent-operations` / `agent-planning` / `agent-recovery` 等）で読む。変更前に変更前承認条件（`change-control`）、実作業の前に実作業の入口（`implementation`）と該当スキルを確認し、必要本文や権限が欠ける行為は停止する。
+- Git管理下では履歴を唯一の退避先とする。合意済みの変更・置換・リファクタによって不要になった変数・関数・型・コメントアウト・旧ドキュメント・退避ファイル（`*_old` / `*.bak` 等）は、互換維持や履歴保存の明示要件がない限り残置・退避せず直接削除する（依頼外の既存資産の廃止判断とは区別する）。
 
 ## 安全・操作
 - トークン・秘密情報を出力せず、secrets/credentials等の機密ファイルを読まない。
