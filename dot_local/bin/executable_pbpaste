@@ -29,5 +29,6 @@ pwsh="$(resolve_powershell)" || {
   exit 1
 }
 
+# shellcheck disable=SC2016
 exec "$pwsh" -NoProfile -NonInteractive -NoLogo -Command \
   '[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $text = Get-Clipboard -Raw; if ($null -ne $text) { [Console]::Out.Write(($text -replace "`r`n", "`n")) }' </dev/null
