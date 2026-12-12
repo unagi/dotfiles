@@ -1,0 +1,34 @@
+#!/bin/sh
+# macOS-compatible pbcopy for WSL using UTF-8 via PowerShell (avoids clip.exe mojibake).
+set -eu
+
+is_wsl() {
+  [ -n "${WSL_INTEROP:-}" ] || [ -n "${WSL_DISTRO_NAME:-}" ] || [ -e /proc/sys/fs/binfmt_misc/WSLInterop ]
+}
+
+resolve_powershell() {
+  preferred="${WSL_POWERSHELL:-/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe}"
+  if [ -x "$preferred" ]; then
+    printf '%s\n' "$preferred"
+    return 0
+  fi
+  if command -v powershell.exe >/dev/null 2>&1; then
+    command -v powershell.exe
+    return 0
+  fi
+  return 1
+}
+
+if ! is_wsl; then
+  printf 'pbcopy: this WSL wrapper is intended for WSL environments only\n' >&2
+  exit 1
+fi
+
+pwsh="$(resolve_powershell)" || {
+  printf 'pbcopy: powershell.exe not found (is Windows interop enabled?)\n' >&2
+  exit 1
+}
+
+# shellcheck disable=SC2016
+exec "$pwsh" -NoProfile -NonInteractive -NoLogo -Command \
+  '[Console]::InputEncoding = [System.Text.Encoding]::UTF8; $text = [Console]::In.ReadToEnd(); if ($null -eq $text -or $text.Length -eq 0) { Set-Clipboard -Value $null } else { Set-Clipboard -Value $text }'

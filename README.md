@@ -24,13 +24,15 @@
   - `.chezmoidata/external_skills.json` + `.chezmoiexternal.toml.tmpl` でコミット SHA・SHA256・監査済みファイルを固定し 3 製品へ配布
 - **source-onlyテンプレート**
   - `.chezmoitemplates/` に共通ガイド本文を配置し、Claude/Codex/Antigravity へ展開
-- **Zsh設定**
-  - `dot_zshrc` で Starship と Atuin の初期化を管理
+- **Zsh・WSL2 連携設定**
+  - `dot_zshrc` で Homebrew / `~/.local/bin` PATH 整備、Zsh 履歴・補完設定、Starship・Atuin 初期化、および WSL 向けランタイム連携（`BROWSER`, `wcd`）を管理
+  - `dot_local/bin/` で `wslu` 非依存の WSL 自前コマンド群（`wsl-open`, `open`, `xdg-open`, `pbcopy`, `pbpaste`）を配布（`.chezmoiignore` により非 WSL 環境へは配布しない）
   - `dot_atuin/config.toml` で履歴から選んだコマンドを編集できる状態で呼び出す
+  - 詳細は [WSL2 セットアップ・Ubuntu 26.04 移行ガイド](docs/wsl-setup.md) を参照
 
 ## スコープ
 
-- このリポジトリの主目的は、`~/.agents/`、`~/.codex/`、`~/.claude/`、`~/.gemini/` のユーザーグローバル設定を管理・配布することです。
+- このリポジトリの主目的は、`~/.agents/`、`~/.codex/`、`~/.claude/`、`~/.gemini/` のユーザーグローバル設定と、日常・WSL2 開発を支える最小限のシェル設定を管理・配布することです。
 - プロジェクトローカルの指示ファイル（`AGENTS.md` など）は各プロジェクト側が正本であり、本リポジトリでは整備ガイドを提供します。
 
 ## セットアップ
@@ -64,11 +66,11 @@ chezmoi apply
 
 ## 使い方
 
-### Starship と Atuin の導入・更新
+### 共通 CLI ツール（Starship・Atuin・探索/解析系）の導入・更新
 
-リポジトリのルートで、利用する環境のコマンドを実行します。マニフェストには管理対象のパッケージを記録し、バージョンは各パッケージマネージャーの配布元に従います。
+リポジトリのルートで、利用する環境のコマンドを実行します。マニフェストには管理対象のパッケージ（`starship`, `atuin`, `ripgrep`, `fd`, `fzf`, `tree`, `jq`, `yq`, `gh`, `shellcheck`, `bat`, `git-delta`）を記録し、バージョンは各パッケージマネージャーの配布元に従います。
 
-macOS と WSL2 の Ubuntu 24.04 では、[Homebrew](https://docs.brew.sh/Installation) を用意し、`brew` が `PATH` に入った状態で実行します。
+macOS と WSL2（Ubuntu 24.04 / 26.04）では、[Homebrew](https://docs.brew.sh/Installation) を用意し、`brew` が `PATH` に入った状態で実行します。
 
 ```sh
 brew bundle install --file=packages/Brewfile

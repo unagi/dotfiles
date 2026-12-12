@@ -1,2 +1,19 @@
+# Shell & prompt
 brew "starship"
 brew "atuin"
+
+# Fast search & navigation (high-leverage for AI agents and daily CLI work)
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "tree"
+
+# Structured data & GitHub workflow
+brew "jq"
+brew "yq"
+brew "gh"
+
+# Shell linting & diff readability
+brew "shellcheck"
+brew "bat"
+brew "git-delta"
