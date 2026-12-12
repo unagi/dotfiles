@@ -60,3 +60,18 @@ packages
 
 # エージェントの中間作業領域（配布しない）
 .agent-tmp
+
+{{- $isWSL := false }}
+{{- if and (eq .chezmoi.os "linux") (hasKey .chezmoi "kernel") }}
+{{-   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+{{-     $isWSL = true }}
+{{-   end }}
+{{- end }}
+{{- if not $isWSL }}
+# WSL専用コマンドは非WSL環境（macOS / ネイティブLinux）へ配布しない
+.local/bin/wsl-open
+.local/bin/open
+.local/bin/xdg-open
+.local/bin/pbcopy
+.local/bin/pbpaste
+{{- end }}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# xdg-open wrapper for WSL delegating to wsl-open.
+set -eu
+exec "$(dirname "$0")/wsl-open" "$@"

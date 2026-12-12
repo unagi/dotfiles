@@ -17,6 +17,7 @@
 - `private_dot_codex/` → `~/.codex/`
 - `private_dot_claude/` → `~/.claude/`
 - `private_dot_gemini/` → `~/.gemini/`
+- `dot_local/bin/` → `~/.local/bin/`（WSL 環境向けの自前ラッパーコマンド群。`.chezmoiignore` により非 WSL 環境へは配布しない）
 
 ## Codex 管理方針
 - `~/.codex` は「明示的に管理する固定資産」と「Codex エコシステムが内部管理する状態ファイル」が混在する。

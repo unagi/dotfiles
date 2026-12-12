@@ -1,3 +1,86 @@
+# Deduplicate PATH entries
+typeset -U path PATH
+
+# Initialize Homebrew (Linuxbrew on WSL/Linux, Homebrew on macOS) if not already on PATH
+if (( ! $+commands[brew] )); then
+  for _brew_bin in /home/linuxbrew/.linuxbrew/bin/brew /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [[ -x "$_brew_bin" ]]; then
+      eval "$("$_brew_bin" shellenv)"
+      break
+    fi
+  done
+  unset _brew_bin
+fi
+
+# Prefer user-local executables (e.g. WSL helper wrappers, pipx/uv tools)
+if [[ -d "$HOME/.local/bin" ]]; then
+  path=("$HOME/.local/bin" $path)
+fi
+
+# Zsh history defaults
+HISTFILE="${HISTFILE:-$HOME/.zsh_history}"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt SHARE_HISTORY
+
+# Zsh interactive ergonomics
+setopt AUTO_CD
+setopt INTERACTIVE_COMMENTS
+
+# Zsh completion (reuse .zcompdump cache within 24h for fast startup)
+autoload -Uz compinit
+_zcompdump="${ZDOTDIR:-$HOME}/.zcompdump"
+_zcompdump_fresh=("$_zcompdump"(Nmh-24))
+if (( ${#_zcompdump_fresh} > 0 )); then
+  compinit -C -d "$_zcompdump"
+else
+  compinit -d "$_zcompdump"
+fi
+unset _zcompdump _zcompdump_fresh
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' menu select
+
+# WSL-specific integration (runtime detection; no Windows .exe called at shell startup)
+if [[ -n "${WSL_INTEROP:-}" || -n "${WSL_DISTRO_NAME:-}" ]]; then
+  if [[ -x "$HOME/.local/bin/wsl-open" ]]; then
+    export BROWSER="$HOME/.local/bin/wsl-open"
+  fi
+
+  # Change directory to a Windows path (quoted or unquoted), or Windows %USERPROFILE% if omitted
+  wcd() {
+    local target="${1:-}"
+    if [[ -z "$target" ]]; then
+      local cmd_exe="${WSL_WIN_SYSTEM32:-/mnt/c/Windows/System32}/cmd.exe"
+      if [[ ! -x "$cmd_exe" ]]; then
+        cmd_exe="$(command -v cmd.exe 2>/dev/null || true)"
+      fi
+      if [[ -z "$cmd_exe" ]]; then
+        print -u2 -- "wcd: cmd.exe not found (is Windows interop enabled?)"
+        return 1
+      fi
+      target="$("$cmd_exe" /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r\n')"
+      if [[ -z "$target" || "$target" == "%USERPROFILE%" ]]; then
+        print -u2 -- "wcd: failed to resolve Windows USERPROFILE"
+        return 1
+      fi
+    fi
+
+    # Strip optional matching surrounding quotes from pasted Explorer paths
+    target="${target%\"}"
+    target="${target#\"}"
+    target="${target%\'}"
+    target="${target#\'}"
+
+    local posix_path
+    posix_path="$(wslpath -u "$target")" || return 1
+    cd -- "$posix_path"
+  }
+fi
+
 if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi

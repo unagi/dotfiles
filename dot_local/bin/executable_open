@@ -1,0 +1,4 @@
+#!/bin/sh
+# macOS-compatible open wrapper for WSL.
+set -eu
+exec "$(dirname "$0")/wsl-open" "$@"

@@ -16,6 +16,9 @@ on:
       - 'docs/instruction-reading-*.json'
       - 'docs/instruction-maintenance.md'
       - '.chezmoiignore'
+      - 'dot_local/**'
+      - 'dot_zshrc'
+      - 'packages/Brewfile'
   push:
     paths:
       - 'private_dot_agents/**'
@@ -31,6 +34,9 @@ on:
       - 'docs/instruction-reading-*.json'
       - 'docs/instruction-maintenance.md'
       - '.chezmoiignore'
+      - 'dot_local/**'
+      - 'dot_zshrc'
+      - 'packages/Brewfile'
   workflow_dispatch:
 
 permissions:
@@ -47,8 +53,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Test instruction measurement and rule validation
+      - name: Test instruction measurement, rule validation, and WSL helpers
         run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - name: Lint WSL helper scripts with shellcheck
+        run: |
+          shellcheck -s sh dot_local/bin/executable_*
+          if command -v zsh >/dev/null 2>&1; then
+            zsh -n dot_zshrc
+          fi
       - name: Validate agent rule limits and skill/agent schemas
         run: python3 scripts/validate-agent-rules.py
       - name: Report instruction reading size
@@ -367,6 +379,10 @@ jobs:
               assert not (dest / '.agents/skills/test-driven-development').exists()
               assert (dest / '.gemini/GEMINI.md').is_file()
               assert not (dest / '.gemini/config/common').exists()
+              # Confirm WSL-only helpers are not deployed on non-WSL Linux, while .zshrc is deployed
+              for helper in ('wsl-open', 'open', 'xdg-open', 'pbcopy', 'pbpaste'):
+                  assert not (dest / '.local/bin' / helper).exists(), helper
+              assert (dest / '.zshrc').is_file()
 
           print(
               f'Validated {len(templates)} Codex agent definitions, '

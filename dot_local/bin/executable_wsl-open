@@ -1,0 +1,104 @@
+#!/bin/sh
+# Open URLs, files, or directories from WSL using native Windows interop (no wslu required).
+set -eu
+
+usage() {
+  cat <<'EOF'
+Usage: wsl-open [TARGET ...]
+
+Open URLs, files, or directories in Windows from WSL.
+If TARGET is omitted, opens the current directory in Windows Explorer.
+EOF
+}
+
+is_wsl() {
+  [ -n "${WSL_INTEROP:-}" ] || [ -n "${WSL_DISTRO_NAME:-}" ] || [ -e /proc/sys/fs/binfmt_misc/WSLInterop ]
+}
+
+resolve_win_cmd() {
+  preferred="$1"
+  fallback_name="$2"
+  if [ -x "$preferred" ]; then
+    printf '%s\n' "$preferred"
+    return 0
+  fi
+  if command -v "$fallback_name" >/dev/null 2>&1; then
+    command -v "$fallback_name"
+    return 0
+  fi
+  return 1
+}
+
+open_target() {
+  target="$1"
+
+  case "$target" in
+    http://* | https://* | mailto:* | ms-settings:* | vscode://* | file://*)
+      rundll32="$(resolve_win_cmd "${WSL_WIN_SYSTEM32:-/mnt/c/Windows/System32}/rundll32.exe" "rundll32.exe")" || {
+        printf 'wsl-open: rundll32.exe not found (is Windows interop enabled?)\n' >&2
+        return 1
+      }
+      "$rundll32" url.dll,FileProtocolHandler "$target"
+      return 0
+      ;;
+  esac
+
+  explorer="$(resolve_win_cmd "${WSL_WIN_DIR:-/mnt/c/Windows}/explorer.exe" "explorer.exe")" || {
+    printf 'wsl-open: explorer.exe not found (is Windows interop enabled?)\n' >&2
+    return 1
+  }
+
+  case "$target" in
+    [A-Za-z]:\\* | \\\\*)
+      win_path="$target"
+      ;;
+    *)
+      if [ ! -e "$target" ]; then
+        printf 'wsl-open: no such file or directory: %s\n' "$target" >&2
+        return 1
+      fi
+      wslpath_bin="${WSL_WSLPATH:-wslpath}"
+      if ! command -v "$wslpath_bin" >/dev/null 2>&1 && [ ! -x "$wslpath_bin" ]; then
+        printf 'wsl-open: wslpath not found\n' >&2
+        return 1
+      fi
+      win_path="$("$wslpath_bin" -w "$target")"
+      ;;
+  esac
+
+  # explorer.exe often exits with status 1 even when opening succeeds.
+  "$explorer" "$win_path" >/dev/null 2>&1 || true
+}
+
+if ! is_wsl; then
+  printf 'wsl-open: this command is intended for WSL environments only\n' >&2
+  exit 1
+fi
+
+if [ "$#" -eq 0 ]; then
+  open_target "."
+  exit $?
+fi
+
+parse_opts=1
+opened=0
+for arg in "$@"; do
+  if [ "$parse_opts" -eq 1 ]; then
+    case "$arg" in
+      -h | --help)
+        usage
+        exit 0
+        ;;
+      --)
+        parse_opts=0
+        continue
+        ;;
+    esac
+  fi
+  open_target "$arg"
+  opened=1
+done
+
+if [ "$opened" -eq 0 ]; then
+  open_target "."
+fi
