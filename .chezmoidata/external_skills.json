@@ -97,6 +97,128 @@
           "path": "references/command.md"
         }
       ]
+    },
+    {
+      "name": "code-review-and-quality",
+      "repo": "addyosmani/agent-skills",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "2406e43069cf86a9fc450d4d04470e897d504a93ce8717ce64105c98aa032681",
+      "source_path": "skills/code-review-and-quality",
+      "audited_at": "2026-12-12",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        },
+        {
+          "path": "references/shared/agent-first-clis.md"
+        },
+        {
+          "path": "references/shared/performance-checklist.md"
+        },
+        {
+          "path": "references/shared/security-checklist.md"
+        }
+      ]
+    },
+    {
+      "name": "code-simplification",
+      "repo": "addyosmani/agent-skills",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "2406e43069cf86a9fc450d4d04470e897d504a93ce8717ce64105c98aa032681",
+      "source_path": "skills/code-simplification",
+      "audited_at": "2026-12-12",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "api-and-interface-design",
+      "repo": "addyosmani/agent-skills",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha256": "2406e43069cf86a9fc450d4d04470e897d504a93ce8717ce64105c98aa032681",
+      "source_path": "skills/api-and-interface-design",
+      "audited_at": "2026-12-12",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "codebase-design",
+      "repo": "mattpocock/skills",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "archive_prefix": "skills-26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "sha256": "b0bd6c07c4b6c7fc5e9f90e219c3de82e322539b0c667cb08f2dda95c1963235",
+      "source_path": "skills/engineering/codebase-design",
+      "audited_at": "2026-12-12",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        },
+        {
+          "path": "DEEPENING.md"
+        },
+        {
+          "path": "DESIGN-IT-TWICE.md"
+        },
+        {
+          "path": "agents/openai.yaml"
+        }
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "repo": "mattpocock/skills",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "archive_prefix": "skills-26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "sha256": "b0bd6c07c4b6c7fc5e9f90e219c3de82e322539b0c667cb08f2dda95c1963235",
+      "source_path": "skills/engineering/domain-modeling",
+      "audited_at": "2026-12-12",
+      "targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "files": [
+        {
+          "path": "SKILL.md"
+        },
+        {
+          "path": "ADR-FORMAT.md"
+        },
+        {
+          "path": "GLOSSARY-FORMAT.md"
+        },
+        {
+          "path": "agents/openai.yaml"
+        }
+      ]
     }
   ]
 }

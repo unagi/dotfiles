@@ -12,6 +12,8 @@
 - Google Colabノートブックの設計・実装・変更: `colab-ops`
 - 文書・設定変更、プロジェクト用指示ファイルの整備: `project-instructions`
 - API・設定・CLIの仕様確認、Web参照: `tech-reference`
+- 複雑な設計・解体・境界整理・リファクタ: `codebase-design`、`api-and-interface-design`、`domain-modeling`、`code-simplification`
+- コード・設計の品質レビュー: `code-review-and-quality`
 - セキュリティ観点のレビュー: `security-review`
 
 必要本文・権限が不足したら該当行為を停止し、影響と必要な対応を返す。
