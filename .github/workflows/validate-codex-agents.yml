@@ -155,6 +155,7 @@ jobs:
                   '.chezmoitemplates/agent/engineering/development.md',
               ],
               'ui-ux-design': ['.chezmoitemplates/agent/engineering/design.md'],
+              'design-doc': ['.chezmoitemplates/agent/engineering/design-doc.md'],
               'colab-ops': ['.chezmoitemplates/agent/engineering/platforms/colab.md'],
               'security-review': ['.chezmoitemplates/agent/engineering/security-review.md'],
               'project-instructions': [
@@ -252,7 +253,7 @@ jobs:
                       assert not include.search(body), path
           assert not (source / 'private_dot_codex/common/root-agent.md.tmpl').exists()
           assert not (source / 'private_dot_codex/common/sub-agent.md.tmpl').exists()
-          print(f'Validated {len(found)} Codex roles, 4 Claude roles, 4 Antigravity roles, 9 cross-product skills, and includes')
+          print(f'Validated {len(found)} Codex roles, 4 Claude roles, 4 Antigravity roles, 10 cross-product skills, and includes')
       - name: Install chezmoi
         env:
           CHEZMOI_VERSION: '2.70.3'

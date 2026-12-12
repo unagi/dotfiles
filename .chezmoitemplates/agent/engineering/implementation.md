@@ -11,6 +11,7 @@
 - Web・UI/UXの企画・制作・批評: `ui-ux-design`
 - Google Colabノートブックの設計・実装・変更: `colab-ops`
 - 文書・設定変更、プロジェクト用指示ファイルの整備: `project-instructions`
+- 設計書・仕様書・アーキテクチャ文書の作成・更新・構成整理: `design-doc`（用語・ADR は `domain-modeling`、境界設計は `codebase-design`、API契約は `api-and-interface-design` と併用）
 - API・設定・CLIの仕様確認、Web参照: `tech-reference`
 - 複雑な設計・解体・境界整理・リファクタ: `codebase-design`、`api-and-interface-design`、`domain-modeling`、`code-simplification`
 - コード・設計の品質レビュー: `code-review-and-quality`

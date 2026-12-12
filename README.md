@@ -9,16 +9,16 @@
 - **Claude Code設定** - AIコーディングアシスタントの個人設定
   - グローバル指示（CLAUDE.md）
   - 必須ゲート・モード入口（common/）
-  - スキル（skills/：3製品共通9スキル＋外部定評スキル）
+  - スキル（skills/：3製品共通10スキル＋外部定評スキル）
   - カスタムエージェント（agents/）
 - **Codex設定**
   - グローバル指示（AGENTS.md）
   - 必須ゲート（common/）
   - カスタムエージェント（agents/）
-  - スキル（`~/.agents/skills/`：3製品共通9スキル＋外部定評スキル）
+  - スキル（`~/.agents/skills/`：3製品共通10スキル＋外部定評スキル）
 - **Gemini / Antigravity設定**
   - グローバル指示（GEMINI.md：Antigravity・Gemini CLI 共用、必須ゲート同梱）
-  - スキル（config/skills/：3製品共通9スキル＋外部定評スキル）
+  - スキル（config/skills/：3製品共通10スキル＋外部定評スキル）
   - カスタムエージェント（config/agents/：責務別の4ロール）
 - **外部定評スキルのピン留め管理**
   - `.chezmoidata/external_skills.json` + `.chezmoiexternal.toml.tmpl` でコミット SHA・SHA256・監査済みファイルを固定し 3 製品へ配布
@@ -139,7 +139,7 @@ chezmoi status
 │   └── external_skills.json        # 外部定評スキルのピン留め台帳（SHA・SHA256・監査済みファイル）
 ├── .chezmoiexternal.toml.tmpl      # 外部定評スキルを3製品のスキル領域へ展開
 ├── private_dot_agents/             # ~/.agents/ にデプロイされる（Codex 標準グローバルスキル）
-│   └── skills/                     # 3製品共通9スキル（業務6＋agent-operations/planning/recovery）
+│   └── skills/                     # 3製品共通10スキル（業務7＋agent-operations/planning/recovery）
 ├── private_dot_codex/              # ~/.codex/ にデプロイされる
 │   ├── AGENTS.md.tmpl              # グローバル指示テンプレート
 │   ├── agents/                     # Codex custom agents（GPT-6系、末端11ロール）
@@ -148,12 +148,12 @@ chezmoi status
 │   ├── CLAUDE.md.tmpl              # グローバル指示テンプレート
 │   ├── agents/                     # Claude custom agents（責務別の4ロール）
 │   ├── common/                     # 必須ゲート・モード入口
-│   └── skills/                     # 3製品共通9スキル
+│   └── skills/                     # 3製品共通10スキル
 └── private_dot_gemini/             # ~/.gemini/ にデプロイされる
     ├── GEMINI.md.tmpl              # グローバル指示テンプレート（Antigravity / Gemini CLI 共用、必須ゲート同梱）
     └── config/
         ├── agents/                 # Antigravity custom agents（責務別の4ロール）
-        └── skills/                 # 3製品共通9スキル
+        └── skills/                 # 3製品共通10スキル
 ```
 
 ## エージェント関連ドキュメント

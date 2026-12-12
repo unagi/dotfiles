@@ -14,12 +14,13 @@
 | `private_dot_codex/AGENTS.md.tmpl`、`private_dot_claude/CLAUDE.md.tmpl`、`private_dot_gemini/GEMINI.md.tmpl` | 各環境の通常エージェント | 常時必要な原則と制約、詳細指示を読む契機・参照先 | 階層別の詳細フロー、編成一覧、変更経緯 |
 | `.chezmoitemplates/agent/rules/core.md` | 全担当 | 常設の原理原則、使用言語、人への説明、承認・範囲・安全・根拠、詳細を読む境界 | 案件運用の手順、実装詳細 |
 | `.chezmoitemplates/agent/rules/operations.md` | 操作・記録をする担当 | computer-use、中間領域、権限拒否の具体手順。該当行為前に読む | role選択・企画設計、実装手順 |
-| `.chezmoitemplates/agent/engineering/` | 実装worker・自ら実作業をするParent/root | 開発共通ガイド、コード調査（`investigation.md`）、Git、TDD、lint、指示文書整備、技術参照、デザイン、Colab、セキュリティレビュー、言語別ガイド。各製品の共通スキル（`skills/`）または必須ゲート（`common/change-control.md.tmpl`、`common/implementation.md.tmpl`）へ直接includeして配布 | 一般の安全・承認境界、チーム編成 |
+| `.chezmoitemplates/agent/engineering/` | 実装worker・自ら実作業をするParent/root | 開発共通ガイド、コード調査（`investigation.md`）、Git、TDD、lint、指示文書整備、設計書モデリング（`design-doc.md`）、技術参照、デザイン、Colab、セキュリティレビュー、言語別ガイド。各製品の共通スキル（`skills/`）または必須ゲート（`common/change-control.md.tmpl`、`common/implementation.md.tmpl`）へ直接includeして配布 | 一般の安全・承認境界、チーム編成 |
 | `.chezmoitemplates/agent/team/root.md` | 会話root。案件開始時 | 意図、課題と仮説の根拠、確定条件・完了条件、承認、ユーザーへの報告、復旧本文への導線 | 製品固有の分担、復旧の詳細、編成識別子 |
 | `.chezmoitemplates/agent/team/root-delegate.md` | Claude Codeの委任モードの会話root。モード選択時 | 直接扱う範囲、Parentの選定・指示・進捗確認・受入、初回委任と編成への導線 | Parentの実質的な調査・設計・制作、モード選択、復旧の詳細 |
 | `.chezmoitemplates/agent/team/root-parent.md` | Claude CodeのParent兼務モードの会話root。モード選択時 | planningへの導線、兼務で責任を持てる範囲、現在のモードで進めにくい場合の新チャットへの引継ぎ | planningの手順の再掲、製品別編成、復旧の詳細 |
 | `.chezmoitemplates/agent/team/recovery.md` | 回答・成果の不足、不満、再試行の依頼がユーザーの発言に現れたときの会話root。root本文から参照 | 指摘の範囲、元担当による修正、別個体による再作成 | 製品別の引継ぎ・担当選定、進捗確認、独立レビュー手順 |
 | `.chezmoitemplates/agent/engineering/design.md` と各製品の `ui-ux-design` スキル | Web・UI/UXの企画・制作・批評を行う担当。該当行為の前 | 利用の流れ、重要案の比較、視覚表現、実画面の評価。共有本文を3製品の `ui-ux-design/SKILL.md.tmpl` へ直接include | 一般の要求整理・実装・承認・チーム編成 |
+| `.chezmoitemplates/agent/engineering/design-doc.md` と各製品の `design-doc` スキル | 設計書・仕様書・アーキテクチャ文書の作成・更新・構成整理・レビューを行う担当。該当行為の前 | 2段階執筆、抽象度階層とビュー分離、図表先行・散文重複禁止、既存モデリングスキルとの連携。共有本文を3製品の `design-doc/SKILL.md.tmpl` へ直接include | 用語集・ADR形式の再定義、一般の承認・チーム編成 |
 | `.chezmoitemplates/agent/engineering/platforms/colab.md` と各製品の `colab-ops` スキル | Colabノートブックの設計・実装・変更を行う担当。該当行為の前 | GPUの割り当てと適合の確認、入力と結果保存、ランタイムの維持、実行環境の選択。共有本文を3製品の `colab-ops/SKILL.md.tmpl` へ直接include | 言語別の開発手順、一般の承認・操作手順 |
 | `docs/design-guidelines.md` | デザイン指示の利用者・メンテナ | 設計意図、教材との対応・限界、受入ケース、正本への入口 | 通常業務の独自規則 |
 | `.chezmoitemplates/agent/team/planning.md` | Codexのroot、Claude CodeのParent・兼務root | 確定条件を踏まえた調査・仮説検証・設計、分担・受入条件、検証計画、統合、独立レビュー、記録・再利用 | rootの意図整理、実装実行手順、製品別設定 |
@@ -34,7 +35,7 @@
 | `private_dot_codex/agents/*.toml.tmpl` | 起動側と該当ロール | モデル・effort等の設定、固有の目的・入出力・制約、共通本文の取り込み | 取り込む共通本文の言い換え、rootに対する長い行動指示 |
 | `private_dot_claude/agents/*.md.tmpl` | 起動側と該当ロール | Claudeの責務別assistant・worker・advisor・reviewerの設定と共通本文の取り込み | 旧職能ロールの復活、共通ゲートの再定義 |
 | `private_dot_gemini/config/agents/*.md.tmpl` | 起動側と該当ロール | Antigravityの責務別assistant・worker・advisor・reviewerの設定（`subagent`/`mainAgent`/`tools`）と共通本文の取り込み | 組み込みエージェント名との衝突、共通ゲートの再定義 |
-| 各製品の `skills/*`（Codexは `private_dot_agents/skills/`、Claudeは `private_dot_claude/skills/`、Antigravityは `private_dot_gemini/config/skills/`）と `.chezmoitemplates/agent/skills/` | 業務別・運用スキルを適用する全担当 | Open Agent Skills 形式の3製品共通9スキル（`dev-workflow`, `ui-ux-design`, `colab-ops`, `security-review`, `project-instructions`, `tech-reference`, `agent-operations`, `agent-planning`, `agent-recovery`）＋補助スクリプト（`detect_env.py`, `init_agent_tmp.py`, `check_instructions.py`） | 常時ルール・安全必須ゲート（`core`, `root`, `change-control`）の代替 |
+| 各製品の `skills/*`（Codexは `private_dot_agents/skills/`、Claudeは `private_dot_claude/skills/`、Antigravityは `private_dot_gemini/config/skills/`）と `.chezmoitemplates/agent/skills/` | 業務別・運用スキルを適用する全担当 | Open Agent Skills 形式の3製品共通10スキル（`dev-workflow`, `ui-ux-design`, `design-doc`, `colab-ops`, `security-review`, `project-instructions`, `tech-reference`, `agent-operations`, `agent-planning`, `agent-recovery`）＋補助スクリプト（`detect_env.py`, `init_agent_tmp.py`, `check_instructions.py`） | 常時ルール・安全必須ゲート（`core`, `root`, `change-control`）の代替 |
 | `.chezmoidata/external_skills.json` と `.chezmoiexternal.toml.tmpl` | 保守担当・chezmoi・CI | 外部定評スキル（`systematic-debugging`, `verification-before-completion`, `frontend-design`, `web-design-guidelines` 等）のコミット SHA・SHA256・監査済みファイル一覧のピン留め定義 | 未監査ブランチ参照、MCP・認証を伴うプラグイン管理 |
 | `docs/codex-subagents.md` | 構造を知りたい利用者 | 全体像、情報の流れ、設計意図、正本へのリンク | 運用規則の独自追加、詳細手順の複製 |
 | `docs/codex-agent-model-selection.md` | 編成を確認・評価する利用者とメンテナ | 設定由来の比較表、評価・受入ケース、変更経緯 | 設定や権限の別の正本 |
