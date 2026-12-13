@@ -12,10 +12,10 @@
 | --- | --- | --- | --- |
 | リポジトリ直下の `AGENTS.md` | このリポジトリの作業担当 | source編集・検証・配布の境界、保守ルールへの入口 | 配布先での業務手順、保守ルール全文 |
 | `private_dot_codex/AGENTS.md.tmpl`、`private_dot_claude/CLAUDE.md.tmpl`、`private_dot_gemini/GEMINI.md.tmpl` | 各環境の通常エージェント | 常時必要な原則と制約、詳細指示を読む契機・参照先 | 階層別の詳細フロー、編成一覧、変更経緯 |
-| `.chezmoitemplates/agent/rules/core.md` | 全担当 | 常設の原理原則、使用言語、人への説明、承認・範囲・安全・根拠、詳細を読む境界 | 案件運用の手順、実装詳細 |
+| `.chezmoitemplates/agent/rules/core.md` | 全担当 | 常設の原理原則、使用言語、人への説明、準拠・エッセンス模倣、承認・範囲・安全・根拠、詳細を読む境界 | 案件運用の手順、実装詳細 |
 | `.chezmoitemplates/agent/rules/operations.md` | 操作・記録をする担当 | computer-use、中間領域、権限拒否の具体手順。該当行為前に読む | role選択・企画設計、実装手順 |
 | `.chezmoitemplates/agent/engineering/` | 実装worker・自ら実作業をするParent/root | 開発共通ガイド、コード調査（`investigation.md`）、Git、TDD、lint、指示文書整備、設計書モデリング（`design-doc.md`）、技術参照、デザイン、Colab、セキュリティレビュー、言語別ガイド。各製品の共通スキル（`skills/`）または必須ゲート（`common/change-control.md.tmpl`、`common/implementation.md.tmpl`）へ直接includeして配布 | 一般の安全・承認境界、チーム編成 |
-| `.chezmoitemplates/agent/team/root.md` | 会話root。案件開始時 | 意図、課題と仮説の根拠、確定条件・完了条件、承認、ユーザーへの報告、復旧本文への導線 | 製品固有の分担、復旧の詳細、編成識別子 |
+| `.chezmoitemplates/agent/team/root.md` | 会話root。案件開始時 | 意図、課題と仮説の根拠、出力時ガード（新規課題への構造・網羅的な提案前の `agent-planning` 導線）、確定条件・完了条件、承認、ユーザーへの報告、復旧本文への導線 | 製品固有の分担、復旧の詳細、編成識別子 |
 | `.chezmoitemplates/agent/team/root-delegate.md` | Claude Codeの委任モードの会話root。モード選択時 | 直接扱う範囲、Parentの選定・指示・進捗確認・受入、初回委任と編成への導線 | Parentの実質的な調査・設計・制作、モード選択、復旧の詳細 |
 | `.chezmoitemplates/agent/team/root-parent.md` | Claude CodeのParent兼務モードの会話root。モード選択時 | planningへの導線、兼務で責任を持てる範囲、現在のモードで進めにくい場合の新チャットへの引継ぎ | planningの手順の再掲、製品別編成、復旧の詳細 |
 | `.chezmoitemplates/agent/team/recovery.md` | 回答・成果の不足、不満、再試行の依頼がユーザーの発言に現れたときの会話root。root本文から参照 | 指摘の範囲、元担当による修正、別個体による再作成 | 製品別の引継ぎ・担当選定、進捗確認、独立レビュー手順 |
@@ -23,12 +23,12 @@
 | `.chezmoitemplates/agent/engineering/design-doc.md` と各製品の `design-doc` スキル | 設計書・仕様書・アーキテクチャ文書の作成・更新・構成整理・レビューを行う担当。該当行為の前 | 2段階執筆、抽象度階層とビュー分離、図表先行・散文重複禁止、既存モデリングスキルとの連携。共有本文を3製品の `design-doc/SKILL.md.tmpl` へ直接include | 用語集・ADR形式の再定義、一般の承認・チーム編成 |
 | `.chezmoitemplates/agent/engineering/platforms/colab.md` と各製品の `colab-ops` スキル | Colabノートブックの設計・実装・変更を行う担当。該当行為の前 | GPUの割り当てと適合の確認、入力と結果保存、ランタイムの維持、実行環境の選択。共有本文を3製品の `colab-ops/SKILL.md.tmpl` へ直接include | 言語別の開発手順、一般の承認・操作手順 |
 | `docs/design-guidelines.md` | デザイン指示の利用者・メンテナ | 設計意図、教材との対応・限界、受入ケース、正本への入口 | 通常業務の独自規則 |
-| `.chezmoitemplates/agent/team/planning.md` | Codexのroot、Claude CodeのParent・兼務root | 確定条件を踏まえた調査・仮説検証・設計、分担・受入条件、検証計画、統合、独立レビュー、記録・再利用 | rootの意図整理、実装実行手順、製品別設定 |
+| `.chezmoitemplates/agent/team/planning.md` | Codexのroot、Claude CodeのParent・兼務root、Antigravityのroot | 確定条件を踏まえた調査・仮説検証・設計、後追い裏付け調査・証拠基準・引き直し／チャレンジ、分担・受入条件、検証計画、統合、独立レビュー、記録・再利用 | rootの意図整理、実装実行手順、製品別設定 |
 | `.chezmoitemplates/agent/team/child.md` | worker・Advisor・Reviewer・assistant | 指定範囲への集中、矛盾・実現困難等の返却、再委任禁止 | 案件全体の要求整理・統合、共通の報告書式 |
 | 同ディレクトリの `interface.md` | エージェント間で通信する全担当 | 英語の委任・報告・質問・訂正の共通契約、原文の扱い、項目の意味・省略条件 | 人への回答形式、担当選択、権限付与、レビュー条件 |
 | 同ディレクトリの `worker.md` | worker | 指示範囲内の局所判断・実行・検証 | ユーザー意図の再定義、案件全体の受入 |
 | 同ディレクトリの `advisor.md` | Advisor | 方針相談・成立条件・改善案 | 独立レビュー、ユーザー承認 |
-| 同ディレクトリの `reviewer.md` | Reviewer | 原依頼・解釈・成果の整合、ユーザーへ返せるかの判定 | childの工程管理、成果の作成 |
+| 同ディレクトリの `reviewer.md` | Reviewer | 原依頼・解釈・成果の整合、企画・設計の後追い裏付け検閲と行動制約、ユーザーへ返せるかの判定 | childの工程管理、成果の作成 |
 | 各環境の編成定義（3製品とも `agent-planning` スキルの `references/team.md.tmpl`） | root・起動担当 | 製品別編成表・識別子・モデル対応・起動制約 | 共通案件運用の全文、承認ゲート再定義 |
 | 各環境の root 入口（Codexは `common/root.md.tmpl`、Claudeは `common/root.md.tmpl`・`root-delegate.md.tmpl`・`root-parent.md.tmpl`、Antigravityは `GEMINI.md.tmpl`）と3製品共通の `agent-planning` / `agent-recovery` スキル | root・企画担当。各本文の読込条件に従う | 共有運用正本の直接includeと製品別の責務・読込・引継ぎ | 編成表や復旧本文の一括include、実装詳細 |
 | 各環境の `common/implementation.md.tmpl` と実作業・操作用テンプレート | 該当行為の担当 | 実作業/操作の正本配布、行為前の参照先・製品固有手順 | 全担当への実装詳細の常設 |
@@ -59,8 +59,8 @@
 
 | 担当 | 起動時の専用本文 | 追加で読む時点 |
 | --- | --- | --- |
-| Codexのroot | グローバル入口のcore | 案件開始時に `common/root.md`。実質的な企画・設計や委任前に `agent-planning` スキル（編成・interface含む）。復旧は `agent-recovery` スキル |
-| Antigravity / Geminiのroot | グローバル入口（`GEMINI.md`：core・root・change-control・implementationを直接同梱） | 実質的な企画・設計や委任前に `agent-planning` スキル（編成・interface含む）。操作・中間保存前に `agent-operations` スキル。復旧は `agent-recovery` スキル |
+| Codexのroot | グローバル入口のcore | 案件開始時に `common/root.md`。実質的な企画・設計や新規課題への構造的・網羅的な提案、委任前に `agent-planning` スキル（編成・interface含む）。復旧は `agent-recovery` スキル |
+| Antigravity / Geminiのroot | グローバル入口（`GEMINI.md`：core・root・change-control・implementationを直接同梱） | 実質的な企画・設計や新規課題への構造的・網羅的な提案、委任前に `agent-planning` スキル（編成・interface含む）。操作・中間保存前に `agent-operations` スキル。復旧は `agent-recovery` スキル |
 | Claude Codeのroot | グローバル入口のcore、既定モードと開始時の選択 | 案件開始時に `common/root.md` と選んだモードの本文1件。復旧は `agent-recovery` スキル |
 | Claude CodeのParent・兼務root | 兼務rootは上記のrootと同じ。プロジェクト定義で独立したParentを置く場合はその定義 | `agent-planning` スキル（編成・interface含む）。自ら実作業をする前は `common/implementation.md` と必要スキル |
 | Worker | core、team/child.md、team/worker.md | 実作業前に `common/implementation.md`・`common/change-control.md`、業務に応じて `dev-workflow` 等の共通スキルと必要リファレンス |
