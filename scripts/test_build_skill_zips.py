@@ -29,7 +29,7 @@ def _create_tar_gz(dest: Path, files: dict[str, bytes]) -> str:
 
 
 class BuildSkillZipsTests(unittest.TestCase):
-    def test_build_current_repo_own_skills_and_bundles(self):
+    def test_build_current_repo_flat_bundles(self):
         with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
             out1 = Path(tmp1)
             out2 = Path(tmp2)
@@ -56,6 +56,17 @@ class BuildSkillZipsTests(unittest.TestCase):
                 bundle_names,
                 {'remote-recommended-bundle', 'remote-all-bundle', 'portable-all-bundle'},
             )
+            # Flat output directly in out1 (no nested skills/ or bundles/ directories)
+            self.assertEqual(
+                {p.name for p in out1.iterdir()},
+                {
+                    'remote-recommended-bundle.zip',
+                    'remote-all-bundle.zip',
+                    'portable-all-bundle.zip',
+                    'manifest.json',
+                    'SHA256SUMS.txt',
+                },
+            )
 
             # Reproducibility: identical SHA256 across two separate builds
             self.assertEqual(
@@ -63,30 +74,11 @@ class BuildSkillZipsTests(unittest.TestCase):
                 (out2 / 'SHA256SUMS.txt').read_text(encoding='utf-8'),
             )
 
-            # Inspect coding-standards.zip: expanded .md, no .tmpl, no unexpanded {{ include }}
-            cs_zip = out1 / 'skills/coding-standards.zip'
-            with zipfile.ZipFile(cs_zip) as zf:
-                names = set(zf.namelist())
-                self.assertIn('coding-standards/SKILL.md', names)
-                self.assertIn('coding-standards/references/python.md', names)
-                self.assertIn('coding-standards/references/node.md', names)
-                self.assertIn('coding-standards/references/java.md', names)
-                self.assertFalse(any(n.endswith('.tmpl') for n in names))
-                skill_md = zf.read('coding-standards/SKILL.md').decode('utf-8')
-                self.assertNotIn('{{ include', skill_md)
-                self.assertIn('name: coding-standards', skill_md)
-
-            # Inspect project-instructions.zip script executable bit
-            pi_zip = out1 / 'skills/project-instructions.zip'
-            with zipfile.ZipFile(pi_zip) as zf:
-                script_info = zf.getinfo('project-instructions/scripts/check_instructions.py')
-                unix_mode = script_info.external_attr >> 16
-                self.assertEqual(unix_mode & 0o111, 0o111)
-
-            # Inspect remote-recommended-bundle.zip contents
-            bundle_zip = out1 / 'bundles/remote-recommended-bundle.zip'
+            # Inspect remote-recommended-bundle.zip contents and expanded files
+            bundle_zip = out1 / 'remote-recommended-bundle.zip'
             with zipfile.ZipFile(bundle_zip) as zf:
-                top_dirs = {n.split('/', 1)[0] for n in zf.namelist()}
+                names = set(zf.namelist())
+                top_dirs = {n.split('/', 1)[0] for n in names}
                 self.assertEqual(
                     top_dirs,
                     {
@@ -97,6 +89,20 @@ class BuildSkillZipsTests(unittest.TestCase):
                         'remote-pr-workflow',
                     },
                 )
+                self.assertIn('coding-standards/SKILL.md', names)
+                self.assertIn('coding-standards/references/python.md', names)
+                self.assertIn('coding-standards/references/node.md', names)
+                self.assertIn('coding-standards/references/java.md', names)
+                self.assertFalse(any(n.endswith('.tmpl') for n in names))
+                skill_md = zf.read('coding-standards/SKILL.md').decode('utf-8')
+                self.assertNotIn('{{ include', skill_md)
+                self.assertIn('name: coding-standards', skill_md)
+
+            # Inspect script executable bit inside remote-all-bundle.zip
+            with zipfile.ZipFile(out1 / 'remote-all-bundle.zip') as zf:
+                script_info = zf.getinfo('project-instructions/scripts/check_instructions.py')
+                unix_mode = script_info.external_attr >> 16
+                self.assertEqual(unix_mode & 0o111, 0o111)
 
     def test_build_with_offline_external_archive_and_sha256_verification(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -105,7 +111,6 @@ class BuildSkillZipsTests(unittest.TestCase):
             archive_dir = tmp / 'archives'
             out_dir = tmp / 'out'
 
-            # Minimal valid repo with 1 portable own skill + 1 external skill
             (repo / '.chezmoitemplates/agent/engineering').mkdir(parents=True)
             (repo / '.chezmoitemplates/agent/engineering/demo.md').write_text('# Demo\nBody.\n', encoding='utf-8')
             tmpl = (
@@ -198,14 +203,13 @@ class BuildSkillZipsTests(unittest.TestCase):
             self.assertEqual([e['name'] for e in manifest['external_skills']], ['ext-demo'])
 
             # Only audited files extracted; UNAUDITED.md must not exist; run.sh is executable
-            with zipfile.ZipFile(out_dir / 'external-skills/ext-demo.zip') as zf:
-                self.assertEqual(set(zf.namelist()), {'ext-demo/SKILL.md', 'ext-demo/run.sh'})
+            with zipfile.ZipFile(out_dir / 'remote-recommended-with-external-bundle.zip') as zf:
+                self.assertEqual(
+                    set(zf.namelist()),
+                    {'demo-skill/SKILL.md', 'ext-demo/SKILL.md', 'ext-demo/run.sh'},
+                )
                 run_mode = zf.getinfo('ext-demo/run.sh').external_attr >> 16
                 self.assertEqual(run_mode & 0o111, 0o111)
-
-            with zipfile.ZipFile(out_dir / 'bundles/remote-recommended-with-external-bundle.zip') as zf:
-                top_dirs = {n.split('/', 1)[0] for n in zf.namelist()}
-                self.assertEqual(top_dirs, {'demo-skill', 'ext-demo'})
 
             # Tampering with archive triggers SHA256 mismatch error
             (archive_dir / f'{prefix}.tar.gz').write_bytes(b'corrupted')

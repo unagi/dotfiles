@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build deterministic, self-contained Open Agent Skills ZIP archives from docs/skills-catalog.json.
+"""Build deterministic, self-contained Open Agent Skills bundle ZIPs from docs/skills-catalog.json.
 
 Expands `{{ include "..." }}` templates and strips `.tmpl` suffixes using only the Python
 standard library (never invokes chezmoi). Optionally packages pinned external skills from
 `.chezmoidata/external_skills.json` with strict SHA256 verification.
+
+Output files are written flat into `--out` so they can be attached directly to a GitHub
+Release (for example `skills-latest`) and unpacked into `$HOME/.agents/skills` in Codex Cloud.
 """
 import argparse
 import hashlib
@@ -135,7 +138,7 @@ def build_skill_zips(
     include_external: bool = False,
     external_archive_dir: Path | None = None,
 ) -> dict[str, object]:
-    """Build per-skill and bundle ZIPs under out_dir and return the generated manifest."""
+    """Build flat bundle ZIPs, manifest.json, and SHA256SUMS.txt under out_dir."""
     v = _load_validator()
 
     catalog_errors = v.validate_skills_catalog(root)
@@ -158,7 +161,6 @@ def build_skill_zips(
 
     own_files_by_name: dict[str, dict[str, tuple[bytes, bool]]] = {}
     skill_records: list[dict[str, object]] = []
-    checksum_lines: list[tuple[str, str]] = []
 
     for skill in own_skills:
         if not skill.get('zip_export'):
@@ -183,16 +185,10 @@ def build_skill_zips(
             entries[f'{name}/{rel_path}'] = (data, _is_executable_own_file(rel_path, data))
 
         own_files_by_name[name] = entries
-        zip_rel = f'skills/{name}.zip'
-        sha256, size_bytes = write_deterministic_zip(out_dir / zip_rel, entries)
-        checksum_lines.append((sha256, zip_rel))
         skill_records.append({
             'name': name,
             'scope': skill['scope'],
             'remote_tier': skill['remote_tier'],
-            'path': zip_rel,
-            'sha256': sha256,
-            'size_bytes': size_bytes,
             'files': sorted(entries.keys()),
         })
 
@@ -209,22 +205,17 @@ def build_skill_zips(
                 for rel, payload in sorted(raw_files.items())
             }
             ext_files_by_name[name] = entries
-            zip_rel = f'external-skills/{name}.zip'
-            sha256, size_bytes = write_deterministic_zip(out_dir / zip_rel, entries)
-            checksum_lines.append((sha256, zip_rel))
             external_records.append({
                 'name': name,
                 'scope': ext['scope'],
                 'remote_tier': ext['remote_tier'],
                 'repo': ext['repo'],
                 'commit': ext['commit'],
-                'path': zip_rel,
-                'sha256': sha256,
-                'size_bytes': size_bytes,
                 'files': sorted(entries.keys()),
             })
 
     bundle_records: list[dict[str, object]] = []
+    checksum_lines: list[tuple[str, str]] = []
     for bundle in catalog['bundles']:
         if bundle.get('include_external') and not include_external:
             continue
@@ -241,7 +232,7 @@ def build_skill_zips(
             combined.update(ext_files_by_name[ename])
             member_names.append(ename)
 
-        zip_rel = f'bundles/{bname}.zip'
+        zip_rel = f'{bname}.zip'
         sha256, size_bytes = write_deterministic_zip(out_dir / zip_rel, combined)
         checksum_lines.append((sha256, zip_rel))
         bundle_records.append({
@@ -274,7 +265,7 @@ def build_skill_zips(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--out', type=Path, required=True, help='Output directory for generated ZIPs and manifest')
+    parser.add_argument('--out', type=Path, required=True, help='Output directory for flat bundle ZIPs and manifest')
     parser.add_argument(
         '--include-external',
         action='store_true',
@@ -295,9 +286,9 @@ def main() -> int:
         external_archive_dir=args.external_archive_dir,
     )
     print(
-        f"Built {len(manifest['skills'])} own skill ZIPs, "
-        f"{len(manifest['external_skills'])} external skill ZIPs, "
-        f"and {len(manifest['bundles'])} bundles in {args.out}"
+        f"Built {len(manifest['bundles'])} bundles covering "
+        f"{len(manifest['skills'])} own skills and "
+        f"{len(manifest['external_skills'])} external skills in {args.out}"
     )
     return 0
 

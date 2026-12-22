@@ -1,4 +1,4 @@
-name: Build portable skill ZIPs
+name: Publish remote skill bundles
 
 on:
   push:
@@ -22,10 +22,14 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: publish-remote-skill-bundles
+  cancel-in-progress: false
 
 jobs:
-  build-zips:
+  publish-release:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,33 +41,43 @@ jobs:
           python-version: '3.12'
       - name: Validate skill catalog and rules
         run: python3 scripts/validate-agent-rules.py
-      - name: Build expanded skill ZIPs and bundles
+      - name: Build flat remote skill bundle ZIPs
         env:
           INCLUDE_EXTERNAL: ${{ github.event_name != 'workflow_dispatch' || inputs.include_external }}
         run: |
-          out_dir="$RUNNER_TEMP/skill-zips"
+          out_dir="$RUNNER_TEMP/skill-bundles"
           if [ "$INCLUDE_EXTERNAL" = "true" ]; then
             python3 scripts/build-skill-zips.py --out "$out_dir" --include-external
           else
             python3 scripts/build-skill-zips.py --out "$out_dir"
           fi
-      - name: Write build summary
+      - name: Generate release notes and job summary
         shell: python
         run: |
           import json
           import os
           import pathlib
 
-          out_dir = pathlib.Path(os.environ['RUNNER_TEMP']) / 'skill-zips'
+          repo = os.environ['GITHUB_REPOSITORY']
+          sha = os.environ['GITHUB_SHA'][:7]
+          out_dir = pathlib.Path(os.environ['RUNNER_TEMP']) / 'skill-bundles'
           manifest = json.loads((out_dir / 'manifest.json').read_text(encoding='utf-8'))
+
           lines = [
-              '## Skill ZIP Artifacts',
+              f'Built from commit `{sha}` (`include_external={manifest["include_external"]}`).',
               '',
-              f"- Own skills: {len(manifest['skills'])}",
-              f"- External skills: {len(manifest['external_skills'])}",
-              f"- Bundles: {len(manifest['bundles'])}",
+              '## Codex Cloud Install Script Example',
               '',
-              '### Bundles',
+              'Add the following to your Codex Cloud environment install script (then Publish the environment) to install remote skills into `$HOME/.agents/skills` without affecting local environments:',
+              '',
+              '```sh',
+              'mkdir -p "$HOME/.agents/skills"',
+              f'curl -fsSL "https://github.com/{repo}/releases/download/skills-latest/remote-recommended-with-external-bundle.zip" -o /tmp/skills.zip',
+              'unzip -qo /tmp/skills.zip -d "$HOME/.agents/skills"',
+              'rm -f /tmp/skills.zip',
+              '```',
+              '',
+              '## Bundles',
               '',
               '| Bundle | Members | Size (bytes) | SHA256 (prefix) |',
               '| --- | --- | ---: | --- |',
@@ -71,11 +85,35 @@ jobs:
           for b in manifest['bundles']:
               members = ', '.join(f"`{m}`" for m in b['members'])
               lines.append(f"| `{b['path']}` | {members} | {b['size_bytes']} | `{b['sha256'][:12]}` |")
-          summary = pathlib.Path(os.environ['GITHUB_STEP_SUMMARY'])
-          summary.write_text('\n'.join(lines) + '\n', encoding='utf-8')
-      - name: Upload skill ZIP artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: skill-zips
-          path: ${{ runner.temp }}/skill-zips
-          retention-days: 90
+
+          content = '\n'.join(lines) + '\n'
+          notes_path = pathlib.Path(os.environ['RUNNER_TEMP']) / 'release-notes.md'
+          notes_path.write_text(content, encoding='utf-8')
+          pathlib.Path(os.environ['GITHUB_STEP_SUMMARY']).write_text(content, encoding='utf-8')
+      - name: Publish bundles to rolling skills-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="skills-latest"
+          out_dir="$RUNNER_TEMP/skill-bundles"
+          notes_file="$RUNNER_TEMP/release-notes.md"
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" \
+              -f sha="$GITHUB_SHA" -F force=true >/dev/null
+            gh release edit "$tag" \
+              --title "Remote Skill Bundles (Latest)" \
+              --notes-file "$notes_file"
+            existing_assets="$(gh release view "$tag" --json assets -q '.assets[].name')"
+            for asset in $existing_assets; do
+              if [ ! -f "$out_dir/$asset" ]; then
+                gh release delete-asset "$tag" "$asset" --yes
+              fi
+            done
+            gh release upload "$tag" "$out_dir"/* --clobber
+          else
+            gh release create "$tag" "$out_dir"/* \
+              --target "$GITHUB_SHA" \
+              --title "Remote Skill Bundles (Latest)" \
+              --notes-file "$notes_file"
+          fi
