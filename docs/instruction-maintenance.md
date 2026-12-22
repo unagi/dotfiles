@@ -100,10 +100,10 @@
 | `verification-before-completion` | `obra/superpowers` | `portable` | 配布 | **推奨**（ZIP） | 完了主張前の実コマンド検証規律 |
 | `systematic-debugging` | `obra/superpowers` | `portable` | 配布 | **推奨**（ZIP） | 根本原因特定の体系デバッグ手順 |
 | `code-review-and-quality` | `addyosmani/agent-skills` | `portable` | 配布 | **推奨**（ZIP） | 変更・PR 前の品質・性能・セキュリティ観点レビュー |
-| `code-simplification` | `addyosmani/agent-skills` | `portable` | 配布 | 任意（ZIP） | 過剰実装の簡素化・リファクタ |
-| `api-and-interface-design` | `addyosmani/agent-skills` | `portable` | 配布 | 任意（ZIP） | API・インターフェース契約設計 |
-| `codebase-design` | `mattpocock/skills` | `portable` | 配布 | 任意（ZIP） | モジュール境界・コードベース構造設計 |
-| `domain-modeling` | `mattpocock/skills` | `portable` | 配布 | 任意（ZIP） | 用語集・ADR・ドメインモデリング |
+| `code-simplification` | `addyosmani/agent-skills` | `portable` | 配布 | **推奨**（ZIP） | 過剰実装の簡素化・リファクタ |
+| `api-and-interface-design` | `addyosmani/agent-skills` | `portable` | 配布 | **推奨**（ZIP） | API・インターフェース契約設計 |
+| `codebase-design` | `mattpocock/skills` | `portable` | 配布 | **推奨**（ZIP） | モジュール境界・コードベース構造設計 |
+| `domain-modeling` | `mattpocock/skills` | `portable` | 配布 | 任意（ZIP） | 用語集（`GLOSSARY.md`）・ADR 策定の対話ファシリテーション（主戦場は Local） |
 | `frontend-design` | `anthropics/skills` | `portable` | 配布 | 任意（ZIP） | フロントエンド視覚実装（Remote 組み込みとの重複に注意） |
 | `web-design-guidelines` | `vercel-labs/agent-skills` | `portable` | 配布 | 任意（ZIP） | Web UI 監査 |
 

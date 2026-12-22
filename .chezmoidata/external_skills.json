@@ -139,7 +139,7 @@
     {
       "name": "code-simplification",
       "scope": "portable",
-      "remote_tier": "optional",
+      "remote_tier": "recommended",
       "repo": "addyosmani/agent-skills",
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -160,7 +160,7 @@
     {
       "name": "api-and-interface-design",
       "scope": "portable",
-      "remote_tier": "optional",
+      "remote_tier": "recommended",
       "repo": "addyosmani/agent-skills",
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -181,7 +181,7 @@
     {
       "name": "codebase-design",
       "scope": "portable",
-      "remote_tier": "optional",
+      "remote_tier": "recommended",
       "repo": "mattpocock/skills",
       "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
       "archive_prefix": "skills-26fa27ad68141638ee4bc87a99b37dbca79a13da",
