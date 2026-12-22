@@ -275,6 +275,8 @@ def validate_antigravity_rules(root: Path) -> tuple[list[str], list[str], list[d
 
 def collect_skill_files(root: Path) -> list[Path]:
     patterns = (
+        '.agents/skills/*/SKILL.md',
+        '.chezmoitemplates/agent/skills/*/SKILL.md',
         'private_dot_agents/skills/*/SKILL.md',
         'private_dot_agents/skills/*/SKILL.md.tmpl',
         'dot_agents/skills/*/SKILL.md',

@@ -26,4 +26,4 @@
   - `select`（設計・バグ・品質ガード）: `B`, `BLE`, `DTZ`, `PTH`, `S`, `ANN`, `G`, `N`, `PGH`, `PL`（厳しすぎる場合は `PLC`, `PLE`, `PLW`, `PLR0402` へ調整）
   - `ignore`（競合回避）: `E711`, `E712`（SQLAlchemy / pandas 等の演算子オーバーロード競合回避）。また `ruff format` と競合する `E501`, `W`, `COM`, `Q`, `ISC001` や、`TID252` は有効化しない。
   - 任意（Google 準拠 Docstring 運用時）: `D` + `pydocstyle.convention = "google"`（`D206`, `D300` は除外）。テスト配下は `S101`, `ANN`, `PLR2004` 等を `per-file-ignores` で除外する。
-- テスト・lint は `uv run` で実行し、`uv.lock` があるプロジェクトでは暗黙の依存解決・ロック更新を防ぐため `--locked` を付ける（例: `uv run --locked pytest`、`uv run --locked ruff check --fix`、`uv run --locked ruff format`）。
+- テスト・lint・format は既存環境・CI 定義に合わせて実行し、暗黙の依存解決やロックファイルの無断更新を行わない（ローカル環境のランナー選択は `local-dev-env` に従う）。

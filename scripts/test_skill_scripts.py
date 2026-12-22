@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/dev-workflow/scripts'
+SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/local-dev-env/scripts'
 OPS_SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/agent-operations/scripts'
 PROJ_SCRIPTS_DIR = ROOT / '.chezmoitemplates/agent/skills/project-instructions/scripts'
 

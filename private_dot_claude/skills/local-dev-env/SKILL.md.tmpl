@@ -1,0 +1,12 @@
+---
+name: local-dev-env
+description: ローカル開発環境の選択・実行（devcontainer/mise/uv/SDKMAN!）、依存パッケージやロックファイルの変更承認、および手元作業ツリーでのGit状態変更・コミット・PR操作の前に使用する。
+---
+
+{{ include ".chezmoitemplates/agent/engineering/local-dev-env.md" }}
+
+## リファレンス（必要時のみ参照）
+- 手元作業ツリーの Git 変更承認・Conventional Commits: [references/git.md](references/git.md)
+
+## 補助スクリプト（Python標準ライブラリのみ）
+- ローカル環境定義の検出: `python3 scripts/detect_env.py`（`--json`対応）

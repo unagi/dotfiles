@@ -160,10 +160,6 @@
           "reason": "グローバル入口"
         },
         {
-          "path": "private_dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
           "path": "private_dot_agents/skills/agent-planning/references/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         }
@@ -178,10 +174,6 @@
           "reason": "グローバル入口"
         },
         {
-          "path": "private_dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時"
-        },
-        {
           "path": "private_dot_agents/skills/agent-planning/references/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         }
@@ -194,10 +186,6 @@
         {
           "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時"
         },
         {
           "path": "private_dot_agents/skills/agent-planning/references/team.md.tmpl",
@@ -216,10 +204,6 @@
         {
           "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時"
         },
         {
           "path": "private_dot_agents/skills/agent-planning/references/team.md.tmpl",
@@ -242,10 +226,6 @@
         {
           "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時"
         },
         {
           "path": "private_dot_agents/skills/agent-planning/references/team.md.tmpl",
@@ -274,10 +254,6 @@
           "reason": "グローバル入口"
         },
         {
-          "path": "private_dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時"
-        },
-        {
           "path": "private_dot_agents/skills/agent-planning/references/team.md.tmpl",
           "reason": "最初の依頼でrootの四系統を照合。委任時も既読本文を再利用"
         },
@@ -298,10 +274,6 @@
         {
           "path": "private_dot_codex/AGENTS.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_codex/common/root.md.tmpl",
-          "reason": "案件開始時"
         },
         {
           "path": "private_dot_agents/skills/agent-planning/references/team.md.tmpl",
@@ -356,31 +328,23 @@
           "reason": "専用本文"
         },
         {
-          "path": "private_dot_codex/common/implementation.md.tmpl",
-          "reason": "変更前"
-        },
-        {
-          "path": "private_dot_codex/common/change-control.md.tmpl",
-          "reason": "変更前の承認条件"
-        },
-        {
-          "path": "private_dot_agents/skills/dev-workflow/SKILL.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/SKILL.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/investigation.md.tmpl",
-          "reason": "関連コードの調査"
+          "path": "private_dot_agents/skills/local-dev-env/SKILL.md.tmpl",
+          "reason": "ローカル環境・ランナー選択"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/tdd.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/references/tdd.md.tmpl",
           "reason": "関連テスト実行"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/lint.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/references/lint.md.tmpl",
           "reason": "lint実行"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/node.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/references/node.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -394,27 +358,19 @@
           "reason": "専用本文"
         },
         {
-          "path": "private_dot_codex/common/implementation.md.tmpl",
-          "reason": "実作業前"
-        },
-        {
-          "path": "private_dot_codex/common/change-control.md.tmpl",
-          "reason": "変更前の承認条件"
-        },
-        {
           "path": "private_dot_agents/skills/colab-ops/SKILL.md.tmpl",
           "reason": "Colabのコード変更前。implementationからの条件付き参照"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/SKILL.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/SKILL.md.tmpl",
           "reason": "コード変更"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/investigation.md.tmpl",
-          "reason": "関連コードの調査"
+          "path": "private_dot_agents/skills/local-dev-env/SKILL.md.tmpl",
+          "reason": "ローカル環境・ランナー選択"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/python.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/references/python.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -426,14 +382,6 @@
         {
           "path": "private_dot_codex/agents/worker-luna-low.toml.tmpl",
           "reason": "専用本文"
-        },
-        {
-          "path": "private_dot_codex/common/implementation.md.tmpl",
-          "reason": "変更前"
-        },
-        {
-          "path": "private_dot_codex/common/change-control.md.tmpl",
-          "reason": "変更前の承認条件"
         },
         {
           "path": "private_dot_agents/skills/project-instructions/SKILL.md.tmpl",
@@ -450,31 +398,23 @@
           "reason": "専用本文"
         },
         {
-          "path": "private_dot_codex/common/implementation.md.tmpl",
-          "reason": "変更前"
-        },
-        {
-          "path": "private_dot_codex/common/change-control.md.tmpl",
-          "reason": "変更前の承認条件"
-        },
-        {
-          "path": "private_dot_agents/skills/dev-workflow/SKILL.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/SKILL.md.tmpl",
           "reason": "同じ業務の新しい専用入口"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/investigation.md.tmpl",
-          "reason": "関連コードの調査"
+          "path": "private_dot_agents/skills/local-dev-env/SKILL.md.tmpl",
+          "reason": "ローカル環境・ランナー選択"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/tdd.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/references/tdd.md.tmpl",
           "reason": "関連テスト実行"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/lint.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/references/lint.md.tmpl",
           "reason": "lint実行"
         },
         {
-          "path": "private_dot_agents/skills/dev-workflow/references/node.md.tmpl",
+          "path": "private_dot_agents/skills/coding-standards/references/node.md.tmpl",
           "reason": "対象言語"
         },
         {
@@ -508,10 +448,6 @@
         {
           "path": "private_dot_claude/CLAUDE.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_claude/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
         }
       ]
     },
@@ -522,14 +458,6 @@
         {
           "path": "private_dot_claude/CLAUDE.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_claude/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "private_dot_claude/common/root-parent.md.tmpl",
-          "reason": "開始時に固定したParent兼務モード"
         },
         {
           "path": "private_dot_claude/skills/agent-planning/SKILL.md.tmpl",
@@ -544,14 +472,6 @@
         {
           "path": "private_dot_claude/CLAUDE.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_claude/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "private_dot_claude/common/root-parent.md.tmpl",
-          "reason": "開始時に固定したParent兼務モード"
         },
         {
           "path": "private_dot_claude/skills/agent-planning/SKILL.md.tmpl",
@@ -576,14 +496,6 @@
           "reason": "グローバル入口"
         },
         {
-          "path": "private_dot_claude/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "private_dot_claude/common/root-parent.md.tmpl",
-          "reason": "開始時に固定したParent兼務モード"
-        },
-        {
           "path": "private_dot_claude/skills/agent-planning/SKILL.md.tmpl",
           "reason": "Parent兼務で実質的な企画を始める前"
         },
@@ -602,14 +514,6 @@
           "reason": "グローバル入口"
         },
         {
-          "path": "private_dot_claude/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "private_dot_claude/common/root-delegate.md.tmpl",
-          "reason": "開始時に固定した委任モード"
-        },
-        {
           "path": "private_dot_claude/skills/agent-planning/references/team.md.tmpl",
           "reason": "責任・委任内容を定めた後のParent有無の確認"
         }
@@ -622,14 +526,6 @@
         {
           "path": "private_dot_claude/CLAUDE.md.tmpl",
           "reason": "グローバル入口"
-        },
-        {
-          "path": "private_dot_claude/common/root.md.tmpl",
-          "reason": "案件開始時の共通本文"
-        },
-        {
-          "path": "private_dot_claude/common/root-parent.md.tmpl",
-          "reason": "開始時に固定したParent兼務モード"
         },
         {
           "path": "private_dot_claude/skills/agent-planning/SKILL.md.tmpl",
@@ -650,27 +546,19 @@
           "reason": "専用本文"
         },
         {
-          "path": "private_dot_claude/common/implementation.md.tmpl",
-          "reason": "実作業前"
-        },
-        {
-          "path": "private_dot_claude/common/change-control.md.tmpl",
-          "reason": "変更前の承認条件"
-        },
-        {
           "path": "private_dot_claude/skills/colab-ops/SKILL.md.tmpl",
           "reason": "Colabのコード変更前。implementationからの条件付き参照"
         },
         {
-          "path": "private_dot_claude/skills/dev-workflow/SKILL.md.tmpl",
+          "path": "private_dot_claude/skills/coding-standards/SKILL.md.tmpl",
           "reason": "コード変更"
         },
         {
-          "path": "private_dot_claude/skills/dev-workflow/references/investigation.md.tmpl",
-          "reason": "関連コードの調査"
+          "path": "private_dot_claude/skills/local-dev-env/SKILL.md.tmpl",
+          "reason": "ローカル環境・ランナー選択"
         },
         {
-          "path": "private_dot_claude/skills/dev-workflow/references/python.md.tmpl",
+          "path": "private_dot_claude/skills/coding-standards/references/python.md.tmpl",
           "reason": "対象言語"
         }
       ]
@@ -708,15 +596,15 @@
           "reason": "グローバル入口（core・root・change-control・implementation同梱）"
         },
         {
-          "path": "private_dot_gemini/config/skills/dev-workflow/SKILL.md.tmpl",
+          "path": "private_dot_gemini/config/skills/coding-standards/SKILL.md.tmpl",
           "reason": "コード変更"
         },
         {
-          "path": "private_dot_gemini/config/skills/dev-workflow/references/investigation.md.tmpl",
-          "reason": "関連コードの調査"
+          "path": "private_dot_gemini/config/skills/local-dev-env/SKILL.md.tmpl",
+          "reason": "ローカル環境・ランナー選択"
         },
         {
-          "path": "private_dot_gemini/config/skills/dev-workflow/references/python.md.tmpl",
+          "path": "private_dot_gemini/config/skills/coding-standards/references/python.md.tmpl",
           "reason": "対象言語"
         }
       ]

@@ -26,4 +26,4 @@
   - ESLint ベース（Flat Config・`parserOptions.projectService: true`）: `@eslint/js` `recommended` + `typescript-eslint` `strictTypeChecked` + `stylisticTypeChecked`
   - ESLint Autofix 強化・ガード追加: `@typescript-eslint/consistent-type-imports`, `@typescript-eslint/consistent-type-exports`, `@typescript-eslint/prefer-readonly`, `@typescript-eslint/switch-exhaustiveness-check`, `unicorn/prefer-node-protocol`（または `n/prefer-node-protocol`）, `prefer-const`, `no-var`, `object-shorthand`, `eqeqeq`, `no-console`（CLI 除く）
   - 競合回避: `eslint-config-prettier` を設定配列の**末尾**に置き、`@stylistic` 等のフォーマット系 ESLint ルールを有効化しない。テスト配下は `no-unsafe-*` 等を必要最小限で緩和する。
-- テスト・lint・format は mise 経由で既存環境のまま実行する（例: `mise exec -- npm test`、ローカル導入済みCLIは `mise exec -- npx --no-install eslint --fix .` / `prettier --write .`）。`node_modules` やロックファイルを更新する `install` / `update` 等を無断実行しない。
+- テスト・lint・format は既存環境・CI 定義に合わせて実行し、`node_modules` やロックファイルを更新する `install` / `update` 等を無断実行しない（ローカル環境のランナー選択は `local-dev-env` に従う）。
