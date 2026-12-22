@@ -7,7 +7,7 @@
 - `Map<String, Object>`・`Object[]`・raw 型（ジェネリクスなし `List` 等）の使い回しを禁止し、不変の `record`（旧版プロジェクトでは `final` クラスまたは既存方針の Lombok `@Value`）で構造化する（キーが動的なマップ・外部ライブラリ最外縁のみ例外）。
 - 外部境界（API・JSON・設定・DB行）は Jackson + Bean Validation（`@Valid` 等）で入口パースし、未検証データを内部へ持ち込まない。
 - 固定の種別・状態・分岐は `String` / `int` 定数ではなく `enum` や `sealed interface` + `record`（網羅的なパターンマッチ `switch`）で表現する。混同しやすいIDや金額は専用値オブジェクト・`BigDecimal`（`float`/`double` 禁止）で型を分ける。
-- Null 安全（`@Nullable` / `@NonNull` 明示）を徹底する。`Optional` は戻り値に限定し、フィールドやメソッド引数に使わない。コレクションの戻り値は `null` ではなく空コレクション（`List.of()` 等）を返す。
+- Null 安全（新規は JSpecify の `@NullMarked` / `@Nullable`、既存はプロジェクト標準のアノテーションで明示）を徹底する。`Optional` は戻り値に限定し、フィールドやメソッド引数に使わない。コレクションの戻り値は `null` ではなく空コレクション（`List.of()` 等）を返す。
 
 ## 設計・イディオム
 - SOLID原則を遵守する。`interface` 定義時は共通ロジックを抽象クラスまたはデフォルトメソッドに抽出し、個別実装は差分のみを持たせる。Lombok は既存プロジェクトの方針に従う。
@@ -16,5 +16,10 @@
 - リソース（Connection / Stream / Reader 等）は必ず `try-with-resources` で閉じる。日時は旧 `Date` / `Calendar` 禁止で `java.time`（`Instant` / `ZonedDateTime` / `OffsetDateTime`）、ファイルパスは `java.nio.file.Path`、ログ出力は `System.out.println` ではなくロガーを使う（CLI正規出力を除く）。
 
 ## 品質
-- 既存のビルドツール（Maven/Gradle）と CI に合わせたコマンドを優先する。
-- 新規プロジェクトや設定変更が承認された環境では、Error Prone / SpotBugs / Checkstyle 等の静的解析で上記ルールを機械的に検証する。
+- **Spotless による自動整形・import 整理を義務化する**。変更後は既存のビルドツール（Gradle `./gradlew spotlessApply` / Maven `./mvnw spotless:apply` 等）で必ずフォーマット・自動修正を実行する。
+- プロジェクトに Spotless 等の自動フォーマッタが未導入、または Checkstyle のみ・旧フォーマッタ構成の場合は、無断で導入・置換したり手動整形で凌いだりせず、**技術負債の解消（Spotless 導入・統一）をしてから着手するか、対象リポジトリの例外として現行維持するか**をユーザーと協議する。
+- 新規プロジェクトや設定見直しが承認された環境では、以下を推奨セットとして機械的に自動整形・静的検証する：
+  - **Spotless（自動整形・import 整理）**: フォーマッタは標準 4 スペースの **`palantirJavaFormat`**（Google 2 スペース準拠を明示採用する場合のみ `googleJavaFormat`、4 スペース版なら `googleJavaFormat().aosp()`）を推奨し、`removeUnusedImports`・`forbidWildcardImports`・`forbidModuleImports`（Java 25）・`formatAnnotations`・`trimTrailingWhitespace`・`endWithNewline` を有効化する。
+  - **コンパイル時静的解析**: `javac` の `-Xlint:all,-processing`（`rawtypes`, `unchecked`, `deprecation`, `removal`, `fallthrough`, `try` 等）に加え、**Error Prone**（`MissingOverride`, `MustBeClosedChecker`, `BigDecimalEquals`, `DefaultCharset`, `FutureReturnValueIgnored` 等。大規模修正時は `-XepPatchChecks` による差分確認つき自動パッチも活用可）と **NullAway**（JSpecify モード）を組み合わせる。
+  - **競合回避**: Checkstyle や SpotBugs を併用する場合は、インデント・行長・空白・import 順などのフォーマット系ルールを Checkstyle 側から外し、Spotless と競合させない。
+- テスト・検証は既存のビルドツール（Maven/Gradle）と CI に合わせたコマンドを優先する。
