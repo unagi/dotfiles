@@ -49,8 +49,8 @@
 1. **Local 3 製品向け（`chezmoi` 直接配布）**：
    - `private_dot_agents/skills/`（Codex）、`private_dot_claude/skills/`（Claude Code）、`private_dot_gemini/config/skills/`（Antigravity Local）へ `portable`＋`env-local`＋該当 `env-product` を展開配布する。
 2. **Remote 3 製品・他環境向け（GitHub Actions による展開済み ZIP 配布）**：
-   - クラウド環境ごとに直接デプロイ手段が異なり保証されないため、GitHub Actions で単一正本から `include` を解決・`.tmpl` を除去した**自己完結スキル ZIP**を自動ビルドし、GitHub（Release / Actions Artifacts）から取得可能にする。
-   - 出力単位は **個別スキル ZIP**（例：`coding-standards.zip`, `remote-pr-workflow.zip`）および **スコープ別まとめ ZIP**（例：`remote-recommended-bundle.zip`）とし、Antigravity Remote / Codex Cloud / Claude Web いずれへも手動展開なしで投入できるポータビリティを確保する。
+   - クラウド環境ごとに直接デプロイ手段が異なり保証されないため、`docs/skills-catalog.json` と `.chezmoidata/external_skills.json` を機械正本とし、`scripts/build-skill-zips.py` および `.github/workflows/build-skill-zips.yml` で `include` を解決・`.tmpl` を除去した**自己完結スキル ZIP**を自動ビルドして GitHub Actions Artifacts（`skill-zips`）から取得可能にする。
+   - 出力単位は **個別スキル ZIP**（`skills/<name>.zip`・`external-skills/<name>.zip`）および **スコープ別まとめ ZIP**（`bundles/remote-recommended-bundle.zip`, `bundles/remote-recommended-with-external-bundle.zip` 等、`manifest.json`・`SHA256SUMS.txt` 同梱）とし、Antigravity Remote / Codex Cloud / Claude Web いずれへも手動展開なしで投入できるポータビリティを確保する。
 3. **本リポジトリ自身の保守（`.agents/skills/`）**：
    - リポジトリ内へコミットして配置し、Local / Remote どちらから本リポジトリを開いても同じ保守スキルが自動読込されるようにする。
 
@@ -64,7 +64,7 @@
 
 ### TO-BE スキル一覧
 
-※本一覧のレビュー確定後、必要に応じて JSON マニフェスト化・CI 検証・GitHub Actions の ZIP 生成設定を機械定義化する。
+本一覧の機械定義正本は [skills-catalog.json](skills-catalog.json)（自作スキル 16 件・ZIP バンドル定義）および [external_skills.json](../.chezmoidata/external_skills.json)（外部スキル 9 件の `scope` / `remote_tier`）であり、`scripts/validate-agent-rules.py` が実ファイルとの全単射・`portable` 3 製品同一性・ローカルパス非混入を自動検証する。
 
 #### 自作配布スキル（Local / Remote 向け）
 

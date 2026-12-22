@@ -1,0 +1,81 @@
+name: Build portable skill ZIPs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'private_dot_agents/skills/**'
+      - 'private_dot_claude/skills/**'
+      - 'private_dot_gemini/config/skills/**'
+      - '.chezmoitemplates/agent/**'
+      - '.chezmoidata/external_skills.json'
+      - 'docs/skills-catalog.json'
+      - 'scripts/validate-agent-rules.py'
+      - 'scripts/build-skill-zips.py'
+      - '.github/workflows/build-skill-zips.yml'
+  workflow_dispatch:
+    inputs:
+      include_external:
+        description: 'Include pinned external skills from .chezmoidata/external_skills.json (fetches & verifies SHA256)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-zips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate skill catalog and rules
+        run: python3 scripts/validate-agent-rules.py
+      - name: Build expanded skill ZIPs and bundles
+        env:
+          INCLUDE_EXTERNAL: ${{ github.event_name != 'workflow_dispatch' || inputs.include_external }}
+        run: |
+          out_dir="$RUNNER_TEMP/skill-zips"
+          if [ "$INCLUDE_EXTERNAL" = "true" ]; then
+            python3 scripts/build-skill-zips.py --out "$out_dir" --include-external
+          else
+            python3 scripts/build-skill-zips.py --out "$out_dir"
+          fi
+      - name: Write build summary
+        shell: python
+        run: |
+          import json
+          import os
+          import pathlib
+
+          out_dir = pathlib.Path(os.environ['RUNNER_TEMP']) / 'skill-zips'
+          manifest = json.loads((out_dir / 'manifest.json').read_text(encoding='utf-8'))
+          lines = [
+              '## Skill ZIP Artifacts',
+              '',
+              f"- Own skills: {len(manifest['skills'])}",
+              f"- External skills: {len(manifest['external_skills'])}",
+              f"- Bundles: {len(manifest['bundles'])}",
+              '',
+              '### Bundles',
+              '',
+              '| Bundle | Members | Size (bytes) | SHA256 (prefix) |',
+              '| --- | --- | ---: | --- |',
+          ]
+          for b in manifest['bundles']:
+              members = ', '.join(f"`{m}`" for m in b['members'])
+              lines.append(f"| `{b['path']}` | {members} | {b['size_bytes']} | `{b['sha256'][:12]}` |")
+          summary = pathlib.Path(os.environ['GITHUB_STEP_SUMMARY'])
+          summary.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+      - name: Upload skill ZIP artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: skill-zips
+          path: ${{ runner.temp }}/skill-zips
+          retention-days: 90

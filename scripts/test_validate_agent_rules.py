@@ -100,6 +100,8 @@ class ValidateAgentRulesTests(unittest.TestCase):
             self.assertTrue(any('unsupported Antigravity tool' in e for e in errors))
 
     def test_external_skills_validation(self):
+        import json
+
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             write(
@@ -110,6 +112,8 @@ class ValidateAgentRulesTests(unittest.TestCase):
                 'external_skills': [
                     {
                         'name': 'frontend-design',
+                        'scope': 'portable',
+                        'remote_tier': 'optional',
                         'repo': 'anthropics/skills',
                         'commit': 'a' * 40,
                         'archive_prefix': 'skills-' + ('a' * 40),
@@ -120,7 +124,6 @@ class ValidateAgentRulesTests(unittest.TestCase):
                     }
                 ]
             }
-            import json
             write(root / '.chezmoidata/external_skills.json', json.dumps(valid))
             self.assertEqual(v.validate_external_skills(root), [])
 
@@ -128,6 +131,8 @@ class ValidateAgentRulesTests(unittest.TestCase):
                 'external_skills': [
                     {
                         'name': 'dev-workflow',
+                        'scope': 'env-local',
+                        'remote_tier': 'invalid',
                         'repo': 'badrepo',
                         'commit': 'main',
                         'archive_prefix': 'skills-main',
@@ -142,11 +147,137 @@ class ValidateAgentRulesTests(unittest.TestCase):
             errors = v.validate_external_skills(root)
             joined = '\n'.join(errors)
             self.assertIn('collides with repository-owned skill', joined)
+            self.assertIn('external skill "scope" must be "portable"', joined)
+            self.assertIn('invalid "remote_tier"', joined)
             self.assertIn('40-char lowercase hex SHA', joined)
             self.assertIn('64-char lowercase hex checksum', joined)
             self.assertIn('must include "SKILL.md"', joined)
 
+    def _create_minimal_catalog_repo(self, root: Path) -> dict[str, object]:
+        import json
+
+        write(root / '.chezmoitemplates/agent/engineering/demo.md', '# Demo\nPortable content.\n')
+        skill_tmpl = (
+            '---\nname: demo-skill\ndescription: Portable demo skill.\n---\n'
+            '{{ include ".chezmoitemplates/agent/engineering/demo.md" }}\n'
+        )
+        for base in (
+            'private_dot_agents/skills',
+            'private_dot_claude/skills',
+            'private_dot_gemini/config/skills',
+        ):
+            write(root / base / 'demo-skill/SKILL.md.tmpl', skill_tmpl)
+        write(
+            root / '.chezmoitemplates/agent/skills/remote-demo/SKILL.md',
+            '---\nname: remote-demo\ndescription: Remote demo.\n---\n# Remote\n',
+        )
+        write(
+            root / '.agents/skills/repo-demo/SKILL.md',
+            '---\nname: repo-demo\ndescription: Repo demo.\n---\n# Repo\n',
+        )
+        catalog: dict[str, object] = {
+            'schema_version': 1,
+            'target_dirs': {
+                'codex': 'private_dot_agents/skills',
+                'claude': 'private_dot_claude/skills',
+                'antigravity': 'private_dot_gemini/config/skills',
+            },
+            'own_skills': [
+                {
+                    'name': 'demo-skill',
+                    'scope': 'portable',
+                    'local_targets': ['codex', 'claude', 'antigravity'],
+                    'remote_tier': 'recommended',
+                    'zip_export': True,
+                    'source_dir': 'private_dot_agents/skills/demo-skill',
+                    'required_includes': ['.chezmoitemplates/agent/engineering/demo.md'],
+                },
+                {
+                    'name': 'remote-demo',
+                    'scope': 'env-remote',
+                    'local_targets': [],
+                    'remote_tier': 'recommended',
+                    'zip_export': True,
+                    'source_dir': '.chezmoitemplates/agent/skills/remote-demo',
+                    'required_includes': [],
+                },
+                {
+                    'name': 'repo-demo',
+                    'scope': 'repo',
+                    'local_targets': [],
+                    'remote_tier': 'none',
+                    'zip_export': False,
+                    'source_dir': '.agents/skills/repo-demo',
+                    'required_includes': [],
+                },
+            ],
+            'bundles': [
+                {
+                    'name': 'remote-recommended-bundle',
+                    'description': 'Recommended bundle.',
+                    'include_external': False,
+                    'selector': {
+                        'zip_export': True,
+                        'remote_tiers': ['recommended'],
+                    },
+                }
+            ],
+        }
+        write(root / 'docs/skills-catalog.json', json.dumps(catalog, indent=2))
+        return catalog
+
+    def test_skills_catalog_valid_and_drift_detection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._create_minimal_catalog_repo(root)
+            self.assertEqual(v.validate_skills_catalog(root), [])
+
+            # Introduce undeclared extra skill directory in Claude
+            write(
+                root / 'private_dot_claude/skills/rogue-skill/SKILL.md',
+                '---\nname: rogue-skill\ndescription: Rogue.\n---\n# Rogue\n',
+            )
+            errors = v.validate_skills_catalog(root)
+            self.assertTrue(any('drift in private_dot_claude/skills' in e for e in errors))
+
+    def test_skills_catalog_portable_parity_and_leak_detection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._create_minimal_catalog_repo(root)
+
+            # Break cross-product parity on Claude
+            write(
+                root / 'private_dot_claude/skills/demo-skill/SKILL.md.tmpl',
+                '---\nname: demo-skill\ndescription: Different desc.\n---\n'
+                '{{ include ".chezmoitemplates/agent/engineering/demo.md" }}\n',
+            )
+            errors = v.validate_skills_catalog(root)
+            self.assertTrue(any('expanded output differs between codex and claude' in e for e in errors))
+
+            # Leak local path inside shared portable template
+            write(
+                root / '.chezmoitemplates/agent/engineering/demo.md',
+                '# Demo\nSee ~/.codex/config.toml\n',
+            )
+            errors = v.validate_skills_catalog(root)
+            self.assertTrue(any("leaks local path '~/.codex/'" in e for e in errors))
+
+    def test_skills_catalog_scope_invariants(self):
+        import json
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog = self._create_minimal_catalog_repo(root)
+            catalog['own_skills'][1]['local_targets'] = ['codex']  # env-remote must not have local_targets
+            catalog['own_skills'][2]['zip_export'] = True  # repo must not export zip
+            write(root / 'docs/skills-catalog.json', json.dumps(catalog, indent=2))
+            errors = v.validate_skills_catalog(root)
+            joined = '\n'.join(errors)
+            self.assertIn('env-remote skill must have empty local_targets', joined)
+            self.assertIn('repo skill must set zip_export=false', joined)
+
     def test_repository_current_state_is_valid(self):
+        self.assertTrue((v.ROOT / 'docs/skills-catalog.json').is_file())
         errors, _, stats = v.validate_all(v.ROOT)
         self.assertEqual(errors, [])
         self.assertTrue(any(s['path'] == 'private_dot_gemini/GEMINI.md.tmpl' for s in stats))

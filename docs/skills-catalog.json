@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "target_dirs": {
+    "codex": "private_dot_agents/skills",
+    "claude": "private_dot_claude/skills",
+    "antigravity": "private_dot_gemini/config/skills"
+  },
+  "own_skills": [
+    {
+      "name": "coding-standards",
+      "scope": "portable",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "recommended",
+      "zip_export": true,
+      "source_dir": "private_dot_agents/skills/coding-standards",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/coding-standards.md"
+      ]
+    },
+    {
+      "name": "security-review",
+      "scope": "portable",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "recommended",
+      "zip_export": true,
+      "source_dir": "private_dot_agents/skills/security-review",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/security-review.md"
+      ]
+    },
+    {
+      "name": "tech-reference",
+      "scope": "portable",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "recommended",
+      "zip_export": true,
+      "source_dir": "private_dot_agents/skills/tech-reference",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/technical-reference.md"
+      ]
+    },
+    {
+      "name": "design-doc",
+      "scope": "portable",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "recommended",
+      "zip_export": true,
+      "source_dir": "private_dot_agents/skills/design-doc",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/design-doc.md"
+      ]
+    },
+    {
+      "name": "project-instructions",
+      "scope": "portable",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "optional",
+      "zip_export": true,
+      "source_dir": "private_dot_agents/skills/project-instructions",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/document-config.md",
+        ".chezmoitemplates/agent/engineering/project-instructions-guideline.md"
+      ]
+    },
+    {
+      "name": "ui-ux-design",
+      "scope": "portable",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "optional",
+      "zip_export": true,
+      "source_dir": "private_dot_agents/skills/ui-ux-design",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/design.md"
+      ]
+    },
+    {
+      "name": "colab-ops",
+      "scope": "portable",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "optional",
+      "zip_export": true,
+      "source_dir": "private_dot_agents/skills/colab-ops",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/platforms/colab.md"
+      ]
+    },
+    {
+      "name": "local-dev-env",
+      "scope": "env-local",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": "private_dot_agents/skills/local-dev-env",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/local-dev-env.md"
+      ]
+    },
+    {
+      "name": "agent-operations",
+      "scope": "env-local",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": "private_dot_agents/skills/agent-operations",
+      "required_includes": [
+        ".chezmoitemplates/agent/rules/operations.md"
+      ]
+    },
+    {
+      "name": "agent-recovery",
+      "scope": "env-local",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": "private_dot_agents/skills/agent-recovery",
+      "required_includes": [
+        ".chezmoitemplates/agent/team/recovery.md"
+      ]
+    },
+    {
+      "name": "remote-pr-workflow",
+      "scope": "env-remote",
+      "local_targets": [],
+      "remote_tier": "recommended",
+      "zip_export": true,
+      "source_dir": ".chezmoitemplates/agent/skills/remote-pr-workflow",
+      "required_includes": []
+    },
+    {
+      "name": "agent-planning",
+      "scope": "env-product",
+      "local_targets": [
+        "codex",
+        "claude",
+        "antigravity"
+      ],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": null,
+      "required_includes": [
+        ".chezmoitemplates/agent/team/planning.md"
+      ]
+    },
+    {
+      "name": "codex-cli-ops",
+      "scope": "env-product",
+      "local_targets": [
+        "codex"
+      ],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": "private_dot_agents/skills/codex-cli-ops",
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/codex-reference.md"
+      ]
+    },
+    {
+      "name": "dotfiles-maintenance",
+      "scope": "repo",
+      "local_targets": [],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": ".agents/skills/dotfiles-maintenance",
+      "required_includes": []
+    },
+    {
+      "name": "external-skill-audit",
+      "scope": "repo",
+      "local_targets": [],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": ".agents/skills/external-skill-audit",
+      "required_includes": []
+    },
+    {
+      "name": "codex-model-update",
+      "scope": "repo",
+      "local_targets": [],
+      "remote_tier": "none",
+      "zip_export": false,
+      "source_dir": ".agents/skills/codex-model-update",
+      "required_includes": []
+    }
+  ],
+  "bundles": [
+    {
+      "name": "remote-recommended-bundle",
+      "description": "Remote 3製品向けの推奨自作スキル一式（portable推奨＋env-remote）",
+      "include_external": false,
+      "selector": {
+        "zip_export": true,
+        "remote_tiers": [
+          "recommended"
+        ]
+      }
+    },
+    {
+      "name": "remote-all-bundle",
+      "description": "Remote 3製品向けの自作スキル全集（推奨＋任意＋env-remote）",
+      "include_external": false,
+      "selector": {
+        "zip_export": true,
+        "remote_tiers": [
+          "recommended",
+          "optional"
+        ]
+      }
+    },
+    {
+      "name": "portable-all-bundle",
+      "description": "環境に依存しない portable 自作スキル全集",
+      "include_external": false,
+      "selector": {
+        "zip_export": true,
+        "scopes": [
+          "portable"
+        ]
+      }
+    },
+    {
+      "name": "remote-recommended-with-external-bundle",
+      "description": "Remote 3製品向けの推奨スキル一式（自作推奨＋外部推奨）",
+      "include_external": true,
+      "selector": {
+        "zip_export": true,
+        "remote_tiers": [
+          "recommended"
+        ]
+      }
+    },
+    {
+      "name": "remote-all-with-external-bundle",
+      "description": "Remote 3製品向けのスキル全集（自作＋外部の推奨・任意すべて）",
+      "include_external": true,
+      "selector": {
+        "zip_export": true,
+        "remote_tiers": [
+          "recommended",
+          "optional"
+        ]
+      }
+    }
+  ]
+}

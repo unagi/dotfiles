@@ -2,6 +2,8 @@
   "external_skills": [
     {
       "name": "systematic-debugging",
+      "scope": "portable",
+      "remote_tier": "recommended",
       "repo": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "archive_prefix": "superpowers-22f0b463e7a5e579904dd6211a520321035526f7",
@@ -37,6 +39,8 @@
     },
     {
       "name": "verification-before-completion",
+      "scope": "portable",
+      "remote_tier": "recommended",
       "repo": "obra/superpowers",
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "archive_prefix": "superpowers-22f0b463e7a5e579904dd6211a520321035526f7",
@@ -56,6 +60,8 @@
     },
     {
       "name": "frontend-design",
+      "scope": "portable",
+      "remote_tier": "optional",
       "repo": "anthropics/skills",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "archive_prefix": "skills-c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -78,6 +84,8 @@
     },
     {
       "name": "web-design-guidelines",
+      "scope": "portable",
+      "remote_tier": "optional",
       "repo": "vercel-labs/agent-skills",
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "archive_prefix": "agent-skills-5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -100,6 +108,8 @@
     },
     {
       "name": "code-review-and-quality",
+      "scope": "portable",
+      "remote_tier": "recommended",
       "repo": "addyosmani/agent-skills",
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -128,6 +138,8 @@
     },
     {
       "name": "code-simplification",
+      "scope": "portable",
+      "remote_tier": "optional",
       "repo": "addyosmani/agent-skills",
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -147,6 +159,8 @@
     },
     {
       "name": "api-and-interface-design",
+      "scope": "portable",
+      "remote_tier": "optional",
       "repo": "addyosmani/agent-skills",
       "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "archive_prefix": "agent-skills-57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -166,6 +180,8 @@
     },
     {
       "name": "codebase-design",
+      "scope": "portable",
+      "remote_tier": "optional",
       "repo": "mattpocock/skills",
       "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
       "archive_prefix": "skills-26fa27ad68141638ee4bc87a99b37dbca79a13da",
@@ -194,6 +210,8 @@
     },
     {
       "name": "domain-modeling",
+      "scope": "portable",
+      "remote_tier": "optional",
       "repo": "mattpocock/skills",
       "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
       "archive_prefix": "skills-26fa27ad68141638ee4bc87a99b37dbca79a13da",

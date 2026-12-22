@@ -30,6 +30,10 @@ GITHUB_REPO_RE = re.compile(r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')
 COMMIT_SHA_RE = re.compile(r'^[0-9a-f]{40}$')
 SHA256_RE = re.compile(r'^[0-9a-f]{64}$')
 EXTERNAL_SKILL_TARGETS = frozenset({'codex', 'claude', 'antigravity'})
+SKILL_SCOPES = frozenset({'portable', 'env-local', 'env-remote', 'env-product', 'repo'})
+REMOTE_TIERS = frozenset({'recommended', 'optional', 'none'})
+PORTABLE_FORBIDDEN_SNIPPETS = ('~/.codex/', '~/.claude/', '~/.gemini/', 'common/')
+SKILLS_CATALOG_REL = 'docs/skills-catalog.json'
 
 ANTIGRAVITY_BUILTIN_AGENTS = frozenset({
     'self',
@@ -473,6 +477,14 @@ def validate_external_skills(root: Path) -> list[str]:
             if name in own_skill_names:
                 errors.append(f'{label}: external skill {name!r} collides with repository-owned skill')
 
+        scope = item.get('scope')
+        if scope != 'portable':
+            errors.append(f'{label}: external skill "scope" must be "portable" (got {scope!r})')
+
+        remote_tier = item.get('remote_tier')
+        if not isinstance(remote_tier, str) or remote_tier not in REMOTE_TIERS:
+            errors.append(f'{label}: invalid "remote_tier" {remote_tier!r}')
+
         repo = item.get('repo')
         if not isinstance(repo, str) or not GITHUB_REPO_RE.match(repo):
             errors.append(f'{label}: invalid GitHub repo {repo!r}')
@@ -539,6 +551,392 @@ def validate_external_skills(root: Path) -> list[str]:
     return errors
 
 
+def _is_safe_rel_path(value: object) -> bool:
+    return (
+        isinstance(value, str)
+        and bool(value)
+        and not Path(value).is_absolute()
+        and '..' not in Path(value).parts
+    )
+
+
+def expand_skill_dir(root: Path, skill_dir: Path) -> dict[str, bytes]:
+    """Expand all files in a skill directory into relative output path -> UTF-8 bytes."""
+    resolved_root = root.resolve()
+    resolved_dir = skill_dir.resolve()
+    if not resolved_dir.is_relative_to(resolved_root) or not resolved_dir.is_dir():
+        raise ValueError(f'Skill directory outside repository or missing: {skill_dir}')
+
+    expanded: dict[str, bytes] = {}
+    for path in sorted(p for p in resolved_dir.rglob('*') if p.is_file()):
+        rel_in_skill = path.relative_to(resolved_dir).as_posix()
+        rel_in_repo = path.relative_to(resolved_root).as_posix()
+        if rel_in_skill.endswith('.tmpl'):
+            out_rel = rel_in_skill.removesuffix('.tmpl')
+            text, _ = expand_template(root, rel_in_repo)
+            data = text.encode('utf-8')
+        else:
+            out_rel = rel_in_skill
+            data = path.read_bytes()
+        if out_rel in expanded:
+            raise ValueError(f'Duplicate output path {out_rel!r} in {resolved_dir.relative_to(resolved_root)}')
+        expanded[out_rel] = data
+    return expanded
+
+
+def select_bundle_skills(
+    own_skills: list[dict[str, object]],
+    external_skills: list[dict[str, object]],
+    bundle: dict[str, object],
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    """Return (matched_own_skills, matched_external_skills) for a catalog bundle definition."""
+    selector = bundle.get('selector')
+    if not isinstance(selector, dict):
+        return [], []
+    req_zip = selector.get('zip_export')
+    scopes = selector.get('scopes')
+    remote_tiers = selector.get('remote_tiers')
+
+    matched_own: list[dict[str, object]] = []
+    for skill in own_skills:
+        if isinstance(req_zip, bool) and skill.get('zip_export') is not req_zip:
+            continue
+        if isinstance(scopes, list) and skill.get('scope') not in scopes:
+            continue
+        if isinstance(remote_tiers, list) and skill.get('remote_tier') not in remote_tiers:
+            continue
+        matched_own.append(skill)
+
+    matched_ext: list[dict[str, object]] = []
+    if bundle.get('include_external') is True:
+        for ext in external_skills:
+            if isinstance(scopes, list) and ext.get('scope') not in scopes:
+                continue
+            if isinstance(remote_tiers, list) and ext.get('remote_tier') not in remote_tiers:
+                continue
+            matched_ext.append(ext)
+
+    return matched_own, matched_ext
+
+
+def validate_skills_catalog(root: Path) -> list[str]:
+    catalog_path = root / SKILLS_CATALOG_REL
+    if not catalog_path.is_file():
+        if (root / 'docs/instruction-maintenance.md').is_file():
+            return [f'{SKILLS_CATALOG_REL}: missing skill catalog']
+        return []
+
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f'{SKILLS_CATALOG_REL}: invalid JSON: {exc}']
+
+    if not isinstance(catalog, dict):
+        return [f'{SKILLS_CATALOG_REL}: expected top-level JSON object']
+
+    errors: list[str] = []
+    if catalog.get('schema_version') != 1:
+        errors.append(f'{SKILLS_CATALOG_REL}: unsupported schema_version {catalog.get("schema_version")!r}')
+
+    target_dirs = catalog.get('target_dirs')
+    valid_target_dirs: dict[str, Path] = {}
+    if not isinstance(target_dirs, dict) or set(target_dirs.keys()) != EXTERNAL_SKILL_TARGETS:
+        errors.append(
+            f'{SKILLS_CATALOG_REL}: "target_dirs" must map exactly {sorted(EXTERNAL_SKILL_TARGETS)}'
+        )
+    else:
+        for target, rel_dir in sorted(target_dirs.items()):
+            if not _is_safe_rel_path(rel_dir):
+                errors.append(f'{SKILLS_CATALOG_REL}.target_dirs.{target}: invalid relative path {rel_dir!r}')
+                continue
+            dir_path = root / rel_dir
+            if not dir_path.is_dir():
+                errors.append(f'{SKILLS_CATALOG_REL}.target_dirs.{target}: directory does not exist: {rel_dir}')
+                continue
+            valid_target_dirs[target] = dir_path
+
+    own_skills = catalog.get('own_skills')
+    if not isinstance(own_skills, list) or not own_skills:
+        errors.append(f'{SKILLS_CATALOG_REL}: "own_skills" must be a non-empty list')
+        return errors
+
+    seen_names: set[str] = set()
+    expected_by_target: dict[str, set[str]] = {t: set() for t in EXTERNAL_SKILL_TARGETS}
+    expected_repo_skills: set[str] = set()
+    expected_remote_skills: set[str] = set()
+    valid_own_skills: list[dict[str, object]] = []
+
+    for idx, entry in enumerate(own_skills):
+        label = f'{SKILLS_CATALOG_REL}.own_skills[{idx}]'
+        if not isinstance(entry, dict):
+            errors.append(f'{label}: entry must be an object')
+            continue
+
+        name = entry.get('name')
+        if not isinstance(name, str) or not SKILL_NAME_RE.match(name) or len(name) > SKILL_NAME_MAX_LEN:
+            errors.append(f'{label}: invalid skill name {name!r}')
+            continue
+        if name in seen_names:
+            errors.append(f'{label}: duplicate skill name {name!r}')
+            continue
+        seen_names.add(name)
+        valid_own_skills.append(entry)
+
+        scope = entry.get('scope')
+        if not isinstance(scope, str) or scope not in SKILL_SCOPES:
+            errors.append(f'{label} ({name}): invalid scope {scope!r}')
+            continue
+
+        local_targets = entry.get('local_targets')
+        if not isinstance(local_targets, list) or not all(isinstance(t, str) for t in local_targets):
+            errors.append(f'{label} ({name}): "local_targets" must be a list of target names')
+            continue
+        unknown_targets = sorted(set(local_targets) - EXTERNAL_SKILL_TARGETS)
+        if unknown_targets:
+            errors.append(f'{label} ({name}): unsupported local_targets: {", ".join(unknown_targets)}')
+            continue
+        if len(local_targets) != len(set(local_targets)):
+            errors.append(f'{label} ({name}): duplicate entries in "local_targets"')
+            continue
+
+        remote_tier = entry.get('remote_tier')
+        if not isinstance(remote_tier, str) or remote_tier not in REMOTE_TIERS:
+            errors.append(f'{label} ({name}): invalid remote_tier {remote_tier!r}')
+            continue
+
+        zip_export = entry.get('zip_export')
+        if not isinstance(zip_export, bool):
+            errors.append(f'{label} ({name}): "zip_export" must be boolean')
+            continue
+
+        source_dir = entry.get('source_dir')
+        if source_dir is not None and not _is_safe_rel_path(source_dir):
+            errors.append(f'{label} ({name}): invalid "source_dir" {source_dir!r}')
+            continue
+
+        req_includes = entry.get('required_includes')
+        if not isinstance(req_includes, list) or not all(_is_safe_rel_path(r) for r in req_includes):
+            errors.append(f'{label} ({name}): "required_includes" must be a list of relative paths')
+            continue
+
+        # Scope invariants
+        if scope == 'portable':
+            if not local_targets:
+                errors.append(f'{label} ({name}): portable skill must declare non-empty local_targets')
+            if not zip_export:
+                errors.append(f'{label} ({name}): portable skill must set zip_export=true')
+            if remote_tier == 'none':
+                errors.append(f'{label} ({name}): portable skill must set remote_tier to recommended or optional')
+            if source_dir is None:
+                errors.append(f'{label} ({name}): portable skill must declare source_dir')
+        elif scope == 'env-local':
+            if not local_targets:
+                errors.append(f'{label} ({name}): env-local skill must declare non-empty local_targets')
+            if zip_export:
+                errors.append(f'{label} ({name}): env-local skill must set zip_export=false')
+            if remote_tier != 'none':
+                errors.append(f'{label} ({name}): env-local skill must set remote_tier="none"')
+        elif scope == 'env-remote':
+            if local_targets:
+                errors.append(f'{label} ({name}): env-remote skill must have empty local_targets')
+            if not zip_export:
+                errors.append(f'{label} ({name}): env-remote skill must set zip_export=true')
+            if remote_tier == 'none':
+                errors.append(f'{label} ({name}): env-remote skill must set remote_tier to recommended or optional')
+            if source_dir != f'.chezmoitemplates/agent/skills/{name}':
+                errors.append(
+                    f'{label} ({name}): env-remote skill source_dir must be ".chezmoitemplates/agent/skills/{name}"'
+                )
+            expected_remote_skills.add(name)
+        elif scope == 'env-product':
+            if not local_targets:
+                errors.append(f'{label} ({name}): env-product skill must declare non-empty local_targets')
+            if zip_export:
+                errors.append(f'{label} ({name}): env-product skill must set zip_export=false')
+            if remote_tier != 'none':
+                errors.append(f'{label} ({name}): env-product skill must set remote_tier="none"')
+        elif scope == 'repo':
+            if local_targets:
+                errors.append(f'{label} ({name}): repo skill must have empty local_targets')
+            if zip_export:
+                errors.append(f'{label} ({name}): repo skill must set zip_export=false')
+            if remote_tier != 'none':
+                errors.append(f'{label} ({name}): repo skill must set remote_tier="none"')
+            if source_dir != f'.agents/skills/{name}':
+                errors.append(f'{label} ({name}): repo skill source_dir must be ".agents/skills/{name}"')
+            expected_repo_skills.add(name)
+
+        for target in local_targets:
+            expected_by_target[target].add(name)
+
+        # Validate source_dir existence and required_includes
+        if source_dir is not None and not (root / source_dir).is_dir():
+            errors.append(f'{label} ({name}): source_dir does not exist: {source_dir}')
+
+        expanded_by_target: dict[str, dict[str, bytes]] = {}
+        for target in local_targets:
+            if target not in valid_target_dirs:
+                continue
+            skill_dir = valid_target_dirs[target] / name
+            if not skill_dir.is_dir():
+                errors.append(f'{label} ({name}): missing skill directory for target {target}: {skill_dir.relative_to(root)}')
+                continue
+            skill_md = skill_dir / 'SKILL.md.tmpl'
+            if not skill_md.is_file():
+                skill_md = skill_dir / 'SKILL.md'
+            if not skill_md.is_file():
+                errors.append(f'{label} ({name}): missing SKILL.md(.tmpl) in {skill_dir.relative_to(root)}')
+                continue
+            actual_includes = INCLUDE_RE.findall(skill_md.read_text(encoding='utf-8'))
+            if actual_includes != req_includes:
+                errors.append(
+                    f'{label} ({name}): includes mismatch in {skill_md.relative_to(root)} '
+                    f'(expected {req_includes}, got {actual_includes})'
+                )
+            if scope == 'portable':
+                try:
+                    expanded_by_target[target] = expand_skill_dir(root, skill_dir)
+                except (OSError, ValueError) as exc:
+                    errors.append(f'{label} ({name}): failed expanding {skill_dir.relative_to(root)}: {exc}')
+
+        # Cross-product parity and local-path purity for portable skills
+        if scope == 'portable' and expanded_by_target:
+            ref_target = local_targets[0]
+            ref_snapshot = expanded_by_target.get(ref_target)
+            if ref_snapshot is not None:
+                for target, snap in expanded_by_target.items():
+                    if snap != ref_snapshot:
+                        errors.append(
+                            f'{label} ({name}): portable skill expanded output differs between '
+                            f'{ref_target} and {target}'
+                        )
+                if source_dir is not None and (root / source_dir).is_dir():
+                    try:
+                        src_snapshot = expand_skill_dir(root, root / source_dir)
+                        if src_snapshot != ref_snapshot:
+                            errors.append(
+                                f'{label} ({name}): portable skill source_dir ({source_dir}) '
+                                f'differs from {ref_target}'
+                            )
+                    except (OSError, ValueError) as exc:
+                        errors.append(f'{label} ({name}): failed expanding source_dir {source_dir}: {exc}')
+                for out_rel, data in sorted(ref_snapshot.items()):
+                    text = data.decode('utf-8', errors='replace')
+                    for forbidden in PORTABLE_FORBIDDEN_SNIPPETS:
+                        if forbidden in text:
+                            errors.append(
+                                f'{label} ({name}): portable skill leaks local path {forbidden!r} in {out_rel}'
+                            )
+
+        # Local-path purity for env-remote skills
+        if scope == 'env-remote' and source_dir is not None and (root / source_dir).is_dir():
+            try:
+                remote_snap = expand_skill_dir(root, root / source_dir)
+                for out_rel, data in sorted(remote_snap.items()):
+                    text = data.decode('utf-8', errors='replace')
+                    for forbidden in PORTABLE_FORBIDDEN_SNIPPETS:
+                        if forbidden in text:
+                            errors.append(
+                                f'{label} ({name}): env-remote skill leaks local path {forbidden!r} in {out_rel}'
+                            )
+            except (OSError, ValueError) as exc:
+                errors.append(f'{label} ({name}): failed expanding {source_dir}: {exc}')
+
+    # Filesystem bijection checks (zero drift)
+    for target, dir_path in sorted(valid_target_dirs.items()):
+        actual_dirs = {p.name for p in dir_path.iterdir() if p.is_dir()}
+        expected_dirs = expected_by_target[target]
+        if actual_dirs != expected_dirs:
+            extra = sorted(actual_dirs - expected_dirs)
+            missing = sorted(expected_dirs - actual_dirs)
+            errors.append(
+                f'{SKILLS_CATALOG_REL}: drift in {dir_path.relative_to(root)} '
+                f'(extra={extra}, missing={missing})'
+            )
+
+    repo_skills_dir = root / '.agents/skills'
+    if repo_skills_dir.is_dir():
+        actual_repo = {p.name for p in repo_skills_dir.iterdir() if p.is_dir()}
+        if actual_repo != expected_repo_skills:
+            errors.append(
+                f'{SKILLS_CATALOG_REL}: drift in .agents/skills '
+                f'(extra={sorted(actual_repo - expected_repo_skills)}, '
+                f'missing={sorted(expected_repo_skills - actual_repo)})'
+            )
+
+    tmpl_skills_dir = root / '.chezmoitemplates/agent/skills'
+    if tmpl_skills_dir.is_dir():
+        actual_remote = {
+            p.name
+            for p in tmpl_skills_dir.iterdir()
+            if p.is_dir() and ((p / 'SKILL.md').is_file() or (p / 'SKILL.md.tmpl').is_file())
+        }
+        if actual_remote != expected_remote_skills:
+            errors.append(
+                f'{SKILLS_CATALOG_REL}: drift in .chezmoitemplates/agent/skills '
+                f'(extra={sorted(actual_remote - expected_remote_skills)}, '
+                f'missing={sorted(expected_remote_skills - actual_remote)})'
+            )
+
+    # Validate bundle selectors
+    ext_skills_list: list[dict[str, object]] = []
+    ext_manifest = root / '.chezmoidata/external_skills.json'
+    if ext_manifest.is_file():
+        try:
+            ext_data = json.loads(ext_manifest.read_text(encoding='utf-8'))
+            if isinstance(ext_data, dict) and isinstance(ext_data.get('external_skills'), list):
+                ext_skills_list = [e for e in ext_data['external_skills'] if isinstance(e, dict)]
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    bundles = catalog.get('bundles')
+    if not isinstance(bundles, list) or not bundles:
+        errors.append(f'{SKILLS_CATALOG_REL}: "bundles" must be a non-empty list')
+    else:
+        seen_bundles: set[str] = set()
+        for bidx, bundle in enumerate(bundles):
+            blabel = f'{SKILLS_CATALOG_REL}.bundles[{bidx}]'
+            if not isinstance(bundle, dict):
+                errors.append(f'{blabel}: bundle must be an object')
+                continue
+            bname = bundle.get('name')
+            if not isinstance(bname, str) or not SKILL_NAME_RE.match(bname):
+                errors.append(f'{blabel}: invalid bundle name {bname!r}')
+                continue
+            if bname in seen_bundles:
+                errors.append(f'{blabel}: duplicate bundle name {bname!r}')
+                continue
+            seen_bundles.add(bname)
+            bdesc = bundle.get('description')
+            if not isinstance(bdesc, str) or not bdesc.strip():
+                errors.append(f'{blabel} ({bname}): missing non-empty "description"')
+            if not isinstance(bundle.get('include_external'), bool):
+                errors.append(f'{blabel} ({bname}): "include_external" must be boolean')
+            selector = bundle.get('selector')
+            if not isinstance(selector, dict) or selector.get('zip_export') is not True:
+                errors.append(f'{blabel} ({bname}): "selector" must be an object with "zip_export": true')
+                continue
+            scopes = selector.get('scopes')
+            if scopes is not None and (
+                not isinstance(scopes, list) or not scopes or not set(scopes).issubset(SKILL_SCOPES)
+            ):
+                errors.append(f'{blabel} ({bname}): invalid selector.scopes {scopes!r}')
+                continue
+            tiers = selector.get('remote_tiers')
+            if tiers is not None and (
+                not isinstance(tiers, list)
+                or not tiers
+                or not set(tiers).issubset({'recommended', 'optional'})
+            ):
+                errors.append(f'{blabel} ({bname}): invalid selector.remote_tiers {tiers!r}')
+                continue
+            matched_own, matched_ext = select_bundle_skills(valid_own_skills, ext_skills_list, bundle)
+            if not matched_own and not matched_ext:
+                errors.append(f'{blabel} ({bname}): selector matches zero skills')
+
+    return errors
+
+
 def validate_all(root: Path) -> tuple[list[str], list[str], list[dict[str, object]]]:
     rule_errors, warnings, rule_stats = validate_antigravity_rules(root)
     errors = list(rule_errors)
@@ -546,6 +944,7 @@ def validate_all(root: Path) -> tuple[list[str], list[str], list[dict[str, objec
     errors.extend(validate_antigravity_agents(root))
     errors.extend(validate_plugin_manifests(root))
     errors.extend(validate_external_skills(root))
+    errors.extend(validate_skills_catalog(root))
     return errors, warnings, rule_stats
 
 

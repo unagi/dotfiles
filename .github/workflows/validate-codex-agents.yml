@@ -15,6 +15,7 @@ on:
       - '.github/workflows/validate-codex-agents.yml'
       - 'scripts/**'
       - 'docs/instruction-reading-*.json'
+      - 'docs/skills-catalog.json'
       - 'docs/instruction-maintenance.md'
       - '.chezmoiignore'
       - 'dot_local/**'
@@ -34,6 +35,7 @@ on:
       - '.github/workflows/validate-codex-agents.yml'
       - 'scripts/**'
       - 'docs/instruction-reading-*.json'
+      - 'docs/skills-catalog.json'
       - 'docs/instruction-maintenance.md'
       - '.chezmoiignore'
       - 'dot_local/**'
@@ -148,26 +150,8 @@ jobs:
                   if kind != 'assistant':
                       required.add('.chezmoitemplates/agent/team/' + kind + '.md')
                   assert actual == required, (path, actual)
-          shared_skills = {
-              'coding-standards': ['.chezmoitemplates/agent/engineering/coding-standards.md'],
-              'local-dev-env': ['.chezmoitemplates/agent/engineering/local-dev-env.md'],
-              'ui-ux-design': ['.chezmoitemplates/agent/engineering/design.md'],
-              'design-doc': ['.chezmoitemplates/agent/engineering/design-doc.md'],
-              'colab-ops': ['.chezmoitemplates/agent/engineering/platforms/colab.md'],
-              'security-review': ['.chezmoitemplates/agent/engineering/security-review.md'],
-              'project-instructions': [
-                  '.chezmoitemplates/agent/engineering/document-config.md',
-                  '.chezmoitemplates/agent/engineering/project-instructions-guideline.md',
-              ],
-              'tech-reference': ['.chezmoitemplates/agent/engineering/technical-reference.md'],
-              'agent-operations': ['.chezmoitemplates/agent/rules/operations.md'],
-              'agent-planning': ['.chezmoitemplates/agent/team/planning.md'],
-              'agent-recovery': ['.chezmoitemplates/agent/team/recovery.md'],
-          }
-          codex_skills = {
-              **shared_skills,
-              'codex-cli-ops': ['.chezmoitemplates/agent/engineering/codex-reference.md'],
-          }
+          import json
+          catalog = json.loads((source / 'docs/skills-catalog.json').read_text(encoding='utf-8'))
           assert not (source / 'private_dot_codex/skills').exists(), 'Codex skills must live under private_dot_agents/skills'
           for abolished_common in (
               'private_dot_codex/common',
@@ -175,17 +159,8 @@ jobs:
               'private_dot_gemini/config/common',
           ):
               assert not (source / abolished_common).exists(), f'{abolished_common} must not exist in TO-BE'
-          for skill_root_rel, expected_skills in (
-              ('private_dot_agents/skills', codex_skills),
-              ('private_dot_claude/skills', shared_skills),
-              ('private_dot_gemini/config/skills', shared_skills),
-          ):
+          for target, skill_root_rel in catalog['target_dirs'].items():
               skill_root = source / skill_root_rel
-              actual_skills = {p.name for p in skill_root.iterdir() if p.is_dir()}
-              assert actual_skills == set(expected_skills), (skill_root_rel, actual_skills)
-              for skill_name, req_includes in expected_skills.items():
-                  skill_md = skill_root / skill_name / 'SKILL.md.tmpl'
-                  assert include.findall(skill_md.read_text()) == req_includes, (skill_md, req_includes)
               assert (skill_root / 'agent-planning/references/team.md.tmpl').is_file()
               assert include.findall((skill_root / 'agent-planning/references/interface.md.tmpl').read_text()) == [
                   '.chezmoitemplates/agent/team/interface.md'
@@ -201,10 +176,6 @@ jobs:
               assert include.findall((source / entry_rel).read_text()) == [
                   '.chezmoitemplates/agent/rules/core.md',
               ], entry_rel
-          assert (source / '.chezmoitemplates/agent/skills/remote-pr-workflow/SKILL.md').is_file()
-          expected_repo_skills = {'dotfiles-maintenance', 'external-skill-audit', 'codex-model-update'}
-          actual_repo_skills = {p.name for p in (source / '.agents/skills').iterdir() if p.is_dir()}
-          assert actual_repo_skills == expected_repo_skills, actual_repo_skills
           for folder in ('.agents/skills', 'private_dot_agents', 'private_dot_codex', 'private_dot_claude', 'private_dot_gemini', '.chezmoitemplates/agent'):
               for path in (source / folder).rglob('*'):
                   if not path.is_file():
@@ -216,7 +187,11 @@ jobs:
                   assert 'parent-advanced.md' not in body, path
                   if path.suffix == '.md':
                       assert not include.search(body), path
-          print(f'Validated {len(found)} Codex roles, 4 Claude roles, 4 Antigravity roles, {len(codex_skills)} Codex / {len(shared_skills)} shared skills, 1 remote skill, 3 repo skills, and includes')
+          own_count = len(catalog['own_skills'])
+          zip_count = sum(1 for s in catalog['own_skills'] if s['zip_export'])
+          print(f'Validated {len(found)} Codex roles, 4 Claude roles, 4 Antigravity roles, {own_count} cataloged own skills ({zip_count} ZIP-exported), and includes')
+      - name: Smoke test own skill ZIP packaging
+        run: python3 scripts/build-skill-zips.py --out "$RUNNER_TEMP/skill-zips-smoke"
       - name: Install chezmoi
         env:
           CHEZMOI_VERSION: '2.70.3'
