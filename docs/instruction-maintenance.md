@@ -78,10 +78,10 @@
 | `project-instructions` | `portable` | 配布 | 配布 | 配布 | 任意（ZIP） | 文書・設定変更、`AGENTS.md` / `GEMINI.md` / `.agents/skills` 整備ガイド、`scripts/check_instructions.py` |
 | `ui-ux-design` | `portable` | 配布 | 配布 | 配布 | 任意（ZIP） | Web・UI/UX の利用フロー設計・重要案比較・視覚表現・実画面批評 |
 | `colab-ops` | `portable` | 配布 | 配布 | 配布 | 任意（ZIP） | Google Colab ノートブック設計・GPU/T4 メモリ最適化・Drive 保存 |
-| `local-dev-env` | `env-local` | 配布 | 配布 | 配布 | 対象外 | ローカル環境選択（`devcontainer` / `mise` / `uv` / `SDKMAN!`、`scripts/detect_env.py`）、依存・ロック変更承認とロック保護実行、手元作業ツリー前提の Git 変更承認・Conventional Commits |
+| `local-dev-env` | `env-local` | 配布 | 配布 | 配布 | 対象外 | ローカル環境選択（`devcontainer` / `mise` / `uv` / `SDKMAN!`、`scripts/detect_env.py`）、依存・ロック変更承認とロック保護実行、手元作業ツリー前提の Git 変更承認・既定 Git フロー（`rebase` 追従・源流取り込み時のみマージ）・Conventional Commits |
 | `agent-operations` | `env-local` | 配布 | 配布 | 配布 | 対象外 | 実ブラウザ操作（明示依頼限定）・computer-use・ネットワークコマンド・作業領域外書込み・`.agent-tmp/`（`scripts/init_agent_tmp.py`）・サンドボックス権限エラー対応 |
 | `agent-recovery` | `env-local` | 配布 | 配布 | 配布 | 対象外 | 対話での回答・成果不足や不満・再試行依頼時の修正／別個体再作成／別会話引継ぎ手順 |
-| `remote-pr-workflow` | `env-remote` | 対象外 | 対象外 | 対象外 | **推奨**（ZIP） | 隔離クラウド VM／コンテナ・非同期実行前提のブランチ作成、Autofix・テスト検証、PR 提出可能なクリーン差分＋PR 本文（接続環境では PR 作成）完結手順 |
+| `remote-pr-workflow` | `env-remote` | 対象外 | 対象外 | 対象外 | **推奨**（ZIP） | 隔離クラウド VM／コンテナ・非同期実行前提のブランチ作成・既定 Git フロー（`rebase` 追従・源流取り込み時のみマージ）、Autofix・テスト検証、PR 提出可能なクリーン差分＋PR 本文（接続環境では PR 作成）完結手順 |
 | `agent-planning` | `env-product` | 配布（Codex版） | 配布（Claude版） | 配布（AGY版） | 対象外 | 先行事例の模倣・価値観相談・後追い裏付け調査・独立レビュー、製品別編成表（`references/team.md`）、Claude 委任/兼務モード運用、英語委任契約（`references/interface.md`） |
 | `codex-cli-ops` | `env-product` | 配布 | 対象外 | 対象外 | 対象外 | Codex 固有の高速 CLI 探索（`rg` / `fdfind` / `batcat` / `fzf`）・Web 参照（`lynx` / `w3m`）・`gh pr create --body-file` 手順 |
 

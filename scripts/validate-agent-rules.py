@@ -281,6 +281,7 @@ def collect_skill_files(root: Path) -> list[Path]:
     patterns = (
         '.agents/skills/*/SKILL.md',
         '.chezmoitemplates/agent/skills/*/SKILL.md',
+        '.chezmoitemplates/agent/skills/*/SKILL.md.tmpl',
         'private_dot_agents/skills/*/SKILL.md',
         'private_dot_agents/skills/*/SKILL.md.tmpl',
         'dot_agents/skills/*/SKILL.md',
@@ -828,10 +829,23 @@ def validate_skills_catalog(root: Path) -> list[str]:
                                 f'{label} ({name}): portable skill leaks local path {forbidden!r} in {out_rel}'
                             )
 
-        # Local-path purity for env-remote skills
+        # Local-path purity and required_includes for env-remote skills
         if scope == 'env-remote' and source_dir is not None and (root / source_dir).is_dir():
+            remote_dir = root / source_dir
+            remote_skill_md = remote_dir / 'SKILL.md.tmpl'
+            if not remote_skill_md.is_file():
+                remote_skill_md = remote_dir / 'SKILL.md'
+            if not remote_skill_md.is_file():
+                errors.append(f'{label} ({name}): missing SKILL.md(.tmpl) in {source_dir}')
+            else:
+                actual_includes = INCLUDE_RE.findall(remote_skill_md.read_text(encoding='utf-8'))
+                if actual_includes != req_includes:
+                    errors.append(
+                        f'{label} ({name}): includes mismatch in {remote_skill_md.relative_to(root)} '
+                        f'(expected {req_includes}, got {actual_includes})'
+                    )
             try:
-                remote_snap = expand_skill_dir(root, root / source_dir)
+                remote_snap = expand_skill_dir(root, remote_dir)
                 for out_rel, data in sorted(remote_snap.items()):
                     text = data.decode('utf-8', errors='replace')
                     for forbidden in PORTABLE_FORBIDDEN_SNIPPETS:

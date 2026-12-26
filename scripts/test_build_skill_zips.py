@@ -97,6 +97,11 @@ class BuildSkillZipsTests(unittest.TestCase):
                 skill_md = zf.read('coding-standards/SKILL.md').decode('utf-8')
                 self.assertNotIn('{{ include', skill_md)
                 self.assertIn('name: coding-standards', skill_md)
+                remote_skill_md = zf.read('remote-pr-workflow/SKILL.md').decode('utf-8')
+                self.assertNotIn('{{ include', remote_skill_md)
+                self.assertIn('name: remote-pr-workflow', remote_skill_md)
+                self.assertIn('デフォルトの Git ブランチ・コミット運用', remote_skill_md)
+                self.assertIn('rebase', remote_skill_md)
 
             # Inspect script executable bit inside remote-all-bundle.zip
             with zipfile.ZipFile(out1 / 'remote-all-bundle.zip') as zf:

@@ -164,7 +164,9 @@
       "remote_tier": "recommended",
       "zip_export": true,
       "source_dir": ".chezmoitemplates/agent/skills/remote-pr-workflow",
-      "required_includes": []
+      "required_includes": [
+        ".chezmoitemplates/agent/engineering/git-workflow.md"
+      ]
     },
     {
       "name": "agent-planning",
